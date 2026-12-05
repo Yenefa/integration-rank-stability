@@ -7,7 +7,8 @@ os.makedirs(RES, exist_ok=True)
 sc.settings.verbosity = 0
 
 ALL_TAGS = {"b3a5a10f": "BM_leukemic", "cd4c96bb": "BM_healthy",
-            "5b25a46f": "PBMC_longitudinal", "3241c34f": "PBMC_crosssectional"}
+            "5b25a46f": "PBMC_longitudinal", "3241c34f": "PBMC_crosssectional",
+            "9df60c57": "KIDNEY_A", "9ea768a2": "KIDNEY_B"}
 _only = os.environ.get("BPLUS_TAGS")
 TAGS = {k: v for k, v in ALL_TAGS.items() if (_only is None or k in _only.split(","))}
 print("using datasets:", list(TAGS.values()), flush=True)

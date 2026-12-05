@@ -1,0 +1,33 @@
+{
+ "batch_axis": "dataset",
+ "n_datasets": 2,
+ "n_cells_after_qc": 16000,
+ "n_genes_total": 35477,
+ "n_hvg": 3000,
+ "batches": {
+  "PBMC_crosssectional": 8000,
+  "PBMC_longitudinal": 8000
+ },
+ "tiers": {
+  "t50": {
+   "n_cells": 8000,
+   "n_genes": 3000,
+   "batches": {
+    "PBMC_crosssectional": 4022,
+    "PBMC_longitudinal": 3978
+   },
+   "donors": 10,
+   "cell_types": 13
+  },
+  "t100": {
+   "n_cells": 16000,
+   "n_genes": 3000,
+   "batches": {
+    "PBMC_crosssectional": 8000,
+    "PBMC_longitudinal": 8000
+   },
+   "donors": 10,
+   "cell_types": 13
+  }
+ }
+}

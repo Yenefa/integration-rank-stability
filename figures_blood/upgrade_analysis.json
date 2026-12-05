@@ -1,0 +1,129 @@
+{
+ "weight_sweep": {
+  "flip_points": [
+   [
+    0.401,
+    "scanvi",
+    "harmony"
+   ]
+  ],
+  "winner_at": {
+   "0.00": "scanvi",
+   "0.20": "scanvi",
+   "0.40": "scanvi",
+   "0.50": "harmony",
+   "0.60": "harmony",
+   "0.80": "harmony",
+   "1.00": "harmony"
+  }
+ },
+ "pairwise_thresholds": [
+  {
+   "a": "combat",
+   "b": "harmony",
+   "critical_w": null,
+   "order": "harmony>combat"
+  },
+  {
+   "a": "combat",
+   "b": "scanvi",
+   "critical_w": null,
+   "order": "scanvi>combat"
+  },
+  {
+   "a": "combat",
+   "b": "scvi",
+   "critical_w": 0.4967,
+   "order": "combat>scvi for w<0.497, scvi>combat for w>0.497"
+  },
+  {
+   "a": "combat",
+   "b": "unintegrated",
+   "critical_w": null,
+   "order": "unintegrated>combat"
+  },
+  {
+   "a": "harmony",
+   "b": "scanvi",
+   "critical_w": 0.4003,
+   "order": "harmony>scanvi for w<0.400, scanvi>harmony for w>0.400"
+  },
+  {
+   "a": "harmony",
+   "b": "scvi",
+   "critical_w": null,
+   "order": "harmony>scvi"
+  },
+  {
+   "a": "harmony",
+   "b": "unintegrated",
+   "critical_w": 0.0642,
+   "order": "harmony>unintegrated for w<0.064, unintegrated>harmony for w>0.064"
+  },
+  {
+   "a": "scanvi",
+   "b": "scvi",
+   "critical_w": 0.7778,
+   "order": "scanvi>scvi for w<0.778, scvi>scanvi for w>0.778"
+  },
+  {
+   "a": "scanvi",
+   "b": "unintegrated",
+   "critical_w": 0.7056,
+   "order": "scanvi>unintegrated for w<0.706, unintegrated>scanvi for w>0.706"
+  },
+  {
+   "a": "scvi",
+   "b": "unintegrated",
+   "critical_w": 0.806,
+   "order": "scvi>unintegrated for w<0.806, unintegrated>scvi for w>0.806"
+  }
+ ],
+ "exclude_scanvi": {
+  "flip_points": [
+   [
+    0.065,
+    "unintegrated",
+    "harmony"
+   ]
+  ],
+  "rank_at_w04": [
+   "harmony",
+   "unintegrated",
+   "combat",
+   "scvi"
+  ]
+ },
+ "pareto": [
+  {
+   "method": "combat",
+   "batch": 0.243,
+   "bio": 0.668,
+   "pareto_optimal": false
+  },
+  {
+   "method": "harmony",
+   "batch": 0.846,
+   "bio": 0.672,
+   "pareto_optimal": true
+  },
+  {
+   "method": "scanvi",
+   "batch": 0.554,
+   "bio": 0.866,
+   "pareto_optimal": true
+  },
+  {
+   "method": "scvi",
+   "batch": 0.755,
+   "bio": 0.162,
+   "pareto_optimal": false
+  },
+  {
+   "method": "unintegrated",
+   "batch": 0.629,
+   "bio": 0.687,
+   "pareto_optimal": true
+  }
+ ]
+}
