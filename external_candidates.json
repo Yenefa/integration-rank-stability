@@ -1,0 +1,79 @@
+[
+  {
+    "id": "4ce8d8ec-b94c-4b79-afcb-b094336d8a78",
+    "title": "Endothelial cells from human healthy donor liver s",
+    "collection": "Single-cell and spatial transcriptomic",
+    "cells": 9422,
+    "sizeMB": 74,
+    "donors": 24,
+    "assay": "10x 3' v2|10x 5' v1",
+    "tissue": "caudate lobe of liver",
+    "celltypes": 6
+  },
+  {
+    "id": "6ba45a2b-0a29-454f-a580-41b0e540c06b",
+    "title": "T/NK cells - Bronchoalveolar lavage from paediatri",
+    "collection": "Single cell RNA sequencing of pediatri",
+    "cells": 15511,
+    "sizeMB": 77,
+    "donors": 36,
+    "assay": "10x 3' v3",
+    "tissue": "lung",
+    "celltypes": 9
+  },
+  {
+    "id": "76af615b-12fe-4ebb-b8c6-239ad29e26e3",
+    "title": "Hepatocyte-2 cells from human healthy donor liver ",
+    "collection": "Single-cell and spatial transcriptomic",
+    "cells": 13635,
+    "sizeMB": 81,
+    "donors": 24,
+    "assay": "10x 3' v2|10x 5' v1",
+    "tissue": "caudate lobe of liver",
+    "celltypes": 6
+  },
+  {
+    "id": "b550fd94-97e0-42e2-90f7-7434781ea2f8",
+    "title": "Macrophage cells from human healthy donor liver sa",
+    "collection": "Single-cell and spatial transcriptomic",
+    "cells": 11127,
+    "sizeMB": 89,
+    "donors": 24,
+    "assay": "10x 3' v2|10x 5' v1",
+    "tissue": "caudate lobe of liver",
+    "celltypes": 7
+  },
+  {
+    "id": "2dc198e1-e0a6-4e88-b7a3-4b66be7e4a4a",
+    "title": "Epithelial and immune cells - Bronchoalveolar lava",
+    "collection": "Single cell RNA sequencing of pediatri",
+    "cells": 13687,
+    "sizeMB": 103,
+    "donors": 36,
+    "assay": "10x 3' v3",
+    "tissue": "lung",
+    "celltypes": 10
+  },
+  {
+    "id": "43560d7c-acd6-4ede-830d-c9ffc6cd0862",
+    "title": "Natural killer T cells from human healthy donor li",
+    "collection": "Single-cell and spatial transcriptomic",
+    "cells": 16665,
+    "sizeMB": 122,
+    "donors": 24,
+    "assay": "10x 3' v2|10x 5' v1",
+    "tissue": "caudate lobe of liver",
+    "celltypes": 9
+  },
+  {
+    "id": "781cc817-3fd0-487c-a55a-b47b2786a05d",
+    "title": "organoid",
+    "collection": "A novel human fetal lung-derived alveo",
+    "cells": 9619,
+    "sizeMB": 173,
+    "donors": 5,
+    "assay": "10x 5' v1",
+    "tissue": "lung",
+    "celltypes": 5
+  }
+]

@@ -1,0 +1,123 @@
+{
+ "weight_sweep": {
+  "flip_points": [
+   [
+    0.734,
+    "scanvi",
+    "harmony"
+   ]
+  ],
+  "winner_at": {
+   "0.00": "scanvi",
+   "0.20": "scanvi",
+   "0.40": "scanvi",
+   "0.50": "scanvi",
+   "0.60": "scanvi",
+   "0.80": "harmony",
+   "1.00": "harmony"
+  }
+ },
+ "pairwise_thresholds": [
+  {
+   "a": "combat",
+   "b": "harmony",
+   "critical_w": null,
+   "order": "harmony>combat"
+  },
+  {
+   "a": "combat",
+   "b": "scanvi",
+   "critical_w": null,
+   "order": "scanvi>combat"
+  },
+  {
+   "a": "combat",
+   "b": "scvi",
+   "critical_w": 0.0626,
+   "order": "combat>scvi for w<0.063, scvi>combat for w>0.063"
+  },
+  {
+   "a": "combat",
+   "b": "unintegrated",
+   "critical_w": null,
+   "order": "unintegrated>combat"
+  },
+  {
+   "a": "harmony",
+   "b": "scanvi",
+   "critical_w": 0.7332,
+   "order": "harmony>scanvi for w<0.733, scanvi>harmony for w>0.733"
+  },
+  {
+   "a": "harmony",
+   "b": "scvi",
+   "critical_w": null,
+   "order": "harmony>scvi"
+  },
+  {
+   "a": "harmony",
+   "b": "unintegrated",
+   "critical_w": null,
+   "order": "harmony>unintegrated"
+  },
+  {
+   "a": "scanvi",
+   "b": "scvi",
+   "critical_w": 0.9089,
+   "order": "scanvi>scvi for w<0.909, scvi>scanvi for w>0.909"
+  },
+  {
+   "a": "scanvi",
+   "b": "unintegrated",
+   "critical_w": null,
+   "order": "scanvi>unintegrated"
+  },
+  {
+   "a": "scvi",
+   "b": "unintegrated",
+   "critical_w": 0.1962,
+   "order": "scvi>unintegrated for w<0.196, unintegrated>scvi for w>0.196"
+  }
+ ],
+ "exclude_scanvi": {
+  "flip_points": [],
+  "rank_at_w04": [
+   "harmony",
+   "scvi",
+   "unintegrated",
+   "combat"
+  ]
+ },
+ "pareto": [
+  {
+   "method": "combat",
+   "batch": 0.01,
+   "bio": 0.102,
+   "pareto_optimal": false
+  },
+  {
+   "method": "harmony",
+   "batch": 0.957,
+   "bio": 0.166,
+   "pareto_optimal": true
+  },
+  {
+   "method": "scanvi",
+   "batch": 0.667,
+   "bio": 0.961,
+   "pareto_optimal": true
+  },
+  {
+   "method": "scvi",
+   "batch": 0.758,
+   "bio": 0.052,
+   "pareto_optimal": false
+  },
+  {
+   "method": "unintegrated",
+   "batch": 0.392,
+   "bio": 0.142,
+   "pareto_optimal": false
+  }
+ ]
+}

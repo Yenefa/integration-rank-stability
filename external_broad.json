@@ -1,0 +1,22 @@
+[
+  {
+    "id": "9df60c57-fdf3-4e93-828e-fe9303f20438",
+    "title": "Single cell transcriptional and chromatin acce",
+    "collection": "Single cell transcriptional and ch",
+    "cells": 19985,
+    "sizeMB": 154,
+    "donors": 5,
+    "celltypes": 13,
+    "tissue": "cortex of kidney"
+  },
+  {
+    "id": "9ea768a2-87ab-46b6-a73d-c4e915f25af3",
+    "title": "Mature kidney dataset: full",
+    "collection": "Spatiotemporal immune zonation of ",
+    "cells": 40268,
+    "sizeMB": 183,
+    "donors": 13,
+    "celltypes": 29,
+    "tissue": "cortex of kidney|kidney"
+  }
+]

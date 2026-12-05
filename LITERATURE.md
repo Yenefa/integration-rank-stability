@@ -60,6 +60,17 @@
 
 本研究的新增点：把这条「配置 → 指标 → 排名」链路在预注册口径下端到端量化，并报告方法主效应在方差中的占比。
 
+## 六之二、2026-12-06 补充（来自 SciSpace 检索表）
+
+| 主题 | 文献 | DOI | 状态 |
+|---|---|---|---|
+| 单细胞基础模型在真实数据整合上的基准 | Han S (2026) Benchmarking single-cell foundation models for real-world RNA-seq data integration | 10.64898/2026.04.17.719314 | 预印本，未入原表 |
+| 无监督评估的扰动稳健性 | Sallam A (2026) Robustness to nuisance perturbations enables unsupervised evaluation of single-cell foundation models | 10.64898/2026.08.22.746357 | 预印本，未入原表 |
+| 跨评估协议轴的排名不稳定性（GRN 领域） | Kendiukhov I (2026) Quantifying Ranking Instability Across Evaluation Protocol Axes in Gene Regulatory Network Benchmarking | 10.48550/arxiv.2603.03493 | arXiv 预印本，方法学近邻工作 |
+| Silhouette 批评（预印本版） | Rautenstrauch P, Ohler U (2025) Metrics Matter: Why We Need to Stop Using Silhouette in Single-Cell Benchmarking | 10.1101/2025.01.21.634098 | 与已入表的 Nature Biotechnology 版（10.1038/s41587-025-02743-4）为同一工作 |
+
+说明：Kendiukhov（2026）虽在基因调控网络基准领域，但已系统量化「跨评估协议轴的排名不稳定性」，因此本研究的定位应是「把该思路带入单细胞整合并给出解析预测规则」，而非声称首次提出排名不稳定性分析。
+
 ## 七、未能核实条目（不入表）
 
 1. iLISI/cLISI 归属 Korsunsky 2019：摘要与可访问全文均未能确认该归属。

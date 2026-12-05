@@ -34,8 +34,9 @@ for f in files:
     print(f"  {TAGS[tag]}: {a.shape}", flush=True)
 
 n_ds = len(parts)
-# batch axis: dataset when >=2 datasets are available, otherwise donor
-batch_col = "dataset" if n_ds >= 2 else "donor"
+# batch axis: dataset when >=2 datasets are available, otherwise donor.
+# BPLUS_BATCH_AXIS=donor forces the donor axis on the same cells (batch-definition experiment).
+batch_col = os.environ.get("BPLUS_BATCH_AXIS") or ("dataset" if n_ds >= 2 else "donor")
 print("batch axis:", batch_col, flush=True)
 
 # cell-type filter: >=2 datasets if cross-cohort, otherwise >=1% of cohort
