@@ -1,0 +1,110 @@
+[
+  {
+    "id": "b3a5a10f-b1cb-4e8e-abce-bf345448625b",
+    "title": "15 leukemic bone marrow donors",
+    "collection": "Single-cell proteo-genomic reference maps of ",
+    "cells": 31586,
+    "sizeMB": 26,
+    "donors": 15,
+    "assay": "BD Rhapsody Targeted mRNA",
+    "tissue": "bone marrow",
+    "celltypes": 38,
+    "disease": "acute myeloid leukemia|acute promyelocytic leukemia"
+  },
+  {
+    "id": "856c1b98-5727-49da-bf0f-151bdb8cb056",
+    "title": "Retina",
+    "collection": "Single-cell transcriptomic atlas of the human",
+    "cells": 20091,
+    "sizeMB": 52,
+    "donors": 3,
+    "assay": "10x 3' v3",
+    "tissue": "macula lutea|peripheral region of retina",
+    "celltypes": 9,
+    "disease": "normal"
+  },
+  {
+    "id": "7b75b2c4-6d99-40be-9a61-391455d859e6",
+    "title": "Photoreceptor cells of the human fovea and peripheral r",
+    "collection": "Cell Atlas of The Human Fovea and Peripheral ",
+    "cells": 9070,
+    "sizeMB": 56,
+    "donors": 7,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "fovea centralis|peripheral region of retina",
+    "celltypes": 2,
+    "disease": "normal"
+  },
+  {
+    "id": "cd4c96bb-ad66-4e83-ba9e-a7df8790eb12",
+    "title": "3 healthy young and 3 healthy old bone marrow donors (R",
+    "collection": "Single-cell proteo-genomic reference maps of ",
+    "cells": 49057,
+    "sizeMB": 57,
+    "donors": 6,
+    "assay": "BD Rhapsody Targeted mRNA",
+    "tissue": "bone marrow",
+    "celltypes": 39,
+    "disease": "normal"
+  },
+  {
+    "id": "5b25a46f-f1cf-4caa-9e10-6ab81dfe9174",
+    "title": "Longitudinal",
+    "collection": "Persistent T cell unresponsiveness associated",
+    "cells": 12822,
+    "sizeMB": 106,
+    "donors": 4,
+    "assay": "10x 5' v1",
+    "tissue": "blood",
+    "celltypes": 28,
+    "disease": "HIV infectious disease || visceral leishmaniasis"
+  },
+  {
+    "id": "5cdbb2ea-c622-466d-9ead-7884ad8cb99f",
+    "title": "Amacrine cells of the human fovea and peripheral retina",
+    "collection": "Cell Atlas of The Human Fovea and Peripheral ",
+    "cells": 13607,
+    "sizeMB": 117,
+    "donors": 7,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "fovea centralis|peripheral region of retina",
+    "celltypes": 2,
+    "disease": "normal"
+  },
+  {
+    "id": "8623d55f-d91c-41c2-ae68-ed2072fd268d",
+    "title": "Bipolar cells of the human fovea and peripheral retina",
+    "collection": "Cell Atlas of The Human Fovea and Peripheral ",
+    "cells": 25908,
+    "sizeMB": 130,
+    "donors": 7,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "fovea centralis|peripheral region of retina",
+    "celltypes": 2,
+    "disease": "normal"
+  },
+  {
+    "id": "bc7260e0-54cf-4b0b-823d-93f5b850f757",
+    "title": "Non-neuronal cells of the human fovea and peripheral re",
+    "collection": "Cell Atlas of The Human Fovea and Peripheral ",
+    "cells": 22125,
+    "sizeMB": 141,
+    "donors": 7,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "fovea centralis|peripheral region of retina",
+    "celltypes": 4,
+    "disease": "normal"
+  },
+  {
+    "id": "3241c34f-581a-4de3-81fe-28e3de182680",
+    "title": "Cross-sectional",
+    "collection": "Persistent T cell unresponsiveness associated",
+    "cells": 17308,
+    "sizeMB": 143,
+    "donors": 10,
+    "assay": "10x 5' v1",
+    "tissue": "blood",
+    "celltypes": 29,
+    "disease": "HIV infectious disease|HIV infectious disease || leishmaniasis|HIV infectious disease || visceral leishmaniasis"
+  }
+]

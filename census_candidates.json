@@ -1,0 +1,2057 @@
+[
+  {
+    "id": "75011e96-ba37-4977-a539-fbf9f66a5e37",
+    "title": "Stromal Compartment",
+    "collection": "Human Breast Cancer Single Cell Atlas",
+    "cells": 104032,
+    "batch_condition": [
+      "batch"
+    ],
+    "nDonors": 131,
+    "nAssay": 5,
+    "assay": "10x 3' v2|10x 3' v3|10x 5' transcription profiling|10x 5' v1",
+    "tissue": "breast",
+    "disease": "HER2 positive breast carcinoma|breast apocrine carcinoma|breast cancer",
+    "nCellType": 10,
+    "suspension": "cell"
+  },
+  {
+    "id": "ea95cdd5-cf7e-4d5d-a0bd-032776d32ae5",
+    "title": "Astro - neocortex: Human variation study (HVS)",
+    "collection": "HVS: Human variation study",
+    "cells": 16319,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 78,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "neocortex",
+    "disease": "normal",
+    "nCellType": 1,
+    "suspension": "cell"
+  },
+  {
+    "id": "e34f3f89-3a48-4173-a06a-9e9803f2e2b9",
+    "title": "Oligo - neocortex: Human variation study (HVS)",
+    "collection": "HVS: Human variation study",
+    "cells": 57855,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 78,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "neocortex",
+    "disease": "normal",
+    "nCellType": 1,
+    "suspension": "cell"
+  },
+  {
+    "id": "9ea52f85-a35e-4b5b-9207-e2f1de7dbbcd",
+    "title": "L4IT - neocortex: Human variation study (HVS)",
+    "collection": "HVS: Human variation study",
+    "cells": 35171,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 78,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "neocortex",
+    "disease": "normal",
+    "nCellType": 1,
+    "suspension": "cell"
+  },
+  {
+    "id": "93091496-be48-4122-b945-9af9c22a7535",
+    "title": "Vip - neocortex: Human variation study (HVS)",
+    "collection": "HVS: Human variation study",
+    "cells": 28718,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 78,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "neocortex",
+    "disease": "normal",
+    "nCellType": 1,
+    "suspension": "cell"
+  },
+  {
+    "id": "4e374783-0152-423e-bcb6-b87cc232f64d",
+    "title": "Pvalb - neocortex: Human variation study (HVS)",
+    "collection": "HVS: Human variation study",
+    "cells": 19711,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 78,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "neocortex",
+    "disease": "normal",
+    "nCellType": 1,
+    "suspension": "cell"
+  },
+  {
+    "id": "34229bdc-a895-4394-8820-574e4028d8c6",
+    "title": "L5IT - neocortex: Human variation study (HVS)",
+    "collection": "HVS: Human variation study",
+    "cells": 31924,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 78,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "neocortex",
+    "disease": "normal",
+    "nCellType": 1,
+    "suspension": "cell"
+  },
+  {
+    "id": "3079e9b0-c6db-45c8-b998-a4555a73968e",
+    "title": "Sst - neocortex: Human variation study (HVS)",
+    "collection": "HVS: Human variation study",
+    "cells": 28943,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 78,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "neocortex",
+    "disease": "normal",
+    "nCellType": 1,
+    "suspension": "cell"
+  },
+  {
+    "id": "1fc48734-35ee-4372-885c-95fd2674c75a",
+    "title": "L23IT - neocortex: Human variation study (HVS)",
+    "collection": "HVS: Human variation study",
+    "cells": 79631,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 78,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "neocortex",
+    "disease": "normal",
+    "nCellType": 1,
+    "suspension": "cell"
+  },
+  {
+    "id": "1a974af7-8b4b-4abb-8aba-23e2979d9518",
+    "title": "L6IT - neocortex: Human variation study (HVS)",
+    "collection": "HVS: Human variation study",
+    "cells": 16668,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 78,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "neocortex",
+    "disease": "normal",
+    "nCellType": 1,
+    "suspension": "cell"
+  },
+  {
+    "id": "a41fb1c7-87d1-4840-a375-a1a6b3ab6737",
+    "title": "HiPSC-derived retinal pigmented epithelium from healthy and AMD-GA donors",
+    "collection": "HiPSC-derived retinal pigmented epithelium from healthy and ",
+    "cells": 127659,
+    "batch_condition": [
+      "Pool"
+    ],
+    "nDonors": 73,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "retinal pigment epithelial cell",
+    "disease": "age-related macular degeneration|normal",
+    "nCellType": 2,
+    "suspension": "cell"
+  },
+  {
+    "id": "d18736c3-6292-4379-919a-d6d973204c87",
+    "title": "Single-cell RNA-seq analysis reveals cell subsets and gene signatures associated with Rheu",
+    "collection": "Single-cell RNA-seq analysis reveals cell subsets and gene s",
+    "cells": 108717,
+    "batch_condition": [
+      "batch"
+    ],
+    "nDonors": 36,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "blood",
+    "disease": "normal|rheumatoid arthritis",
+    "nCellType": 15,
+    "suspension": "cell"
+  },
+  {
+    "id": "cdbff22b-a287-460d-afae-7b497e403491",
+    "title": "Bone Marrow Reference",
+    "collection": "Clearing human bone marrow reveals spatial heterogeneity of ",
+    "cells": 117308,
+    "batch_condition": [
+      "gse",
+      "donor_id"
+    ],
+    "nDonors": 31,
+    "nAssay": 2,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "bone marrow cavity",
+    "disease": "follicular lymphoma|normal|osteoarthritis",
+    "nCellType": 12,
+    "suspension": "cell"
+  },
+  {
+    "id": "df1edb87-e512-43ae-b5f4-cb179cfc2bb4",
+    "title": "scRNA-seq for GZMK+CD8+ T cells Target A Specific Acinar Cell Type in Sjögren’s Disease",
+    "collection": "Single cell and spatial transcriptomics in Sjögren’s Disease",
+    "cells": 94227,
+    "batch_condition": [
+      "Sample"
+    ],
+    "nDonors": 25,
+    "nAssay": 2,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "labial gland",
+    "disease": "Sjogren syndrome|normal",
+    "nCellType": 19,
+    "suspension": "cell"
+  },
+  {
+    "id": "a199ca73-035d-44e2-9893-4c493151db21",
+    "title": "CITEseq of JDM PBMCs",
+    "collection": "CITEseq of JDM PBMCs",
+    "cells": 105827,
+    "batch_condition": [
+      "orig.ident"
+    ],
+    "nDonors": 20,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "blood",
+    "disease": "juvenile dermatomyositis|normal",
+    "nCellType": 16,
+    "suspension": "cell"
+  },
+  {
+    "id": "72a69193-d84a-42f6-98a3-d7ef0ec0c381",
+    "title": "All-snATAC-Spatial multi-omic map of human myocardial infarction",
+    "collection": "Spatial multi-omic map of human myocardial infarction",
+    "cells": 46086,
+    "batch_condition": [
+      "sample"
+    ],
+    "nDonors": 20,
+    "nAssay": 1,
+    "assay": "10x scATAC-seq",
+    "tissue": "heart left ventricle",
+    "disease": "myocardial infarction|normal",
+    "nCellType": 8,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "9bfecd44-e6b5-4072-9b64-cb7f0a117f88",
+    "title": "IBD and HC 10x Single-cell transcriptomics data",
+    "collection": "Human inflammatory bowel disease (IBD) and healthy control 1",
+    "cells": 46700,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 18,
+    "nAssay": 2,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "mucosa of ascending colon|mucosa of descending colon|mucosa of rectum",
+    "disease": "Crohn disease|normal|ulcerative colitis",
+    "nCellType": 5,
+    "suspension": "cell"
+  },
+  {
+    "id": "b61a921b-7fa3-4b42-b455-aaaf32447920",
+    "title": "A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstruc",
+    "collection": "A Unique Cellular Organization of Human Distal Airways and I",
+    "cells": 115788,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 17,
+    "nAssay": 2,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "bronchus|segmental bronchus|terminal bronchus",
+    "disease": "chronic obstructive pulmonary disease|normal",
+    "nCellType": 44,
+    "suspension": "cell"
+  },
+  {
+    "id": "de2c780c-1747-40bd-9ccf-9588ec186cee",
+    "title": "Immunophenotyping of COVID-19 and influenza highlights the role of type I interferons in d",
+    "collection": "Immunophenotyping of COVID-19 and influenza highlights the r",
+    "cells": 59572,
+    "batch_condition": [
+      "Sample ID"
+    ],
+    "nDonors": 17,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "blood",
+    "disease": "COVID-19|influenza|normal",
+    "nCellType": 14,
+    "suspension": "cell"
+  },
+  {
+    "id": "43dc52cb-92eb-4256-b3a8-5ef220b3d292",
+    "title": "Human embryonic male gonadal tissue",
+    "collection": "Characterization of the human fetal gonad and reproductive t",
+    "cells": 31749,
+    "batch_condition": [
+      "batch"
+    ],
+    "nDonors": 12,
+    "nAssay": 2,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "epididymis|mesonephros|testis",
+    "disease": "normal",
+    "nCellType": 6,
+    "suspension": "cell"
+  },
+  {
+    "id": "c893ddc3-f25b-45e2-8c9e-155918b4261c",
+    "title": "Transcriptional responses of the human dorsal striatum in opioid use disorder implicates c",
+    "collection": "Transcriptional responses of the human dorsal striatum in op",
+    "cells": 98848,
+    "batch_condition": [
+      "sex_ontology_term_id",
+      "tissue_ontology_term_id",
+      "disease_ontology_term_id",
+      "donor_id"
+    ],
+    "nDonors": 12,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "caudate nucleus|putamen",
+    "disease": "normal|opiate dependence",
+    "nCellType": 10,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "53ce2631-3646-4172-bbd9-38b0a44d8214",
+    "title": "10x scRNA-seq from human cortex",
+    "collection": "Multi-omic profiling of the developing human cerebral cortex",
+    "cells": 45549,
+    "batch_condition": [
+      "donor_id",
+      "batch"
+    ],
+    "nDonors": 12,
+    "nAssay": 1,
+    "assay": "10x multiome",
+    "tissue": "cortical plate|dorsolateral prefrontal cortex",
+    "disease": "normal",
+    "nCellType": 13,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "7178ec0a-b0e2-45b1-beb0-879bb69d81e9",
+    "title": "Human embryonic female gonadal tissue",
+    "collection": "Characterization of the human fetal gonad and reproductive t",
+    "cells": 21049,
+    "batch_condition": [
+      "batch"
+    ],
+    "nDonors": 11,
+    "nAssay": 2,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "mesonephros|ovary",
+    "disease": "normal",
+    "nCellType": 11,
+    "suspension": "cell"
+  },
+  {
+    "id": "589fe605-6d49-4abe-bff8-1675511c689a",
+    "title": "Integration of Day 8 iPSC-Derived Embryoid Bodies with Human Embryo Published Data (10X sc",
+    "collection": "Developmental Regulation of Endothelial-to-Hematopoietic Tra",
+    "cells": 41670,
+    "batch_condition": [
+      "orig.ident"
+    ],
+    "nDonors": 9,
+    "nAssay": 2,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "dorsal lateral plate region|embryo|embryoid body",
+    "disease": "normal",
+    "nCellType": 4,
+    "suspension": "cell"
+  },
+  {
+    "id": "99e317c0-1fab-4f73-b511-859e752fd1c3",
+    "title": "Sex-Specific Control of Human Heart Maturation by the Progesterone Receptor.",
+    "collection": "Sex-Specific Control of Human Heart Maturation by the Proges",
+    "cells": 51176,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 9,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "apical region of left ventricle",
+    "disease": "normal",
+    "nCellType": 8,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "0a2d7e87-c3c0-4ed2-86df-ae18811fcc16",
+    "title": "Full Dataset",
+    "collection": "Deciphering glial contributions to CSF1R-related disorder vi",
+    "cells": 61747,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 8,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "prefrontal cortex|white matter of frontal lobe|white matter of occipital lobe",
+    "disease": "Alzheimer disease|leukoencephalopathy, diffuse hereditary, with spheroids 1|normal",
+    "nCellType": 8,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "5eb05c46-9d59-4971-8bcb-2660f74860b9",
+    "title": "Human adult and growing molar teeth",
+    "collection": "Human adult and growing molar teeth",
+    "cells": 35805,
+    "batch_condition": [
+      "batch"
+    ],
+    "nDonors": 7,
+    "nAssay": 2,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "molar dental pulp|tooth root apical papilla",
+    "disease": "normal",
+    "nCellType": 7,
+    "suspension": "cell"
+  },
+  {
+    "id": "edbfa04a-f1dd-496a-8237-df11d70621ca",
+    "title": "Human lymph nodes with partial T and B cell depletion",
+    "collection": "LNCS: Atlas of healthy human lymph nodes with and without ex",
+    "cells": 77525,
+    "batch_condition": [
+      "sample_type",
+      "donor_id"
+    ],
+    "nDonors": 7,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "cystic lymph node",
+    "disease": "normal",
+    "nCellType": 13,
+    "suspension": "cell"
+  },
+  {
+    "id": "5d3fc988-765d-48ba-bfb5-151ef2988cac",
+    "title": "Figure 1",
+    "collection": "The cellular landscape of breast cancer associated malignant",
+    "cells": 49109,
+    "batch_condition": [
+      "enriched"
+    ],
+    "nDonors": 7,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "pleural effusion",
+    "disease": "luminal A breast carcinoma|luminal B breast carcinoma|triple-negative breast carcinoma",
+    "nCellType": 9,
+    "suspension": "cell"
+  },
+  {
+    "id": "b796f27e-e191-4f2d-b40c-e6ac58163b4e",
+    "title": "adult human skin cells of health and psoriasis vulgaris",
+    "collection": "Adult human skin cells of health and psoriasis vulgaris",
+    "cells": 24126,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 6,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "skin of body",
+    "disease": "normal|psoriasis",
+    "nCellType": 21,
+    "suspension": "cell"
+  },
+  {
+    "id": "e7bd68ab-df49-44df-9b1e-8486114aeeb5",
+    "title": "Human lymph node slices cultured with and without ex vivo stimulation by liposomal TLR4 an",
+    "collection": "LNCS: Atlas of healthy human lymph nodes with and without ex",
+    "cells": 109297,
+    "batch_condition": [
+      "sample_type",
+      "donor_id"
+    ],
+    "nDonors": 6,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "cystic lymph node",
+    "disease": "normal",
+    "nCellType": 13,
+    "suspension": "cell"
+  },
+  {
+    "id": "b7efc0ba-9136-4f3f-adb2-d07849e59a3d",
+    "title": "Human Trophoblast Organoids",
+    "collection": "Human Trophoblast Organoids",
+    "cells": 67996,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 5,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "placenta",
+    "disease": "normal",
+    "nCellType": 3,
+    "suspension": "cell"
+  },
+  {
+    "id": "e500acbf-f166-4c46-b290-f93506cf26d3",
+    "title": "Figure 3",
+    "collection": "The cellular landscape of breast cancer associated malignant",
+    "cells": 37428,
+    "batch_condition": [
+      "enriched"
+    ],
+    "nDonors": 5,
+    "nAssay": 2,
+    "assay": "10x 3' v2|10x 3' v3",
+    "tissue": "pleural effusion",
+    "disease": "luminal B breast carcinoma|triple-negative breast carcinoma",
+    "nCellType": 2,
+    "suspension": "cell"
+  },
+  {
+    "id": "e2808a6e-e2ea-41b9-b38c-4a08f1677f02",
+    "title": "Dissection: Primary auditory cortex(A1)",
+    "collection": "Transcriptomic cytoarchitecture reveals principles of human ",
+    "cells": 139054,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 5,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "primary auditory cortex",
+    "disease": "normal",
+    "nCellType": 18,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "be401db3-d732-408a-b0c4-71af0458b8ab",
+    "title": "Dissection: Anterior cingulate cortex (ACC)",
+    "collection": "Transcriptomic cytoarchitecture reveals principles of human ",
+    "cells": 135462,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 5,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "anterior cingulate cortex",
+    "disease": "normal",
+    "nCellType": 18,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "716a4acc-919e-4326-9672-ebe06ede84e6",
+    "title": "Dissection: Dorsolateral prefrontal cortex (DFC)",
+    "collection": "Transcriptomic cytoarchitecture reveals principles of human ",
+    "cells": 113339,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 5,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "dorsolateral prefrontal cortex",
+    "disease": "normal",
+    "nCellType": 18,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "3294d050-6eeb-4a00-b24c-71aacc9b777f",
+    "title": "Human pancreatic islet cells",
+    "collection": "A transcriptional cross species map of pancreatic islet cell",
+    "cells": 26474,
+    "batch_condition": [
+      "sample"
+    ],
+    "nDonors": 5,
+    "nAssay": 1,
+    "assay": "10x 3' v2",
+    "tissue": "islet of Langerhans",
+    "disease": "normal",
+    "nCellType": 4,
+    "suspension": "cell"
+  },
+  {
+    "id": "f32c2c13-bb1a-4ffd-a457-60b64ecfa4cb",
+    "title": "Dissection: Cerebral cortex (Cx) - Precentral gyrus (PrCG) - Primary motor cortex - M1C",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 116576,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 4,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "primary motor cortex",
+    "disease": "normal",
+    "nCellType": 35,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "f5b0810c-1664-4a62-ad06-be1d9964aa8b",
+    "title": "Dissection: Angular gyrus (AnG)",
+    "collection": "Transcriptomic cytoarchitecture reveals principles of human ",
+    "cells": 110752,
+    "batch_condition": [
+      "donor_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "angular gyrus",
+    "disease": "normal",
+    "nCellType": 18,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "ff7d15fa-f4b6-4a0e-992e-fd0c9d088ded",
+    "title": "Dissection: Cerebral cortex (Cx) - Cuneus, rostral part - Area Prostriata - Pro",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 28051,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "cuneus cortex",
+    "disease": "normal",
+    "nCellType": 21,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "fe1a73ab-a203-45fd-84e9-0f7fd19efcbd",
+    "title": "Dissection: Amygdaloid complex (AMY) - basolateral nuclear group (BLN) - basolateral nucle",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 35285,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "basolateral amygdaloid nuclear complex",
+    "disease": "normal",
+    "nCellType": 28,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "fa554686-fc07-44dd-b2de-b726d82d26ec",
+    "title": "Dissection: Cerebral cortex (Cx) - Superior occipital gyrus (SOG) - Areas 19 and MT - A19",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 29674,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 19",
+    "disease": "normal",
+    "nCellType": 23,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "f8dda921-5fb4-4c94-a654-c6fc346bfd6d",
+    "title": "Dissection: Cerebral cortex (Cx) - Occipitotemporal (fusiform) gyrus, temporal part (FuGt)",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 31899,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "temporal fusiform gyrus",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "f5a04dff-d394-4023-8811-65494e8bb11d",
+    "title": "Dissection: Basal nuclei (BN) - Putamen - Pu",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 34416,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "putamen",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "f502c312-05dc-4fd4-a762-92a63e92b539",
+    "title": "Dissection: Paleocortex (PalCx) - Anterior Olfactory Nucleus - AON",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 31230,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "anterior olfactory nucleus",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "f3565fda-499a-4d20-bd92-563c09954c42",
+    "title": "Dissection: Pons (Pn) - Pontine reticular formation (PnRF) - parabrachial nuclei - PB",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 24155,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "parabrachial nucleus",
+    "disease": "normal",
+    "nCellType": 26,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "ed33c203-233a-476a-a56b-28da945fdd32",
+    "title": "Dissection: Cerebral cortex (Cx) - Cuneus, caudal part - Peristriate Cortex - V2",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 32638,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "extrastriate cortex",
+    "disease": "normal",
+    "nCellType": 23,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "ecd9230d-c571-4dab-abd3-8b54c74833f0",
+    "title": "Dissection: Thalamus (THM) - lateral nuclear complex of thalamus (LNC) - Pulvinar of thala",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 46453,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "pulvinar nucleus",
+    "disease": "normal",
+    "nCellType": 30,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "e8681d74-ac9e-4be5-be14-1cf1bbd54dd7",
+    "title": "Dissection: Thalamus (THM) - Anterior nuclear complex - ANC",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 31307,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "anterior nuclear group",
+    "disease": "normal",
+    "nCellType": 29,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "e5b1115b-a486-49bb-bda3-8261822836e0",
+    "title": "Dissection: Cerebral cortex (Cx) - Caudal cingulate gyrus (CgGC) - A23",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 35359,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 23",
+    "disease": "normal",
+    "nCellType": 22,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "e1f595f6-ba2c-495e-9bee-7056f116b1e4",
+    "title": "Dissection: Cerebral cortex (Cx) - Middle Temporal Gyrus - MTG",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 107301,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "middle temporal gyrus",
+    "disease": "normal",
+    "nCellType": 28,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "dd03ce70-3243-4c96-9561-330cc461e4d7",
+    "title": "Dissection: Cerebral cortex (Cx) - Perirhinal gyrus (PRG) - A35-A36",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 23732,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "perirhinal cortex",
+    "disease": "normal",
+    "nCellType": 23,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "db1d2c1b-2ee1-45d5-9d53-69a327cd77e6",
+    "title": "Dissection: Cerebral cortex (Cx) - Middle frontal gyrus (MFG) - A46",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 31065,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 46",
+    "disease": "normal",
+    "nCellType": 23,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "d582f63a-3c88-4e38-8cd3-8682dbe40f64",
+    "title": "Dissection: Cerebral cortex (Cx) - Posterior intermediate orbital gyrus (POrG) - Caudal di",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 34919,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 13",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "d2b5efc1-14c6-4b5f-bd98-40f9084872d7",
+    "title": "Dissection: Tail of Hippocampus (HiT) - Caudal Hippocampus - CA1-CA3",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 36886,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "hippocampal field",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "d288b10a-643e-44bd-b451-96e9588b2ee5",
+    "title": "Dissection: Cerebral cortex (Cx) - Supramarginal gyrus (SMG) - A40",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 39053,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 40",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "d2514440-d747-4d8d-b2c7-b58ef8b71fbe",
+    "title": "Dissection: Thalamus (THM) - posterior nuclear complex of thalamus (PoN) - lateral genicul",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 48856,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "lateral geniculate body",
+    "disease": "normal",
+    "nCellType": 31,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "d02287f3-408b-438d-9131-999e460cbd0e",
+    "title": "Dissection: Paleocortex (PalCx) - Piriform cortex - Pir",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 36941,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "piriform cortex",
+    "disease": "normal",
+    "nCellType": 27,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "ca20e2ac-5676-4158-b5d0-0c2b15898b19",
+    "title": "Dissection: Basal nuclei (BN) - Globus pallidus (GP) - Internal segment of globus pallidus",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 33968,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "globus pallidus",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "c2aad8fc-b63b-4f9b-9cfd-baf7bc9c1771",
+    "title": "Dissection: Cerebral cortex (Cx) - Temporal pole (TP) - Temporopolar area - A38",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 37642,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 38",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "a84face4-eb30-4f43-994f-c6a13a097808",
+    "title": "Dissection: Cerebral cortex (Cx) - Cingulate gyrus, retrosplenial (CgGrs) - A29-A30",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 34078,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "retrosplenial region",
+    "disease": "normal",
+    "nCellType": 23,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "a7b4f565-691d-43ea-bf4a-d2d1d52bb4b4",
+    "title": "Dissection: Thalamus (THM) - Lateral nuclear complex of thalamus (LNC) - ventral group of ",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 27111,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "lateral nuclear group of thalamus",
+    "disease": "normal",
+    "nCellType": 27,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "a59ba9fa-1407-4f15-8c56-d3637421570d",
+    "title": "Dissection: Cerebellum (CB) - Lateral hemisphere of cerebellum - CBL",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 28028,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "cerebrocerebellum",
+    "disease": "normal",
+    "nCellType": 20,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "a4116666-d295-4443-a174-0acc283f92c4",
+    "title": "Dissection: Midbrain (M) - Superior colliculus and nearby nuclei - SC",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 29907,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "midbrain tectum",
+    "disease": "normal",
+    "nCellType": 26,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "a19b218b-1c0a-4618-b41f-7c216c623ec6",
+    "title": "Dissection: Cerebral cortex (Cx) - Posterior parahippocampal gyrus (PPH) - TH-TL",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 40677,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "posterior parahippocampal gyrus",
+    "disease": "normal",
+    "nCellType": 27,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "9f499d32-400d-4c42-ac9a-fb1481844fee",
+    "title": "Dissection: Tail of Hippocampus (HiT) - Caudal Hippocampus - CA4-DGC",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 56367,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "dentate gyrus of hippocampal formation",
+    "disease": "normal",
+    "nCellType": 29,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "949ec7fc-ac54-47c9-bb6f-ee9e67688cce",
+    "title": "Dissection: Cerebral cortex (Cx) - Short insular gyri - Granular insular cortex - Ig",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 38937,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "granular insular cortex",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "900fdf13-150d-4695-9f8c-4c09105ba2eb",
+    "title": "Dissection: Pons (Pn) - efferent nuclei of cranial nerves in pons - PnEN",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 47416,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "pontine tegmentum",
+    "disease": "normal",
+    "nCellType": 26,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "88a01d4a-5197-45be-b5ae-e019aef43376",
+    "title": "Dissection: Cerebral cortex (Cx) - Superior Temporal Gyrus - STG",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 40565,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "superior temporal gyrus",
+    "disease": "normal",
+    "nCellType": 26,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "7db0c178-b0a4-442f-ba54-e9e1633a84bb",
+    "title": "Dissection: Cerebral cortex (Cx) - Parietal operculum (PaO) - Gustatory cortex - A43",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 42834,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 43",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "7d3ab174-e433-40fc-a352-6fe71b1a19f9",
+    "title": "Dissection: Amygdaloid complex (AMY) - Basolateral nuclear group (BLN) - lateral nucleus -",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 28984,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "lateral amygdaloid nucleus",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "7cd3c321-e487-4b51-a8af-9bf671b59fe5",
+    "title": "Dissection: Pons (Pn) - other nuclei in pontine tegmentum (XPnTg) - dorsal tegmental nucle",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 26095,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "dorsal tegmental nucleus",
+    "disease": "normal",
+    "nCellType": 26,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "7c1c3d47-3166-43e5-9a95-65ceb2d45f78",
+    "title": "Dissection: Pons (Pn) - Pontine reticular formation - PnRF",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 49512,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "pontine reticular formation",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "7b316f62-7fa0-4b95-bac9-e90866038a85",
+    "title": "Dissection: Amygdaloid complex (AMY) - Central nuclear group - CEN",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 42699,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "central amygdaloid nucleus",
+    "disease": "normal",
+    "nCellType": 30,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "77c1c785-809f-4065-8c54-6a0170783256",
+    "title": "Dissection: Cerebral cortex (Cx) - Subcallosal Gyrus (SCG) - Subgenual (subcallosal) divis",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 37767,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 25",
+    "disease": "normal",
+    "nCellType": 26,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "77044335-0ac5-4406-9b3f-8cdd3656d67b",
+    "title": "Dissection: Pons (Pn) - afferent nuclei of cranial nerves in pons - PnAN",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 23349,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "pontine tegmentum",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "715327a6-7978-4896-ba91-69d6b04dbbfb",
+    "title": "Dissection: Body of hippocampus (HiB) - Rostral DG-CA4",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 40191,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "dentate gyrus of hippocampal formation",
+    "disease": "normal",
+    "nCellType": 33,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "70e4f35b-c98c-45a1-9aa9-2053b07315dd",
+    "title": "Dissection: Basal forebrain (BF) - septal nuclei - SEP",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 40815,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "septal nuclear complex",
+    "disease": "normal",
+    "nCellType": 35,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "6ed0bb6c-a9e3-4ba6-9436-7c8fd4e206f0",
+    "title": "Dissection: Cerebral cortex (Cx) - Inferior frontal gyrus (IFG) - Ventrolateral prefrontal",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 38259,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "inferior frontal gyrus",
+    "disease": "normal",
+    "nCellType": 23,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "64f4ad90-a422-400a-944d-4ce0f39594a7",
+    "title": "Dissection: Pons (Pn) - Pontine Nucleus - PN",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 33641,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "pontine nuclear group",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "639ffc23-14db-4060-9027-3c90314200f8",
+    "title": "Dissection: Cerebral cortex (Cx) - Supraparietal lobule (SPL) - Posterosuperior (dorsal) p",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 35290,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "superior parietal cortex",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "5e5ab909-f73f-4b57-98a0-6d2c5662f6a4",
+    "title": "Dissection: Midbrain (M) - Inferior colliculus and nearby nuclei - IC",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 32306,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "midbrain tectum",
+    "disease": "normal",
+    "nCellType": 28,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "5bc23cb2-8cfc-4960-bab1-c3027fbeefc4",
+    "title": "Dissection: Hypothalamus (HTH) - mammillary region of HTH (HTHma) - mammillary nucleus - M",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 28155,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "mammillary body",
+    "disease": "normal",
+    "nCellType": 32,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "52f18bc3-52d9-487b-bf8f-f0b7aa684b09",
+    "title": "Dissection: Midbrain (M) - Substantia Nigra - SN",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 59505,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "substantia nigra",
+    "disease": "normal",
+    "nCellType": 34,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "52ea546e-9229-40ef-b048-a2e694dd73e8",
+    "title": "Dissection: Cerebral cortex (Cx) - Anterior parahippocampal gyrus, posterior part (APH) - ",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 50362,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "medial entorhinal cortex",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "529bb209-9d7b-44da-bfa4-f6e4745c46c2",
+    "title": "Dissection: Basal nuclei (BN) - Body of the Caudate - CaB",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 32678,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "body of caudate nucleus",
+    "disease": "normal",
+    "nCellType": 22,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "4d43082e-59cd-43ac-b77d-54d55519c881",
+    "title": "Dissection: Cerebral cortex (Cx) - Rostral gyrus (RoG) - Dorsal division of MFC - A32",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 24808,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 32",
+    "disease": "normal",
+    "nCellType": 21,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "4976b234-9028-4b4b-8a2f-8ac59d636219",
+    "title": "Dissection: Cerebellum (CB) - Cerebellar Vermis - CBV",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 71874,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "cerebellar vermis",
+    "disease": "normal",
+    "nCellType": 21,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "46ff9dc2-3d87-4b36-91aa-ffa8aa13c52e",
+    "title": "Dissection: Cerebral cortex (Cx) - Anterior parahippocampal gyrus (AG) - Lateral entorhina",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 32745,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "lateral entorhinal cortex",
+    "disease": "normal",
+    "nCellType": 26,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "4593c820-512d-4805-a10f-c0b864a7cc8c",
+    "title": "Dissection: Amygdaloid complex (AMY) - basolateral nuclear group (BLN) - basomedial nucleu",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 31090,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "accessory basal amygdaloid nucleus",
+    "disease": "normal",
+    "nCellType": 29,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "43b7e156-65b3-4a7b-8c7a-08528e4b21d0",
+    "title": "Dissection: Basal forebrain (BF) - substantia innominata and nearby nuclei - SI",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 38205,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "substantia innominata",
+    "disease": "normal",
+    "nCellType": 29,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "421e5f54-5de7-425f-b399-34ead0651ce1",
+    "title": "Dissection: Cerebral cortex (Cx) - Frontal agranular insular cortex - FI",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 34949,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "agranular insular cortex",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "40318d39-3d8f-49f4-8455-a2e1365c5c5b",
+    "title": "Dissection: Basal nuclei (BN) - Nucleus Accumbens - NAC",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 30132,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "nucleus accumbens",
+    "disease": "normal",
+    "nCellType": 26,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "3f31f8ce-bbf6-4df8-8203-aa240ed03026",
+    "title": "Dissection: Cerebral cortex (Cx) - Cingulate gyrus, rostral (CgGr) - Ventral division of M",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 32157,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 24",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "31f04740-c712-4c4b-a3f8-55c0506b3034",
+    "title": "Dissection: Claustrum - Cla",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 40165,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "claustrum of brain",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "27d91086-cfe3-4e33-9282-bd1246e5ce8e",
+    "title": "Dissection: Cerebral cortex (Cx) - Long insular gyri (LIG) - Dysgranular insular cortex - ",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 39696,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "agranular insular cortex",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "1cf24082-59de-4029-ac81-6e398768af3a",
+    "title": "Dissection: Cerebral cortex (Cx) - Inferior temporal gyrus - ITG",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 29522,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "inferior temporal gyrus",
+    "disease": "normal",
+    "nCellType": 23,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "1b767f95-d0a0-4a3d-b394-cc665d86c3dc",
+    "title": "Dissection: Extended amygdala (EXA) - Bed nucleus of stria terminalis and nearby - BNST",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 34933,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "bed nucleus of stria terminalis",
+    "disease": "normal",
+    "nCellType": 32,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "1a018108-b4b6-457b-ba15-046d5e98c169",
+    "title": "Dissection: Myelencephalon (medulla oblongata) (Mo) - precerebellar nuclei (PrCbN) - infer",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 21534,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "inferior olivary complex",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "19b21f40-db42-4a71-a0d6-913e83b17784",
+    "title": "Dissection: Head of hippocampus (HiH) - Tail of Hippocampus (HiT) - Subicular cortex - Sub",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 41568,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "subicular complex",
+    "disease": "normal",
+    "nCellType": 27,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "18500fcd-9960-49cb-8a8e-7d868dc14efe",
+    "title": "Dissection: Basal nuclei (BN) - Globus pallidus (GP) - External segment of globus pallidus",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 50830,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "globus pallidus",
+    "disease": "normal",
+    "nCellType": 28,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "1185a7d3-a9c1-4280-9ba5-d61895b15cac",
+    "title": "Dissection: Amygdaloid complex (AMY) - corticomedial nuclear group - CMN",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 38331,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "corticomedial nuclear complex",
+    "disease": "normal",
+    "nCellType": 28,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "095940cb-7422-4510-96e2-cbafd961eb88",
+    "title": "Dissection: Cerebellum (CB) - Cerebellar deep nuclei - CbDN",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 52045,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "cerebellar nuclear complex",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "07b1d7c8-5c2e-42f7-9246-26f746cd6013",
+    "title": "Dissection: Myelencephalon (medulla oblongata) (Mo) - afferent nuclei of cranial nerves in",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 27210,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "nucleus of medulla oblongata",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "f15e263b-6544-46cb-a46e-e33ab7ce8347",
+    "title": "Ischemia-snRNA-Spatial multi-omic map of human myocardial infarction",
+    "collection": "Spatial multi-omic map of human myocardial infarction",
+    "cells": 19722,
+    "batch_condition": [
+      "sample"
+    ],
+    "nDonors": 3,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "heart left ventricle",
+    "disease": "myocardial infarction",
+    "nCellType": 9,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "f9034091-2e8f-4ac6-9874-e7b7eb566824",
+    "title": "Dissection: Myelencephalon (medulla oblongata) (Mo) - medullary reticular formation (MoRF)",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 23120,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "nucleus of medulla oblongata",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "d6a5b240-cc8f-45c1-ad36-2fc291e15e8e",
+    "title": "Dissection: Midbrain (M) - Pretectal region - PTR",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 25875,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "pretectal region",
+    "disease": "normal",
+    "nCellType": 27,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "a5b5d1f3-dd8b-44f6-a685-15f0f741c062",
+    "title": "Dissection: Thalamus (THM) - Subthalamic nucleus and nearby - STH",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 20162,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "subthalamic nucleus",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "9ec34295-ab16-47e2-af33-b884143e520b",
+    "title": "Dissection: Midbrain (M) - Substantia Nigra, Red Nucleus, and nearby nuclei - SN-RN",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 49110,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "midbrain nucleus",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "9372df2d-13d6-4fac-980b-919a5b7eb483",
+    "title": "Dissection: Midbrain (M) - Periaqueductal gray and nearby nuclei - PAG",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 33794,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "gray matter of midbrain",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "93131426-0124-4ab4-a013-9dfbcd99d467",
+    "title": "Dissection: Epithalamus - ETH",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 24327,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "epithalamus",
+    "disease": "normal",
+    "nCellType": 27,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "5a73f63f-18a2-49b5-b431-2c469c41a41b",
+    "title": "Dissection: Thalamus (THM) - medial nuclear complex of thalamus (MNC) - mediodorsal nucleu",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 20916,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "medial dorsal nucleus of thalamus",
+    "disease": "normal",
+    "nCellType": 27,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "4724c395-0c46-46d2-81f7-60fd271fb488",
+    "title": "Dissection: Head of hippocampus (HiH) - Uncal DG-CA4",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 35350,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "dentate gyrus of hippocampal formation",
+    "disease": "normal",
+    "nCellType": 25,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "3f56901c-dd4a-47d6-b60b-7b0c0111cfb2",
+    "title": "Dissection: Head of hippocampus (HiH) - Uncal CA1-CA3",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 37911,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "hippocampal field",
+    "disease": "normal",
+    "nCellType": 29,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "381aa407-317a-40ef-8048-7ce0eacc4266",
+    "title": "Dissection: Thalamus (THM) - lateral nuclear complex of thalamus (LNC) - lateral posterior",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 26172,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "lateral posterior nucleus of thalamus",
+    "disease": "normal",
+    "nCellType": 27,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "367b55f4-d543-49aa-90e8-4765fcb8c687",
+    "title": "Dissection: Thalamus (THM) - intralaminar nuclear complex (ILN) - posterior group of intra",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 24354,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "intralaminar nuclear group",
+    "disease": "normal",
+    "nCellType": 28,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "35c8a04c-8639-4d15-8228-765d8d93fc96",
+    "title": "Dissection: Hypothalamus (HTH) - supraoptic region of HTH - HTHso (anterior hypothalamic n",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 16753,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "hypothalamus",
+    "disease": "normal",
+    "nCellType": 24,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "182f6a56-7360-4924-a74e-1772e07b3031",
+    "title": "Dissection: Body of hippocampus (HiB) - Rostral CA1-CA3",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 28724,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "hippocampal field",
+    "disease": "normal",
+    "nCellType": 31,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "03d38670-1444-4001-bc53-9936e61d9b20",
+    "title": "Dissection: Hypothalamus (HTH) - preoptic region of HTH - HTHpo (medial preoptic nucleus, ",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 20027,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 2,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "hypothalamus",
+    "disease": "normal",
+    "nCellType": 27,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "4b83f213-b96b-4c87-a884-9b81faddb194",
+    "title": "CortexCultures4Days11DaysInVitro",
+    "collection": "Single cell RNA-seq of slice explant cultures of human embry",
+    "cells": 22370,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 1,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "telencephalon",
+    "disease": "normal",
+    "nCellType": 11,
+    "suspension": "cell"
+  },
+  {
+    "id": "21722308-5091-4b63-9c07-4f116ab9a7b3",
+    "title": "SL040",
+    "collection": "Single-cell RNA sequencing of glioblastoma cases with tissue",
+    "cells": 135482,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 1,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "right temporal lobe",
+    "disease": "glioblastoma",
+    "nCellType": 13,
+    "suspension": "cell"
+  },
+  {
+    "id": "145dcf6a-2461-4fa3-a0af-7fc56db0bd33",
+    "title": "SL057",
+    "collection": "Single-cell RNA sequencing of glioblastoma cases with tissue",
+    "cells": 123236,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 1,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "right temporal lobe",
+    "disease": "glioblastoma",
+    "nCellType": 14,
+    "suspension": "cell"
+  },
+  {
+    "id": "78c62d4e-abf1-405b-bb51-368720814529",
+    "title": "Bone marrow organoids (BMO)",
+    "collection": "Generation of complex human induced pluripotent stem cell-de",
+    "cells": 31040,
+    "batch_condition": [
+      "bmo"
+    ],
+    "nDonors": 1,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "bone marrow",
+    "disease": "normal",
+    "nCellType": 5,
+    "suspension": "cell"
+  },
+  {
+    "id": "fbf173f9-f809-4d84-9b65-ae205d35b523",
+    "title": "Dissection: Thalamus (THM) - lateral nuclear complex of thalamus (LNC) - lateral posterior",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 17660,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 1,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "nucleus of dorsal thalamus",
+    "disease": "normal",
+    "nCellType": 19,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "f20f44ef-a0d4-4d94-87de-037fd47141f0",
+    "title": "Dissection: Hypothalamus (HTH) - mammillary region of HTH (HTHma) - tuberal region of HTH ",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 18728,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 1,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "hypothalamus",
+    "disease": "normal",
+    "nCellType": 27,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "acae7679-d077-461c-b857-ee6ccfeb267f",
+    "title": "Dissection: Head of hippocampus (HiH) - Uncal CA1",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 39147,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 1,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "uncal CA1",
+    "disease": "normal",
+    "nCellType": 28,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "8039c63d-08b0-4fc9-af0f-5b57f08ca0da",
+    "title": "Dissection: Perirhinal cortex (area 35) (A35) - rostral subdivision of area 35 - A35r",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 17535,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 1,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "Brodmann (1909) area 35",
+    "disease": "normal",
+    "nCellType": 16,
+    "suspension": "nucleus"
+  },
+  {
+    "id": "090da8ea-46e8-40df-bffc-1f78e1538d27",
+    "title": "Dissection: Spinal cord - SpC",
+    "collection": "Human Brain Cell Atlas v1.0",
+    "cells": 24190,
+    "batch_condition": [
+      "sample_id"
+    ],
+    "nDonors": 1,
+    "nAssay": 1,
+    "assay": "10x 3' v3",
+    "tissue": "spinal cord",
+    "disease": "normal",
+    "nCellType": 22,
+    "suspension": "nucleus"
+  }
+]
