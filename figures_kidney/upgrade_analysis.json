@@ -1,0 +1,139 @@
+{
+ "weight_sweep": {
+  "flip_points": [
+   [
+    0.113,
+    "unintegrated",
+    "scanvi"
+   ],
+   [
+    0.863,
+    "scanvi",
+    "scvi"
+   ]
+  ],
+  "winner_at": {
+   "0.00": "unintegrated",
+   "0.20": "scanvi",
+   "0.40": "scanvi",
+   "0.50": "scanvi",
+   "0.60": "scanvi",
+   "0.80": "scanvi",
+   "1.00": "scvi"
+  }
+ },
+ "pairwise_thresholds": [
+  {
+   "a": "combat",
+   "b": "harmony",
+   "critical_w": 0.0992,
+   "order": "combat>harmony for w<0.099, harmony>combat for w>0.099"
+  },
+  {
+   "a": "combat",
+   "b": "scanvi",
+   "critical_w": 0.0823,
+   "order": "combat>scanvi for w<0.082, scanvi>combat for w>0.082"
+  },
+  {
+   "a": "combat",
+   "b": "scvi",
+   "critical_w": 0.4942,
+   "order": "combat>scvi for w<0.494, scvi>combat for w>0.494"
+  },
+  {
+   "a": "combat",
+   "b": "unintegrated",
+   "critical_w": 0.219,
+   "order": "combat>unintegrated for w<0.219, unintegrated>combat for w>0.219"
+  },
+  {
+   "a": "harmony",
+   "b": "scanvi",
+   "critical_w": 0.0855,
+   "order": "harmony>scanvi for w<0.086, scanvi>harmony for w>0.086"
+  },
+  {
+   "a": "harmony",
+   "b": "scvi",
+   "critical_w": 0.4549,
+   "order": "harmony>scvi for w<0.455, scvi>harmony for w>0.455"
+  },
+  {
+   "a": "harmony",
+   "b": "unintegrated",
+   "critical_w": 0.7752,
+   "order": "harmony>unintegrated for w<0.775, unintegrated>harmony for w>0.775"
+  },
+  {
+   "a": "scanvi",
+   "b": "scvi",
+   "critical_w": 0.8621,
+   "order": "scanvi>scvi for w<0.862, scvi>scanvi for w>0.862"
+  },
+  {
+   "a": "scanvi",
+   "b": "unintegrated",
+   "critical_w": 0.1126,
+   "order": "scanvi>unintegrated for w<0.113, unintegrated>scanvi for w>0.113"
+  },
+  {
+   "a": "scvi",
+   "b": "unintegrated",
+   "critical_w": 0.4616,
+   "order": "scvi>unintegrated for w<0.462, unintegrated>scvi for w>0.462"
+  }
+ ],
+ "exclude_scanvi": {
+  "flip_points": [
+   [
+    0.22,
+    "unintegrated",
+    "combat"
+   ],
+   [
+    0.495,
+    "combat",
+    "scvi"
+   ]
+  ],
+  "rank_at_w04": [
+   "combat",
+   "unintegrated",
+   "harmony",
+   "scvi"
+  ]
+ },
+ "pareto": [
+  {
+   "method": "combat",
+   "batch": 0.17,
+   "bio": 0.836,
+   "pareto_optimal": true
+  },
+  {
+   "method": "harmony",
+   "batch": 0.024,
+   "bio": 0.852,
+   "pareto_optimal": true
+  },
+  {
+   "method": "scanvi",
+   "batch": 0.806,
+   "bio": 0.779,
+   "pareto_optimal": true
+  },
+  {
+   "method": "scvi",
+   "batch": 0.913,
+   "bio": 0.109,
+   "pareto_optimal": true
+  },
+  {
+   "method": "unintegrated",
+   "batch": 0.016,
+   "bio": 0.879,
+   "pareto_optimal": true
+  }
+ ]
+}

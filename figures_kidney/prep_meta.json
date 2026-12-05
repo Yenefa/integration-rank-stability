@@ -1,0 +1,33 @@
+{
+ "batch_axis": "dataset",
+ "n_datasets": 2,
+ "n_cells_after_qc": 15980,
+ "n_genes_total": 31875,
+ "n_hvg": 3000,
+ "batches": {
+  "KIDNEY_A": 8000,
+  "KIDNEY_B": 7980
+ },
+ "tiers": {
+  "t50": {
+   "n_cells": 7990,
+   "n_genes": 3000,
+   "batches": {
+    "KIDNEY_A": 3999,
+    "KIDNEY_B": 3991
+   },
+   "donors": 18,
+   "cell_types": 5
+  },
+  "t100": {
+   "n_cells": 15980,
+   "n_genes": 3000,
+   "batches": {
+    "KIDNEY_A": 8000,
+    "KIDNEY_B": 7980
+   },
+   "donors": 18,
+   "cell_types": 5
+  }
+ }
+}
