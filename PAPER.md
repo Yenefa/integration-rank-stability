@@ -338,7 +338,7 @@ Two things follow. First, in the blood cohort the champion changes with the weig
 
 **Stability and task-optimality are different properties.** A maximally stable leaderboard can be systematically wrong for a specific research task. We call the property that decides this **task-optimum reachability**: whether there exists a weight at which the composite selects the method that is actually best for the task. The audit that measures it is cheap — score the candidate methods on the task readout, compute the exact winner envelope, and read off the reachable window. When that window is empty, the composite is not usable for that task and the method should be chosen on the task readout directly; the unreachable gap quantifies what is lost by relying on the composite anyway.
 
-The name is ours and is offered as a description of what we measured; whether an equivalent notion already exists in the multi-criteria decision analysis or benchmark-validity literature is the subject of a separate literature check, and we make no claim of priority for the concept itself.
+**Relation to existing concepts.** The underlying notion is not new to multi-criteria decision analysis, and we do not claim it as a new concept. Asking whether a weight vector exists that ranks a given alternative first is exactly the question behind the rank acceptability index of stochastic multicriteria acceptability analysis (SMAA), in which an alternative whose acceptability is zero cannot be ranked first under any sampled weight vector [34, 35]. The same existence-versus-necessity distinction is formalised in robust ordinal regression, which separates preference relations that hold for all compatible weight vectors from those that hold for at least one [36]. The classical counterpart for weighted sums is that they can only reach supported (convex) Pareto-optimal solutions [37]. What is specific to our setting is the target: in SMAA and robust ordinal regression the alternative one asks about is defined by the same criteria being aggregated, whereas here the question is whether a method that is best for an *external* downstream task can be selected by an evaluation system built from different criteria. To our knowledge that question has not been posed for single-cell integration benchmarks, but we have not carried out a systematic survey of the benchmark-validity literature and make no claim of priority.
 
 ### What the cohorts imply for practice
 
@@ -444,6 +444,10 @@ Code, pre-registration, deviation log, figures and result tables: https://github
 31. Rofin M, Mikhailov V, Florinsky M, Kravchenko A. Vote'n'Rank: revision of benchmarking with social choice theory. *EACL* 2023. doi:10.18653/v1/2023.eacl-main.48
 32. Alzahrani NA, et al. When benchmarks are targets: revealing the sensitivity of LLM leaderboards. *ACL* 2024. doi:10.18653/v1/2024.acl-long.744
 33. Yan J, Mao C. An infeasibility condition for rank reversal in the AHP. *Axioms* 2025. doi:10.3390/axioms14120860
+34. Tervonen T, Figueira J. A survey on stochastic multicriteria acceptability analysis methods. *Journal of Multi-Criteria Decision Analysis* 2007. doi:10.1002/mcda.407
+35. Tervonen T, Lahdelma R. Implementing stochastic multicriteria acceptability analysis. *European Journal of Operational Research* 2007. doi:10.1016/j.ejor.2005.12.037
+36. Corrente S, Greco S, Kadziński M, Słowiński R. Robust ordinal regression in preference learning and ranking. *Machine Learning* 2013. doi:10.1007/s10994-013-5365-4
+37. Emmerich MTM, Deutz AH. A tutorial on multiobjective optimization: fundamentals and evolutionary methods. *Natural Computing* 2018. doi:10.1007/s11047-018-9685-y
 
 ---
 

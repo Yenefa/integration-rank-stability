@@ -1,7 +1,7 @@
 # 参考文献核查记录（REFERENCES_AUDIT）
 
-**核查日期**：2026-12-06
-**核查范围**：`PAPER.md` 中出现的全部 DOI（33 条）
+**核查日期**：2026-12-06（初次）；2026-12-07 追加 4 条 MCDA 文献并重新核实
+**核查范围**：`PAPER.md` 中出现的全部 DOI（37 条）
 **核查方式**：Crossref REST API（`/works/{doi}`）逐条直查；arXiv DOI 因不在 Crossref 注册，改用 DataCite API（`/dois/{doi}`）核查。
 **原始结果**：`references_verification.json`
 
@@ -9,8 +9,8 @@
 
 | 项目 | 数量 |
 |---|---|
-| 文中出现的 DOI 总数 | 33 |
-| Crossref 核实通过 | 31 |
+| 文中出现的 DOI 总数 | 37 |
+| Crossref 核实通过 | 35 |
 | DataCite 核实通过（arXiv 预印本） | 2 |
 | **未能核实** | **0** |
 
@@ -51,6 +51,11 @@
 | 31 | 10.18653/v1/2023.eacl-main.48 | Crossref | 会议论文 | 2023 | EACL 2023 | OK |
 | 32 | 10.18653/v1/2024.acl-long.744 | Crossref | 会议论文 | 2024 | ACL 2024 | OK |
 | 33 | 10.3390/axioms14120860 | Crossref | 期刊论文 | 2025 | Axioms | OK |
+
+| 34 | 10.1002/mcda.407 | Crossref | 期刊论文 | 2007 | Journal of Multi-Criteria Decision Analysis | OK |
+| 35 | 10.1016/j.ejor.2005.12.037 | Crossref | 期刊论文 | 2007 | European Journal of Operational Research | OK |
+| 36 | 10.1007/s10994-013-5365-4 | Crossref | 期刊论文 | 2013 | Machine Learning | OK |
+| 37 | 10.1007/s11047-018-9685-y | Crossref | 期刊论文 | 2018 | Natural Computing | OK |
 
 ## 三、年份口径说明
 
