@@ -71,6 +71,37 @@
 
 说明：Kendiukhov（2026）虽在基因调控网络基准领域，但已系统量化「跨评估协议轴的排名不稳定性」，因此本研究的定位应是「把该思路带入单细胞整合并给出解析预测规则」，而非声称首次提出排名不稳定性分析。
 
+## 七、多准则决策分析（MCDA）相关文献（2026-12-06 补充）
+
+本节说明：本研究的核心对象（把多个评价准则加权聚合成一个方法排名）在决策科学中是一个成熟问题——**加权求和模型的权重稳定区间（weight stability interval, WSI）**。下表文献均经 Crossref / OpenAlex / Europe PMC 核实 DOI（检索日期 2026-12-06）。
+
+| 主题 | 文献 | DOI | 与本研究的关系 |
+|---|---|---|---|
+| **权重稳定区间（经典出处）** | Mareschal B (1988) Weight stability intervals in multicriteria decision aid. *EJOR* 33(1):54–64 | 10.1016/0377-2217(88)90254-8 | **本研究临界权重 w* 的理论出处**。w* 是「两方案、两准则」情形下 WSI 的端点。必须作为既有理论引用，不得声称理论原创。 |
+| **权重稳定区间（精确解析算法）** | O'Shea R, Deeney P, Triantaphyllou E, Díaz-Balteiro L, Tarim ŞA (2026) Weight stability intervals for multi-criteria decision analysis using the weighted sum model. *Expert Systems with Applications* 296:128460 | 10.1016/j.eswa.2025.128460 | 与本研究方法最接近的新文献：同为「加权求和 + 权重稳定区间 + 帕累托支配识别最敏感权重」。本研究与其差异在于两准则闭式解与单细胞整合场景。 |
+| **权重空间可接受性分析** | Lahdelma R, Hokkanen J, Salminen P (1998) SMAA—Stochastic multiobjective acceptability analysis. *EJOR* | 10.1016/S0377-2217(97)00163-X | **「第一名稳定性 vs 全排名稳定性」的现成工具**：名次可接受性指数 P(rank=1) 对应第一名稳定性，完整名次分布对应全排名稳定性。 |
+| SMAA 综述 | Tervonen T, Figueira JR (2008) A survey on SMAA methods. *JMCDA* | 10.1002/mcda.407 | 方法族综述。 |
+| 稳健序数回归 | Greco S, Mousseau V, Słowiński R (2007) Ordinal regression revisited. *EJOR* | 10.1016/j.ejor.2007.08.013 | 用一组相容价值函数代替单一权重，给出「必要/可能」偏好关系。 |
+| **加权求和与帕累托前沿** | Marler RT, Arora JS (2010) The weighted sum method for multi-objective optimization: new insights. *Struct Multidisc Optim* | 10.1007/s00158-009-0460-7 | 正权重下加权求和只能得到**凸**前沿上的解；权重扫描等价于沿一条射线的标量化。 |
+| 秩反转（AHP 起点） | Belton V, Gear T (1983) On a short-coming of Saaty's method of analytic hierarchies. *Omega* | 10.1016/0305-0483(83)90047-6 | 秩反转问题的原始证据。注意：MCDA 的 rank reversal 多指**增删备选项**引发的 IIA 型反转，本研究是**权重扰动**引发的敏感性反转，术语须区分。 |
+| 秩反转的合法性 | Saaty TL, Vargas LG (1984) The legitimacy of rank reversal. *Omega* | 10.1016/0305-0483(84)90052-5 | 论证反转有时「合法」；支持把不同权重解读为不同的科学偏好，而非一律判为缺陷。 |
+| 秩反转综述（跨方法） | Aires RFF, Ferreira L (2018) The rank reversal problem in multi-criteria decision making: a literature review. *Pesquisa Operacional* | 10.1590/0101-7438.2018.038.02.0331 | 证明秩反转非 AHP 独有（TOPSIS/PROMETHEE/ELECTRE 亦有）。 |
+| 秩反转「不可能发生」条件 | Yan J, Mao C (2025) An infeasibility condition for rank reversal in the AHP. *Axioms* | 10.3390/axioms14120860 | 与本研究「被支配的方法对永不反转」同构的先例。 |
+| 复合指标敏感性 | Saisana M, Saltelli A, Tarantola S (2005) Uncertainty and sensitivity analysis techniques as tools for the quality assessment of composite indicators. *JRSS-A* | 10.1111/j.1467-985X.2005.00350.x | 综合得分排行榜的方法学标尺。 |
+| 复合排名可信度 | Billaut J-C, Bouyssou D, Vincke Ph (2009) Should you believe in the Shanghai ranking? An MCDM view. *Scientometrics* | 10.1007/s11192-009-0115-x | 与本研究处境完全同构：剖析加权聚合排名对指标/权重选择的敏感性。 |
+| **排行榜 top-k vs 全局稳定性** | Oyarhoseini H, Lin J, Karimi A-H (2026) A unified perturbation framework for analyzing leaderboard stability and manipulation. *arXiv* | 10.48550/arXiv.2605.15761 | 直接对应本研究的「第一名/top-k 稳定性 vs 全排名一致性（Kendall τ）」分层。 |
+| benchmark 聚合即社会选择问题 | Rofin M, Mikhailov V, Florinsky M, Kravchenko A (2023) Vote'n'Rank: revision of benchmarking with social choice theory. *EACL* | 10.18653/v1/2023.eacl-main.48 | 批评默认平均分聚合，用社会选择理论重设计聚合规则。 |
+| LLM 排行榜敏感性 | Alzahrani NA et al. (2024) When benchmarks are targets: revealing the sensitivity of LLM leaderboards. *ACL* | 10.18653/v1/2024.acl-long.744 | 近年最直接的类比：排行榜对选项顺序、指标与聚合细节高度敏感。 |
+| MCDA 五十 年综述 | Greco S, Słowiński R, Wallenius J (2024) Fifty years of MCDA. *EJOR* | 10.1016/j.ejor.2024.07.038 | 引言总括引用。 |
+| 排名稳健性系数 | Paradowski B, Wątróbski J, Sałabun W (2025) Novel coefficients for improved robustness in MCDA. *Artificial Intelligence Review* | 10.1007/s10462-025-11307-6 | Rank Stability 系数，可与本研究两层指标互补。 |
+
+### 与本研究的理论关系（写作口径）
+
+- **既有理论**：可加价值函数下，帕累托支配 ⇒ 任意非负权重下得分不低；帕累托不可比 ⇒ 存在权重使次序相反。二维情形下临界权重即一条直线方程的解——这正是 Mareschal (1988) 权重稳定区间在「两方案、两准则」下的特例，O'Shea 等 (2026) 已给出加权求和模型精确 WSI 的解析算法。
+- **本研究的新增**（限于 2026-12-06 前的检索范围）：在单细胞整合排行榜上系统应用并验证该理论；给出「不可比 ⇔ 反转」的显式刻画与闭式临界权重；提出并区分**第一名安全余量**与**全排名安全余量**两层稳定性度量；在四个队列上给出实证审计。
+- **不得声称**：权重稳定性理论原创，或「首次发现排名随权重变化」。
+- **术语**：本研究讨论的是权重扰动导致的敏感性反转，区别于 MCDA 中通常所指的、增删备选项引发的 IIA 型 rank reversal。
+
 ## 七、未能核实条目（不入表）
 
 1. iLISI/cLISI 归属 Korsunsky 2019：摘要与可访问全文均未能确认该归属。

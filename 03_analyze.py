@@ -37,6 +37,9 @@ res_var = {}
 for metric in ALL_M + ["overall"]:
     shares = ss_share(norm[metric], {
         "method": norm["method"], "seed": norm["seed"], "tier": norm["tier"]})
+    # the design is fully crossed and balanced, so the three main-effect sums of
+    # squares are orthogonal; whatever is left is interaction plus residual noise
+    shares["residual"] = max(0.0, 1.0 - sum(shares.values()))
     res_var[metric] = shares
 var_df = pd.DataFrame(res_var).T
 var_df.to_csv(f"{RES}/variance_decomposition.csv")
@@ -55,7 +58,11 @@ for _ in range(1000):
     rr = avg[cols].rank(ascending=False).sum(axis=1)
     boot.append(12 * ((rr - rr.mean())**2).sum() / (k**2 * (n**3 - n)))
 ci = np.percentile(boot, [2.5, 97.5])
-summary = {"kendall_W": float(W), "W_ci95": [float(ci[0]), float(ci[1])],
+summary = {"kendall_W": float(W),
+           # NOTE: this interval resamples METRICS; it measures sensitivity to metric
+           # selection and is not a confidence interval over data. The run-level
+           # bootstrap CI is produced by 07_kendall_audit.py.
+           "metric_resample_interval95": [float(ci[0]), float(ci[1])],
            "method_means_overall": norm.groupby("method")["overall"].mean().to_dict(),
            "method_sd_overall": norm.groupby("method")["overall"].std().to_dict()}
 json.dump(summary, open(f"{RES}/summary.json", "w"), indent=1)
@@ -124,7 +131,7 @@ ax2.set_yticks(range(len(ALL_M))); ax2.set_yticklabels(ALL_M)
 for i in range(len(ALL_M)):
     for j in range(len(ranks.index)):
         ax2.text(j, i, int(ranks.iloc[j, i]), ha="center", va="center", fontsize=7)
-ax2.set_title(f"Kendall's W = {W:.2f}  (95% CI {ci[0]:.2f}-{ci[1]:.2f})", fontsize=8)
+ax2.set_title(f"Kendall's W = {W:.2f}  (metric-resample interval {ci[0]:.2f}-{ci[1]:.2f})", fontsize=8)
 ax2.text(-0.18, 1.04, "b", transform=ax2.transAxes, fontsize=11, fontweight="bold")
 fig.savefig(f"{FIG}/fig4_variance_rank.png", dpi=300, bbox_inches="tight", facecolor="white")
 fig.savefig(f"{FIG}/fig4_variance_rank.pdf", bbox_inches="tight", facecolor="white")
@@ -132,5 +139,5 @@ fig.savefig(f"{FIG}/fig4_variance_rank.pdf", bbox_inches="tight", facecolor="whi
 print("runs:", len(df))
 print("overall by method:\n", norm.groupby("method")["overall"].agg(["mean", "std"]).sort_values("mean", ascending=False).to_string())
 print("\nvariance shares:\n", var_df.round(3).to_string())
-print("\nKendall W = %.3f  CI95 = [%.3f, %.3f]" % (W, ci[0], ci[1]))
+print("\nKendall W = %.3f  metric-resample interval = [%.3f, %.3f]" % (W, ci[0], ci[1]))
 print("ANALYZE_DONE")

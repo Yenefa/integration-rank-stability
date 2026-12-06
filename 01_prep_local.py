@@ -8,7 +8,8 @@ sc.settings.verbosity = 0
 
 ALL_TAGS = {"b3a5a10f": "BM_leukemic", "cd4c96bb": "BM_healthy",
             "5b25a46f": "PBMC_longitudinal", "3241c34f": "PBMC_crosssectional",
-            "9df60c57": "KIDNEY_A", "9ea768a2": "KIDNEY_B"}
+            "9df60c57": "KIDNEY_A", "9ea768a2": "KIDNEY_B",
+            "dc30c3ec": "BRAIN_WM"}
 _only = os.environ.get("BPLUS_TAGS")
 TAGS = {k: v for k, v in ALL_TAGS.items() if (_only is None or k in _only.split(","))}
 print("using datasets:", list(TAGS.values()), flush=True)
@@ -38,6 +39,9 @@ n_ds = len(parts)
 # batch axis: dataset when >=2 datasets are available, otherwise donor.
 # BPLUS_BATCH_AXIS=donor forces the donor axis on the same cells (batch-definition experiment).
 batch_col = os.environ.get("BPLUS_BATCH_AXIS") or ("dataset" if n_ds >= 2 else "donor")
+# per-dataset cell cap; the locked validation protocol allows a single-dataset cohort
+# to keep all cells (BPLUS_MAX_PER_DS=0 means "no cap")
+MAX_PER_DS = int(os.environ.get("BPLUS_MAX_PER_DS", "8000")) or 10 ** 9
 print("batch axis:", batch_col, flush=True)
 
 # cell-type filter: >=2 datasets if cross-cohort, otherwise >=1% of cohort
@@ -61,7 +65,7 @@ parts = [p[:, common].copy() for p in parts]
 rng = np.random.default_rng(0)
 sampled = []
 for p in parts:
-    n = min(8000, p.n_obs)
+    n = min(MAX_PER_DS, p.n_obs)
     idx = np.sort(rng.choice(p.n_obs, size=n, replace=False))
     sampled.append(p[idx].copy())
 adata = ad.concat(sampled, join="inner", label=None)

@@ -1,0 +1,64 @@
+{
+  "selected": {
+    "id": "dc30c3ec-46d6-4cd8-8ec1-b544a3d0f503",
+    "collection_id": "16c1e722-96ae-4bf6-b408-cd7f8918484f",
+    "collection": "Single nuclei RNA- sequencing from the white matte",
+    "title": "Oligodendrocytes in MS",
+    "cells": 17799,
+    "sizeMB": 43,
+    "donors": 9,
+    "celltypes": 11,
+    "assay": "10x 3' v2",
+    "tissue": "brain|brain white matter"
+  },
+  "all_candidates": [
+    {
+      "id": "dc30c3ec-46d6-4cd8-8ec1-b544a3d0f503",
+      "collection_id": "16c1e722-96ae-4bf6-b408-cd7f8918484f",
+      "collection": "Single nuclei RNA- sequencing from the white matte",
+      "title": "Oligodendrocytes in MS",
+      "cells": 17799,
+      "sizeMB": 43,
+      "donors": 9,
+      "celltypes": 11,
+      "assay": "10x 3' v2",
+      "tissue": "brain|brain white matter"
+    },
+    {
+      "id": "8e47ed12-c658-4252-b126-381df8d52a3d",
+      "collection_id": "17481d16-ee44-49e5-bcf0-28c0780d8c4a",
+      "collection": "Single-Cell Sequencing of Developing Human Gut Rev",
+      "title": "Paediatric Human Gut (4-14y)",
+      "cells": 22502,
+      "sizeMB": 202,
+      "donors": 15,
+      "celltypes": 31,
+      "assay": "10x 3' v2",
+      "tissue": "ileal mucosa"
+    },
+    {
+      "id": "d7cff847-6403-44a6-ad8a-2f5a783639dd",
+      "collection_id": "22ccff12-9a18-4b01-ba10-302df57a01f8",
+      "collection": "Single-nucleus transcriptome analysis reveals cell",
+      "title": "NAC region",
+      "cells": 20571,
+      "sizeMB": 230,
+      "donors": 8,
+      "celltypes": 11,
+      "assay": "10x 3' v3",
+      "tissue": "nucleus accumbens"
+    },
+    {
+      "id": "2dc198e1-e0a6-4e88-b7a3-4b66be7e4a4a",
+      "collection_id": "30704a65-1b50-409b-9cf6-1f26bf644c99",
+      "collection": "Single cell RNA sequencing of pediatric bronchoalv",
+      "title": "Epithelial and immune cells - Bronchoalveolar lava",
+      "cells": 13687,
+      "sizeMB": 103,
+      "donors": 36,
+      "celltypes": 10,
+      "assay": "10x 3' v3",
+      "tissue": "lung"
+    }
+  ]
+}
