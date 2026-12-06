@@ -1,0 +1,1 @@
+stat -c%s ~/research/bplus/data/44882825*.h5ad 2>/dev/null

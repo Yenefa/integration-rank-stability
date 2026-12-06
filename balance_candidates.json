@@ -1,0 +1,128 @@
+[
+ {
+  "id": "7178ec0a-b0e2-45b1-beb0-879bb69d81e9",
+  "collection": "222e800b-c9cb-4572-831d-48f8c2ef66b9",
+  "title": "Human embryonic female gonadal tissue",
+  "cells": 21049,
+  "sizeMB": 273,
+  "donors": 11,
+  "ct": 11
+ },
+ {
+  "id": "6ba45a2b-0a29-454f-a580-41b0e540c06b",
+  "collection": "30704a65-1b50-409b-9cf6-1f26bf644c99",
+  "title": "T/NK cells - Bronchoalveolar lavage from",
+  "cells": 15511,
+  "sizeMB": 77,
+  "donors": 36,
+  "ct": 9
+ },
+ {
+  "id": "2dc198e1-e0a6-4e88-b7a3-4b66be7e4a4a",
+  "collection": "30704a65-1b50-409b-9cf6-1f26bf644c99",
+  "title": "Epithelial and immune cells - Bronchoalv",
+  "cells": 13687,
+  "sizeMB": 103,
+  "donors": 36,
+  "ct": 10
+ },
+ {
+  "id": "b796f27e-e191-4f2d-b40c-e6ac58163b4e",
+  "collection": "b1fd6a09-eb76-44ca-822d-68318548094c",
+  "title": "adult human skin cells of health and pso",
+  "cells": 24126,
+  "sizeMB": 167,
+  "donors": 6,
+  "ct": 21
+ },
+ {
+  "id": "d7cff847-6403-44a6-ad8a-2f5a783639dd",
+  "collection": "22ccff12-9a18-4b01-ba10-302df57a01f8",
+  "title": "NAC region",
+  "cells": 20571,
+  "sizeMB": 230,
+  "donors": 8,
+  "ct": 11
+ },
+ {
+  "id": "43a1506b-aa9e-46a3-b288-d210f4595ddf",
+  "collection": "2d42fb2f-e635-466e-a2f4-9ea34f2e0feb",
+  "title": "Late tip organoid",
+  "cells": 20475,
+  "sizeMB": 269,
+  "donors": 15,
+  "ct": 8
+ },
+ {
+  "id": "43560d7c-acd6-4ede-830d-c9ffc6cd0862",
+  "collection": "0c8a364b-97b5-4cc8-a593-23c38c6f0ac5",
+  "title": "Natural killer T cells from human health",
+  "cells": 16665,
+  "sizeMB": 122,
+  "donors": 24,
+  "ct": 9
+ },
+ {
+  "id": "be39785b-67cb-4177-be19-a40ee3747e45",
+  "collection": "1df8c90d-d299-4b2e-a54d-a5a80f36e780",
+  "title": "ccRCC - Single-cell analyses of renal ce",
+  "cells": 20509,
+  "sizeMB": 221,
+  "donors": 7,
+  "ct": 9
+ },
+ {
+  "id": "be884a28-0eac-4eca-9c23-1294a93cf56e",
+  "collection": "10bf5c50-8d85-4c5f-94b4-22c1363d9f31",
+  "title": "Intratumoral heterogeneity in recurrent ",
+  "cells": 35637,
+  "sizeMB": 170,
+  "donors": 8,
+  "ct": 9
+ },
+ {
+  "id": "44882825-0da1-4547-b721-2c6105d4a9d1",
+  "collection": "3a2af25b-2338-4266-aad3-aa8d07473f50",
+  "title": "Human tonsil complete integrated cell se",
+  "cells": 32607,
+  "sizeMB": 247,
+  "donors": 7,
+  "ct": 22
+ },
+ {
+  "id": "4b6af54a-4a21-46e0-bc8d-673c0561a836",
+  "collection": "03cdc7f4-bd08-49d0-a395-4487c0e5a168",
+  "title": "non-immune cells",
+  "cells": 18386,
+  "sizeMB": 245,
+  "donors": 6,
+  "ct": 9
+ },
+ {
+  "id": "8e47ed12-c658-4252-b126-381df8d52a3d",
+  "collection": "17481d16-ee44-49e5-bcf0-28c0780d8c4a",
+  "title": "Paediatric Human Gut (4-14y)",
+  "cells": 22502,
+  "sizeMB": 202,
+  "donors": 15,
+  "ct": 31
+ },
+ {
+  "id": "de2c780c-1747-40bd-9ccf-9588ec186cee",
+  "collection": "4f889ffc-d4bc-4748-905b-8eb9db47a2ed",
+  "title": "Immunophenotyping of COVID-19 and influe",
+  "cells": 59572,
+  "sizeMB": 265,
+  "donors": 17,
+  "ct": 14
+ },
+ {
+  "id": "8b2e5453-faf7-46ea-9073-aea69b283cb7",
+  "collection": "fbc5881f-1ee3-4ffe-8095-35e15e1a08fc",
+  "title": "Urethral luminal epithelia are castratio",
+  "cells": 28847,
+  "sizeMB": 274,
+  "donors": 6,
+  "ct": 9
+ }
+]

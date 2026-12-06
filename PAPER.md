@@ -93,6 +93,10 @@ Two margins were computed relative to the pre-registered weight $w_{pre} = 0.4$:
 
 These are distinct quantities and were reported separately throughout.
 
+### Quantifying donor composition balance
+
+Where the batch axis is donor, the difficulty of the integration task depends on how differently donors are composed. We quantified this before downloading any expression data, using only the Census obs layer (donor × cell-type counts): for each donor we computed the Jensen–Shannon divergence between that donor's cell-type distribution and the pooled cohort distribution, and report the mean and maximum across donors. This makes "composition-balanced" an operational, pre-download criterion rather than a qualitative judgement.
+
 ### Cell-type-stratified batch mixing (CiLISI diagnostic)
 
 To test whether a low iLISI reflects genuine non-mixing or an artefact of cell-type composition being confounded with batch, we recomputed iLISI on neighbourhood graphs built *within* each cell type (≥ 100 cells, ≥ 2 batches present), using the standard median-of-Simpson-index definition and $(iLISI - 1)/(n_{batches} - 1)$ normalisation. This was applied to the unintegrated and Harmony embeddings.
