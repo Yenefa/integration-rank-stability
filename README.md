@@ -1,4 +1,4 @@
-# Integration rank stability — pre-registered evaluation
+# Beyond Ranking Stability: A Task-Aware Audit of Single-Cell Batch-Integration Benchmarks
 
 Pre-registered study asking a narrow, falsifiable question: **how much of a single-cell batch-integration leaderboard can be relied upon, and can that be computed from the score table the benchmark already produces?**
 

@@ -4,13 +4,13 @@
 
 **Date:** [to be completed by the corresponding author]
 
-**Manuscript title:** Quantifying and predicting rank instability in single-cell batch-integration benchmarks
+**Manuscript title:** Beyond Ranking Stability: A Task-Aware Audit of Single-Cell Batch-Integration Benchmarks
 
 ---
 
 Dear Editors,
 
-We submit for your consideration an original research article entitled "Quantifying and predicting rank instability in single-cell batch-integration benchmarks".
+We submit for your consideration an original research article entitled "Beyond Ranking Stability: A Task-Aware Audit of Single-Cell Batch-Integration Benchmarks".
 
 Batch-integration methods are routinely selected on the basis of benchmark leaderboards that are computed once, on one data configuration, with one composite score. Our study asks a narrower and, we believe, practically useful question: what can a benchmark say about the stability of its own ranking, using only quantities it already reports?
 
