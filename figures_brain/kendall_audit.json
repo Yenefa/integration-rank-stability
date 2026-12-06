@@ -1,0 +1,22 @@
+{
+ "kendall_W": 0.376,
+ "run_bootstrap_ci95": [
+  0.32,
+  0.504
+ ],
+ "metric_resample_interval95": [
+  0.328,
+  0.968
+ ],
+ "W_by_tier": {
+  "t100": 0.326,
+  "t50": 0.424
+ },
+ "n_methods": 5,
+ "n_metrics": 5,
+ "n_runs": 30,
+ "H2_threshold": 0.7,
+ "H2_supported_point_estimate": true,
+ "H2_run_ci_excludes_0.7": true,
+ "note": "run_bootstrap_ci95 resamples runs within method and is the sampling uncertainty within this cohort; metric_resample_interval95 measures sensitivity to metric selection and is NOT a confidence interval over data. Cross-cohort generalisation is evidenced by the per-cohort W values, not by either interval."
+}

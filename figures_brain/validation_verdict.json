@@ -1,0 +1,49 @@
+{
+ "cohort": "results_brain",
+ "n_runs": 30,
+ "C1_method_variance_ge_50pct": {
+  "pass": true,
+  "per_metric": {
+   "iLISI": true,
+   "batch_ASW": true,
+   "cLISI": true,
+   "celltype_ASW": true,
+   "ARI": true,
+   "overall": true
+  }
+ },
+ "C2_kendall_W_below_0.7": {
+  "pass": true,
+  "W": 0.376,
+  "run_bootstrap_ci95": [
+   0.32,
+   0.504
+  ]
+ },
+ "C3_harmony_dominates_scvi": {
+  "pass": true,
+  "detail": {
+   "harmony_batch": 0.9292347048876515,
+   "scvi_batch": 0.8437481747406035,
+   "harmony_bio": 0.9296228602621279,
+   "scvi_bio": 0.3278463470378662
+  }
+ },
+ "replicated": 3,
+ "stability_margins": {
+  "first_place_margin": null,
+  "full_ranking_margin": 0.025484,
+  "winner_at_w_pre": "harmony"
+ },
+ "n_invertible_pairs": 3,
+ "pareto_optimal": [
+  "harmony"
+ ],
+ "overall_by_method": {
+  "combat": 0.2387,
+  "harmony": 0.9295,
+  "scanvi": 0.7607,
+  "scvi": 0.5342,
+  "unintegrated": 0.513
+ }
+}

@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Batch integration is a prerequisite for most multi-cohort single-cell analyses, and method choice is routinely justified by benchmark leaderboards computed once, on one data configuration, with one composite score. That a leaderboard moves when its weighting moves is already established in the single-cell literature and, more fundamentally, is a textbook result in multi-criteria decision analysis (MCDA): weight stability intervals for the weighted sum model have been known since Mareschal (1988). We therefore do not claim the phenomenon, nor the mathematics. We ask what a single-cell integration benchmark can say about *its own* instability, and audit four public cohorts with a pre-registered design: five methods (unintegrated baseline, ComBat, Harmony, scVI, scANVI), five metrics (iLISI, batch ASW, cLISI, cell-type ASW, ARI), 30 integrations per cohort (5 methods × 3 seeds × 2 cohort sizes), on bone marrow (15,671 cells, 458-gene targeted panel), blood (16,000 cells, whole transcriptome), a kidney composition-imbalance stress cohort, and a brain white-matter single-nucleus cohort from an unrelated study. Method identity dominated variance in every cohort (66.5–99.8%). Metric discordance was reproducible (Kendall's W = 0.360 and 0.344, run-level 95% CI upper bounds 0.472 and 0.344) and was exactly the set of Pareto-incomparable method pairs. Two stability margins must be distinguished: the distance from the chosen weight to the nearest winner change (first-place margin) and to the nearest inversion of any pair (full-ranking margin). The pre-registered 0.4 weight sat 0.334 from the nearest winner change in bone marrow but 0.0003 in blood, where the winner flips at w = 0.4003. We propose that benchmarks report the Pareto set, both margins and the count of invertible pairs, all computable from the score table at no additional cost.
+Batch integration is a prerequisite for most multi-cohort single-cell analyses, and method choice is routinely justified by benchmark leaderboards computed once, on one data configuration, with one composite score. That a leaderboard moves when its weighting moves is already established in the single-cell literature and, more fundamentally, is a textbook result in multi-criteria decision analysis (MCDA): weight stability intervals for the weighted sum model have been known since Mareschal (1988). We therefore do not claim the phenomenon, nor the mathematics. We ask what a single-cell integration benchmark can say about *its own* instability, and audit four public cohorts with a pre-registered design: five methods (unintegrated baseline, ComBat, Harmony, scVI, scANVI), five metrics (iLISI, batch ASW, cLISI, cell-type ASW, ARI), 30 integrations per cohort (5 methods × 3 seeds × 2 cohort sizes), on bone marrow (15,671 cells, 458-gene targeted panel), blood (16,000 cells, whole transcriptome), a kidney composition-imbalance stress cohort, and a brain white-matter single-nucleus cohort from an unrelated study. Method identity dominated variance in every cohort (66.5–99.8%). Metric discordance was reproducible (Kendall's W = 0.360 and 0.344, run-level 95% CI upper bounds 0.472 and 0.344) and was exactly the set of Pareto-incomparable method pairs. Two stability margins must be distinguished: the distance from the chosen weight to the nearest winner change (first-place margin) and to the nearest inversion of any pair (full-ranking margin). The pre-registered 0.4 weight sat 0.333 from the nearest winner change in bone marrow but 0.0003 in blood, where the winner flips at w = 0.4003. An independent validation cohort from an unrelated study, selected by a rule locked before download, replicated all three structural criteria (method variance 85.5–99.1%; W = 0.376, run-level 95% CI [0.320, 0.504]; Harmony Pareto-dominates scVI) while producing a different winner — Harmony, which could not be displaced at any weight. We propose that benchmarks report the Pareto set, both margins and the count of invertible pairs, all computable from the score table at no additional cost.
 
 ---
 
@@ -157,7 +157,7 @@ Removing both silhouette metrics, whose assumptions are known to be violated (Ra
 
 ### Replication in a whole-transcriptome cohort: structure conserved, winner not
 
-The blood cohort reproduced the structural findings but not the specific ranking. Composite scores were scANVI 0.741 ± 0.045 and Harmony 0.741 ± 0.045 (statistically indistinguishable), unintegrated 0.664 ± 0.002, ComBat 0.498 ± 0.068, scVI 0.399 ± 0.020. Kendall's W was 0.344 (95% CI 0.152–0.968); method variance was 66.5–98.3%.
+The blood cohort reproduced the structural findings but not the specific ranking. Composite scores were scANVI 0.741 ± 0.045 and Harmony 0.741 ± 0.045 (statistically indistinguishable), unintegrated 0.664 ± 0.002, ComBat 0.498 ± 0.068, scVI 0.399 ± 0.020. Kendall's W was 0.344 (run-level 95% CI 0.144–0.344); method variance was 66.5–98.3%.
 
 Three features replicated: metric discordance (W ≈ 0.34–0.36 in both cohorts), method-dominated variance, and strict dominance of scVI by Harmony (batch 0.846 vs 0.755; biology 0.672 vs 0.162).
 
@@ -165,7 +165,7 @@ Two features did not. First, the winner flip occurred at $w^* = 0.401$, only 0.0
 
 ### Changing the batch axis changes the leaderboard
 
-Re-running the same design on a single bone-marrow cohort with donor as the batch axis (15 donors, 7,679 cells) produced a different order: scANVI 0.670, ComBat 0.354, unintegrated 0.323, scVI 0.311, Harmony 0.307, with Kendall's W = 0.144 (95% CI 0.040–0.808). Harmony moved from first on batch mixing to last on the composite; ComBat moved from last to second. Because this comparison also changes the cell set, we report it as a sensitivity observation rather than a controlled contrast.
+Re-running the same design on a single bone-marrow cohort with donor as the batch axis (15 donors, 7,679 cells) produced a different order: scANVI 0.670, ComBat 0.354, unintegrated 0.323, scVI 0.311, Harmony 0.307, with Kendall's W = 0.144 (run-level 95% CI 0.056–0.176). Harmony moved from first on batch mixing to last on the composite; ComBat moved from last to second. Because this comparison also changes the cell set, we report it as a sensitivity observation rather than a controlled contrast.
 
 ### Stress test: when the metric assumptions fail
 
@@ -183,11 +183,12 @@ Because an inversion exists exactly when two methods are Pareto-incomparable, th
 
 | Cohort | Pareto-optimal methods | Invertible pairs (of 10) | Kendall's W |
 |---|---|---|---|
+| Brain (validation) | 1 of 5 | 3 | 0.376 |
 | Bone marrow | 2 of 5 | 4 | 0.360 |
 | Blood | 3 of 5 | 6 | 0.344 |
 | Kidney (stress) | 5 of 5 | 10 | 0.080 |
 
-The relationship is not strictly monotone between the first two cohorts, but the extreme case is unambiguous: when composition imbalance pushes every method onto the frontier, no weighting can order them, and metric concordance collapses. In other words, **rank instability is a property of the cohort's Pareto structure, not of the metrics themselves** — a benchmark can therefore predict its own instability from its score table before any weighting is chosen.
+The relationship is not strictly monotone between the first two cohorts, but the extremes are unambiguous: when every method is pushed onto the frontier (kidney), no weighting can order them and concordance collapses; when a single method dominates everything (brain, Harmony alone Pareto-optimal), only 3 of 10 pairs can invert and the winner cannot be displaced at any weight. In other words, **rank instability is a property of the cohort's Pareto structure, not of the metrics themselves** — a benchmark can therefore predict its own instability from its score table before any weighting is chosen.
 
 ### scANVI's advantage is label-dependent
 
@@ -202,6 +203,22 @@ scANVI is trained with the cell-type labels against which three of the five metr
 In bone marrow the supervision gain over scVI was +0.886 cLISI, +0.943 cell-type ASW and +0.898 ARI, against −0.103 iLISI and −0.079 batch ASW. In blood the same pattern held (+0.701, +0.865, +0.548 against +0.008, −0.411).
 
 The practical consequence is that scANVI's first place in the bone-marrow and blood composites is carried by the label-dependent component. We therefore report scANVI as a semi-supervised upper bound rather than as a competitor on equal terms, and every ranking in this paper is accompanied by the scANVI-excluded version.
+
+### Independent validation in an unrelated study
+
+The validation protocol (Supplementary File 2) was locked and committed before the cohort was downloaded. Its mechanical selection rule returned a single-nucleus brain white-matter dataset from an unrelated study (17,648 cells after QC, 20,110 genes, 9 donors, 10 cell types, 10x 3' v2) with donor as the batch axis. Thirty integrations were run with the same design.
+
+**All three replication criteria were met (3/3).**
+
+| Criterion | Result |
+|---|---|
+| C1 — method explains ≥ 50% of variance | Yes: 85.5–99.1% across metrics (overall 99.1%) |
+| C2 — Kendall's W < 0.7 with run-level CI excluding 0.7 | Yes: W = 0.376, 95% CI [0.320, 0.504] |
+| C3 — Harmony Pareto-dominates scVI | Yes: batch 0.929 vs 0.844; biology 0.930 vs 0.328 |
+
+Composite scores were Harmony 0.930, scANVI 0.761, scVI 0.534, unintegrated 0.513, ComBat 0.239. Two features distinguish this cohort from the others. First, **Harmony was the winner at every weight in the unit interval**, so the first-place margin is undefined — the top of the leaderboard cannot be moved by reweighting at all, even though the full-ranking margin is only 0.0255. Second, **Harmony was the sole Pareto-optimal method**, so only 3 of 10 pairs can invert. The kidney cohort, where all five methods were Pareto-optimal, is the opposite extreme of the same scale.
+
+The direction of the result is therefore not reproducible across cohorts — scANVI led in bone marrow, tied in blood, and Harmony led everywhere in brain — while the three structural properties were reproduced without exception. The same pattern held for scANVI's label dependence: in this cohort too, scANVI was not better than scVI on label-free metrics (rank 3 versus 2) while being better on label-dependent ones (rank 2 versus 5).
 
 ### What the cohorts imply for practice
 

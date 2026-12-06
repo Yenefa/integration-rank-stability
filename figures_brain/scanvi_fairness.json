@@ -1,0 +1,57 @@
+{
+ "per_method": [
+  {
+   "method": "combat",
+   "label_free_score": 0.0469,
+   "label_dependent_score": 0.2534,
+   "rank_label_free": 5,
+   "rank_label_dependent": 4,
+   "rank_shift": 1
+  },
+  {
+   "method": "harmony",
+   "label_free_score": 1.0,
+   "label_dependent_score": 0.9424,
+   "rank_label_free": 1,
+   "rank_label_dependent": 1,
+   "rank_shift": 0
+  },
+  {
+   "method": "scanvi",
+   "label_free_score": 0.7987,
+   "label_dependent_score": 0.7703,
+   "rank_label_free": 3,
+   "rank_label_dependent": 2,
+   "rank_shift": 1
+  },
+  {
+   "method": "scvi",
+   "label_free_score": 0.9035,
+   "label_dependent_score": 0.2121,
+   "rank_label_free": 2,
+   "rank_label_dependent": 5,
+   "rank_shift": -3
+  },
+  {
+   "method": "unintegrated",
+   "label_free_score": 0.3158,
+   "label_dependent_score": 0.6274,
+   "rank_label_free": 4,
+   "rank_label_dependent": 3,
+   "rank_shift": 1
+  }
+ ],
+ "supervision_gain": {
+  "bio_metrics": {
+   "cLISI": 0.7517,
+   "celltype_ASW": 0.7351,
+   "ARI": -0.1704
+  },
+  "batch_metrics": {
+   "iLISI": -0.0178,
+   "batch_ASW": -0.1661
+  }
+ },
+ "scanvi_better_on_label_free": false,
+ "scanvi_better_on_label_dependent": true
+}
