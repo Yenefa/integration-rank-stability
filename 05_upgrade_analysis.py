@@ -1,16 +1,18 @@
-"""Rank-inversion audit (corrected).
+"""Rank-inversion audit using the tested core module (rankinversion.py).
 
-Fixes vs the earlier version:
-1. Pairwise inversion DIRECTION is derived from the sign of the score difference at w=0,
-   instead of being hard-coded as "a>b for w<w*, b>a for w>w*".
-2. Critical weights are computed in closed form (exact), not read off a 1001-point grid.
-3. Two distinct safety margins are reported relative to the pre-registered weight:
-   - first_place_margin: distance to the nearest weight where the TOP method changes
-   - full_ranking_margin: distance to the nearest weight where ANY method pair inverts
+Reported quantities:
+  - exact critical weight per pair, direction from the leaders at w=0 and w=1
+  - upper-envelope winner trajectory and the weights at which the winner set changes
+  - first-place margin (None when the winner never changes) and full-ranking margin
+  - Pareto set and the number of observable inversions
 """
-import os, json, itertools, numpy as np, pandas as pd
+import os, sys, json
+import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rankinversion import analyse_all, winner_at, winner_trajectory, winner_changes, margins
 
 RES = os.path.expanduser(os.environ.get("BPLUS_RES", "~/research/bplus/results"))
 FIG = os.path.expanduser(os.environ.get("BPLUS_FIG", "~/research/bplus/figures"))
@@ -18,96 +20,75 @@ W_PRE = float(os.environ.get("BPLUS_WPRE", "0.4"))
 os.makedirs(FIG, exist_ok=True)
 
 df = pd.read_csv(f"{RES}/runs_normalised.csv")
-BATCH_M = ["iLISI", "batch_ASW"]; BIO_M = ["cLISI", "celltype_ASW", "ARI"]
 g = df.groupby("method")[["batch_score", "bio_score"]].mean()
-methods = list(g.index)
-print("=== method means ===")
-print(g.round(4).to_string())
+scores = {m: (float(g.loc[m, "batch_score"]), float(g.loc[m, "bio_score"])) for m in g.index}
+methods = list(scores)
 
-def composite(m, w):
-    return w * g.loc[m, "batch_score"] + (1 - w) * g.loc[m, "bio_score"]
+pairs = analyse_all(scores)
+segs = winner_trajectory(scores)
+changes = winner_changes(scores)
+mg = margins(scores, W_PRE)
 
-# ---------- exact pairwise critical weights, direction from sign at w=0 ----------
-pairs = []
-for a, b in itertools.combinations(methods, 2):
-    dB = g.loc[a, "batch_score"] - g.loc[b, "batch_score"]
-    dG = g.loc[a, "bio_score"] - g.loc[b, "bio_score"]
-    # S_a(w) - S_b(w) = w*dB + (1-w)*dG = 0  ->  w = -dG / (dB - dG)
-    denom = dB - dG
-    crit = None if abs(denom) < 1e-12 else float(-dG / denom)
-    # direction: at w=0 the method with the larger biological score leads
-    lead_at_zero = a if dG > 0 else b
-    trail_at_zero = b if dG > 0 else a
-    invertible = crit is not None and 0.0 < crit < 1.0
-    pairs.append({
-        "a": a, "b": b,
-        "critical_w": None if crit is None else round(crit, 6),
-        "invertible": bool(invertible),
-        "direction": (f"{lead_at_zero}>{trail_at_zero} for w<{crit:.4f}; "
-                      f"{trail_at_zero}>{lead_at_zero} for w>{crit:.4f}") if invertible
-                     else (f"{lead_at_zero}>{trail_at_zero} at every w"),
-        "dB": round(float(dB), 6), "dG": round(float(dG), 6),
-    })
-
-# ---------- exact winner trajectory ----------
-crits = sorted({p["critical_w"] for p in pairs if p["invertible"]})
-edges = [0.0] + crits + [1.0]
-segments, flips = [], []
-for lo, hi in zip(edges[:-1], edges[1:]):
-    mid = (lo + hi) / 2
-    winner = max(methods, key=lambda m: composite(m, mid))
-    segments.append({"w_lo": round(lo, 6), "w_hi": round(hi, 6), "winner": winner})
-for s0, s1 in zip(segments[:-1], segments[1:]):
-    if s0["winner"] != s1["winner"]:
-        flips.append({"w": s1["w_lo"], "from": s0["winner"], "to": s1["winner"]})
-
-# ---------- safety margins ----------
-winner_at_pre = max(methods, key=lambda m: composite(m, W_PRE))
-first_place_margin = min((abs(p["critical_w"] - W_PRE) for p in pairs
-                          if p["invertible"] and winner_at_pre in (p["a"], p["b"])), default=None)
-full_ranking_margin = min((abs(p["critical_w"] - W_PRE) for p in pairs if p["invertible"]), default=None)
-nearest_pair = min((p for p in pairs if p["invertible"]),
-                   key=lambda p: abs(p["critical_w"] - W_PRE), default=None)
-
-# ---------- Pareto ----------
 pareto = []
 for m in methods:
     dominated = any(
-        g.loc[o, "batch_score"] >= g.loc[m, "batch_score"] and
-        g.loc[o, "bio_score"] >= g.loc[m, "bio_score"] and
-        (g.loc[o, "batch_score"] > g.loc[m, "batch_score"] or g.loc[o, "bio_score"] > g.loc[m, "bio_score"])
+        scores[o][0] >= scores[m][0] and scores[o][1] >= scores[m][1] and
+        (scores[o][0] > scores[m][0] or scores[o][1] > scores[m][1])
         for o in methods if o != m)
-    pareto.append({"method": m, "batch": round(float(g.loc[m, "batch_score"]), 4),
-                   "bio": round(float(g.loc[m, "bio_score"]), 4), "pareto_optimal": not dominated})
-n_incomparable = sum(1 for p in pairs if p["invertible"])
+    pareto.append({"method": m, "batch": scores[m][0], "bio": scores[m][1],
+                   "pareto_optimal": not dominated})
+n_obs = sum(1 for p in pairs if p.observable)
 
-out = {"w_pre": W_PRE, "winner_at_w_pre": winner_at_pre,
-       "first_place_margin": None if first_place_margin is None else round(first_place_margin, 6),
-       "full_ranking_margin": None if full_ranking_margin is None else round(full_ranking_margin, 6),
-       "nearest_inverting_pair": nearest_pair,
-       "winner_flips": flips, "segments": segments,
-       "pairs": pairs, "pareto": pareto,
-       "n_invertible_pairs": n_incomparable,
-       "n_pairs": len(pairs)}
+out = {
+    "w_pre": W_PRE,
+    "winner_set_at_w_pre": mg["winner_set_at_w_pre"],
+    "first_place_margin": mg["first_place_margin"],
+    "full_ranking_margin": mg["full_ranking_margin"],
+    "nearest_inverting_pair": mg["nearest_inverting_pair"],
+    "winner_changes": changes,
+    "segments": [{"w_lo": lo, "w_hi": hi, "winners": w} for lo, hi, w in segs],
+    "pairs": [{"a": p.a, "b": p.b, "dB": p.dB, "dG": p.dG,
+               "critical_w": p.critical_w, "observable": p.observable,
+               "at_boundary": p.at_boundary, "exact_tie": p.exact_tie,
+               "lead_below": p.lead_below, "lead_above": p.lead_above} for p in pairs],
+    "pareto": pareto,
+    "n_observable_inversions": n_obs,
+    "n_pairs": len(pairs),
+    "formula": "w* = dG / (dG - dB), dB = B_a - B_b, dG = G_a - G_b",
+}
 json.dump(out, open(f"{RES}/rank_inversion_audit.json", "w"), indent=1)
 
-print("\n=== pairwise critical weights (exact, direction checked) ===")
+print("=== method means ===")
+print(g.round(4).to_string())
+print("\n=== pairwise critical weights (unrounded in JSON) ===")
 for p in pairs:
-    print(f"  {p['a']:>13} vs {p['b']:<13}: {p['direction']}")
-print("\n=== winner trajectory ===")
-for s in segments:
-    print(f"  w in [{s['w_lo']:.4f}, {s['w_hi']:.4f}] -> {s['winner']}")
-print("\n=== safety margins at w_pre = %.2f ===" % W_PRE)
-print("  winner at w_pre      :", winner_at_pre)
-print("  first_place_margin   :", out["first_place_margin"])
-print("  full_ranking_margin  :", out["full_ranking_margin"])
-print("  nearest inverting pair:", nearest_pair["a"], "vs", nearest_pair["b"],
-      "at w =", nearest_pair["critical_w"])
+    if p.observable:
+        print(f"  {p.a:>13} vs {p.b:<13}: w*={p.critical_w:.6f}  "
+              f"{p.lead_below} > {p.lead_above if p.lead_above != p.lead_below else p.a} below, reversed above")
+    elif p.exact_tie:
+        print(f"  {p.a:>13} vs {p.b:<13}: exact tie at every w")
+    elif p.at_boundary:
+        print(f"  {p.a:>13} vs {p.b:<13}: tie at endpoint w*={p.critical_w:.6f} (not an observable inversion)")
+    elif p.critical_w is None:
+        print(f"  {p.a:>13} vs {p.b:<13}: parallel score functions")
+    else:
+        print(f"  {p.a:>13} vs {p.b:<13}: w*={p.critical_w:.6f} outside (0,1); {p.lead_below} leads throughout")
+
+print("\n=== winner trajectory (upper envelope) ===")
+for lo, hi, w in segs:
+    print(f"  w in [{lo:.6f}, {hi:.6f}] -> {', '.join(w)}")
+
+print("\n=== margins at w_pre = %.2f ===" % W_PRE)
+print("  winner set at w_pre   :", mg["winner_set_at_w_pre"])
+print("  first_place_margin    :", mg["first_place_margin"],
+      "(None = winner set never changes in (0,1))")
+print("  full_ranking_margin   :", mg["full_ranking_margin"])
+print("  nearest inverting pair:", mg["nearest_inverting_pair"])
 print("\n=== Pareto ===")
 for p in pareto:
     print(f"  {p['method']:>13}: batch={p['batch']:.4f} bio={p['bio']:.4f} "
           f"{'PARETO' if p['pareto_optimal'] else 'dominated'}")
-print("  invertible pairs:", n_incomparable, "/", len(pairs))
+print("  observable inversions:", n_obs, "/", len(pairs))
 
 # ---------- figure ----------
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.linewidth": 0.8,
@@ -119,9 +100,10 @@ fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw={"wspace": 0.32})
 
 ax = axes[0]
 for m in methods:
-    ax.plot(ws, [composite(m, w) for w in ws], lw=1.5, color=colors[m], label=m)
-for f in flips:
-    ax.axvline(f["w"], ls=":", lw=0.8, color="#444444")
+    B, G = scores[m]
+    ax.plot(ws, ws * B + (1 - ws) * G, lw=1.5, color=colors[m], label=m)
+for c in changes:
+    ax.axvline(c["w"], ls=":", lw=0.8, color="#444444")
 ax.axvline(W_PRE, ls="--", lw=1.0, color="#B2182B", alpha=0.7)
 ax.text(W_PRE, 0.02, f"w={W_PRE}", rotation=90, fontsize=6.5, va="bottom", ha="right", color="#B2182B")
 ax.set_xlabel("Weight on batch removal  $w$", fontsize=8)

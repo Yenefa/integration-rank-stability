@@ -58,7 +58,7 @@ Note: the GPU driver caps the CUDA runtime at 12.1, so PyTorch must be a cu121 b
 
 ## Data availability
 
-Raw H5AD files are not committed (26–150 MB each). They are fetched from the CZ CELLxGENE census S3 mirror:
+Raw H5AD files are not committed (26–259 MB each). They are fetched from the CZ CELLxGENE census S3 mirror:
 
 `https://cellxgene-census-public-us-west-2.s3.amazonaws.com/cell-census/2025-11-17/h5ads/<dataset_id>.h5ad`
 

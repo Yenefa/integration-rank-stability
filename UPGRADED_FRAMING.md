@@ -12,7 +12,7 @@ $$S_w = w\,B + (1-w)\,G$$
 
 两者排序反转的临界权重为闭式解：
 
-$$w^* = \frac{G_a - G_b}{(G_a - G_b) - (B_a - B_b)}$$
+$$w^* = \frac{\Delta G}{\Delta G - \Delta B}, \quad \Delta B = B_a - B_b,\ \Delta G = G_a - G_b$$
 
 由此得到两条可检验的推论：
 

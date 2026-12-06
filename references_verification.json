@@ -1,0 +1,282 @@
+[
+ {
+  "doi": "10.1093/biostatistics/kxj037",
+  "status": "OK",
+  "title": "Adjusting batch effects in microarray expression data using empirical Bayes methods",
+  "year": 2006,
+  "container": "Biostatistics",
+  "type": "journal-article",
+  "first_author": "Johnson"
+ },
+ {
+  "doi": "10.1038/s41592-019-0619-0",
+  "status": "OK",
+  "title": "Fast, sensitive and accurate integration of single-cell data with Harmony",
+  "year": 2019,
+  "container": "Nature Methods",
+  "type": "journal-article",
+  "first_author": "Korsunsky"
+ },
+ {
+  "doi": "10.1038/s41592-018-0229-2",
+  "status": "OK",
+  "title": "Deep generative modeling for single-cell transcriptomics",
+  "year": 2018,
+  "container": "Nature Methods",
+  "type": "journal-article",
+  "first_author": "Lopez"
+ },
+ {
+  "doi": "10.15252/msb.20209620",
+  "status": "OK",
+  "title": "Probabilistic harmonization and annotation of single‐cell transcriptomics data with deep generative models",
+  "year": 2021,
+  "container": "Molecular Systems Biology",
+  "type": "journal-article",
+  "first_author": "Xu"
+ },
+ {
+  "doi": "10.1038/s41592-021-01336-8",
+  "status": "OK",
+  "title": "Benchmarking atlas-level data integration in single-cell genomics",
+  "year": 2021,
+  "container": "Nature Methods",
+  "type": "journal-article",
+  "first_author": "Luecken"
+ },
+ {
+  "doi": "10.1186/s13059-019-1850-9",
+  "status": "OK",
+  "title": "A benchmark of batch-effect correction methods for single-cell RNA sequencing data",
+  "year": 2020,
+  "container": "Genome Biology",
+  "type": "journal-article",
+  "first_author": "Tran"
+ },
+ {
+  "doi": "10.26508/lsa.202001004",
+  "status": "OK",
+  "title": "CellMixS: quantifying and visualizing batch effects in single-cell RNA-seq data",
+  "year": 2021,
+  "container": "Life Science Alliance",
+  "type": "journal-article",
+  "first_author": "Lütge"
+ },
+ {
+  "doi": "10.1038/s41592-018-0254-1",
+  "status": "NOT_FOUND",
+  "http": 429
+ },
+ {
+  "doi": "10.21203/rs.3.rs-10462090/v1",
+  "status": "OK",
+  "title": "How Much Does a Benchmark Weight Move a Leaderboard? An Empirical Analysis of Single-Cell Integration Rankings",
+  "year": 2026,
+  "type": "posted-content",
+  "first_author": "Chen"
+ },
+ {
+  "doi": "10.1038/s41587-025-02743-4",
+  "status": "OK",
+  "title": "Shortcomings of silhouette in single-cell integration benchmarking",
+  "year": 2025,
+  "container": "Nature Biotechnology",
+  "type": "journal-article",
+  "first_author": "Rautenstrauch"
+ },
+ {
+  "doi": "10.64898/2026.04.22.720135",
+  "status": "OK",
+  "title": "A Systematic Evaluation of Single-Cell Batch Integration Metrics and sBEE, A New Metric",
+  "year": 2026,
+  "type": "posted-content",
+  "first_author": "Myradov"
+ },
+ {
+  "doi": "10.21203/rs.3.rs-11109782/v1",
+  "status": "OK",
+  "title": "Beyond Accuracy: Benchmarking the Reproducibility\nand Robustness of Single-Cell Embeddings",
+  "year": 2026,
+  "type": "posted-content",
+  "first_author": "Jain"
+ },
+ {
+  "doi": "10.64898/2026.06.16.732539",
+  "status": "OK",
+  "title": "Seed variation impacts clustering stability in Single-Cell RNA-Seq and can be mitigated by StAbility-BasEd-Reassignment (SABER)",
+  "year": 2026,
+  "type": "posted-content",
+  "first_author": "Zagaria"
+ },
+ {
+  "doi": "10.1038/s41587-023-02097-9",
+  "status": "OK",
+  "title": "Characterizing the impacts of dataset imbalance on single-cell data integration",
+  "year": 2024,
+  "container": "Nature Biotechnology",
+  "type": "journal-article",
+  "first_author": "Maan"
+ },
+ {
+  "doi": "10.64898/2026.02.10.705093",
+  "status": "OK",
+  "title": "A hyperparameter benchmark of VAE-based methods for scRNA-seq batch integration",
+  "year": 2026,
+  "type": "posted-content",
+  "first_author": "Kassab"
+ },
+ {
+  "doi": "10.1186/s12859-024-05788-5",
+  "status": "OK",
+  "title": "The effect of data transformation on low-dimensional integration of single-cell RNA-seq",
+  "year": 2024,
+  "container": "BMC Bioinformatics",
+  "type": "journal-article",
+  "first_author": "Park"
+ },
+ {
+  "doi": "10.1186/s13059-025-03869-z",
+  "status": "OK",
+  "title": "Benchmarking deep learning methods for biologically conserved single-cell integration",
+  "year": 2025,
+  "container": "Genome Biology",
+  "type": "journal-article",
+  "first_author": "Yi"
+ },
+ {
+  "doi": "10.1101/gr.279886.124",
+  "status": "OK",
+  "title": "Batch correction methods used in single-cell RNA sequencing analyses are often poorly calibrated",
+  "year": 2025,
+  "container": "Genome Research",
+  "type": "journal-article",
+  "first_author": "Antonsson"
+ },
+ {
+  "doi": "10.48550/arxiv.2603.03493",
+  "status": "NOT_FOUND",
+  "http": 404
+ },
+ {
+  "doi": "10.1093/nar/gkae1142",
+  "status": "OK",
+  "title": "CZ CELLxGENE Discover: a single-cell data platform for scalable exploration, analysis and modeling of aggregated data",
+  "year": 2024,
+  "container": "Nucleic Acids Research",
+  "type": "journal-article",
+  "first_author": null
+ },
+ {
+  "doi": "10.1016/0377-2217(88)90254-8",
+  "status": "OK",
+  "title": "Weight stability intervals in multicriteria decision aid",
+  "year": 1988,
+  "container": "European Journal of Operational Research",
+  "type": "journal-article",
+  "first_author": "Mareschal"
+ },
+ {
+  "doi": "10.1016/j.eswa.2025.128460",
+  "status": "OK",
+  "title": "Weight stability intervals for multi-criteria decision analysis using the weighted sum model",
+  "year": 2026,
+  "container": "Expert Systems with Applications",
+  "type": "journal-article",
+  "first_author": "O’Shea"
+ },
+ {
+  "doi": "10.1016/S0377-2217(97)00163-X",
+  "status": "OK",
+  "title": "SMAA - Stochastic multiobjective acceptability analysis",
+  "year": 1998,
+  "container": "European Journal of Operational Research",
+  "type": "journal-article",
+  "first_author": "Lahdelma"
+ },
+ {
+  "doi": "10.1016/0305-0483(83)90047-6",
+  "status": "OK",
+  "title": "On a short-coming of Saaty's method of analytic hierarchies",
+  "year": 1983,
+  "container": "Omega",
+  "type": "journal-article",
+  "first_author": "Belton"
+ },
+ {
+  "doi": "10.1016/0305-0483(84)90052-5",
+  "status": "OK",
+  "title": "The legitimacy of rank reversal",
+  "year": 1984,
+  "container": "Omega",
+  "type": "journal-article",
+  "first_author": "Saaty"
+ },
+ {
+  "doi": "10.1590/0101-7438.2018.038.02.0331",
+  "status": "OK",
+  "title": "THE RANK REVERSAL PROBLEM IN MULTI-CRITERIA DECISION MAKING: A LITERATURE REVIEW",
+  "year": 2018,
+  "container": "Pesquisa Operacional",
+  "type": "journal-article",
+  "first_author": "Aires"
+ },
+ {
+  "doi": "10.1007/s00158-009-0460-7",
+  "status": "OK",
+  "title": "The weighted sum method for multi-objective optimization: new insights",
+  "year": 2009,
+  "container": "Structural and Multidisciplinary Optimization",
+  "type": "journal-article",
+  "first_author": "Marler"
+ },
+ {
+  "doi": "10.1111/j.1467-985X.2005.00350.x",
+  "status": "OK",
+  "title": "Uncertainty and Sensitivity Analysis Techniques as Tools for the Quality Assessment of Composite Indicators",
+  "year": 2005,
+  "container": "Journal of the Royal Statistical Society Series A: Statistics in Society",
+  "type": "journal-article",
+  "first_author": "Saisana"
+ },
+ {
+  "doi": "10.1007/s11192-009-0115-x",
+  "status": "OK",
+  "title": "Should you believe in the Shanghai ranking?",
+  "year": 2009,
+  "container": "Scientometrics",
+  "type": "journal-article",
+  "first_author": "Billaut"
+ },
+ {
+  "doi": "10.48550/arXiv.2605.15761",
+  "status": "NOT_FOUND",
+  "http": 404
+ },
+ {
+  "doi": "10.18653/v1/2023.eacl-main.48",
+  "status": "OK",
+  "title": "Vote’n’Rank: Revision of Benchmarking with Social Choice Theory",
+  "year": 2023,
+  "container": "Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics",
+  "type": "proceedings-article",
+  "first_author": "Rofin"
+ },
+ {
+  "doi": "10.18653/v1/2024.acl-long.744",
+  "status": "OK",
+  "title": "When Benchmarks are Targets: Revealing the Sensitivity of Large Language Model Leaderboards",
+  "year": 2024,
+  "container": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "type": "proceedings-article",
+  "first_author": "Alzahrani"
+ },
+ {
+  "doi": "10.3390/axioms14120860",
+  "status": "OK",
+  "title": "An Infeasibility Condition for Rank Reversal in the Analytic Hierarchy Process",
+  "year": 2025,
+  "container": "Axioms",
+  "type": "journal-article",
+  "first_author": "Yan"
+ }
+]

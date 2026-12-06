@@ -1,0 +1,1 @@
+du -sb /tmp/tonsil_parts 2>/dev/null; ls -l /tmp/tonsil_parts 2>/dev/null | tail -5
