@@ -1,0 +1,1 @@
+ls -l ~/research/bplus/results_brain/emb_*.npy 2>/dev/null

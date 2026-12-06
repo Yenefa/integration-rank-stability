@@ -1,0 +1,21 @@
+cohort,method,T1_rare_recovery_f1,T2_classes_excluded,T2_cells_excluded,T2_annotation_macro_f1,T3_within_donor_accuracy,T3_n_strata
+Bone marrow,unintegrated,0.4081,0,0,0.6844,,
+Bone marrow,combat,0.3985,0,0,0.6771,,
+Bone marrow,harmony,0.3944,0,0,0.6787,,
+Bone marrow,scvi,0.416,0,0,0.7035,,
+Bone marrow,scanvi,0.9581,0,0,0.9108,,
+Blood,unintegrated,0.3057,2,8,0.5454,,
+Blood,combat,0.3082,2,8,0.6668,,
+Blood,harmony,0.3085,2,8,0.5668,,
+Blood,scvi,0.2433,2,8,0.5299,,
+Blood,scanvi,0.8894,2,8,0.5464,,
+Tonsil,unintegrated,0.2163,0,0,0.6998,,
+Tonsil,combat,0.2189,0,0,0.7007,,
+Tonsil,harmony,0.2285,0,0,0.7431,,
+Tonsil,scvi,0.2309,0,0,0.7396,,
+Tonsil,scanvi,0.9716,0,0,0.9217,,
+Brain,unintegrated,0.6076,0,0,0.7393,0.5937,17.0
+Brain,combat,0.6105,0,0,0.6897,0.5888,17.0
+Brain,harmony,0.6051,0,0,0.6658,0.5939,17.0
+Brain,scvi,0.5792,0,0,0.6571,0.5821,17.0
+Brain,scanvi,0.9651,0,0,0.7205,0.5882,17.0

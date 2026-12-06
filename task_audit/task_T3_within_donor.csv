@@ -1,0 +1,6 @@
+method,T3_within_donor_accuracy,n_strata,n_cells
+unintegrated,0.5937,17,9840
+combat,0.5888,17,9840
+harmony,0.5939,17,9840
+scvi,0.5821,17,9840
+scanvi,0.5882,17,9840
