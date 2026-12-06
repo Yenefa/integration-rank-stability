@@ -20,7 +20,7 @@
 | 5 | Kendall W 并列修正与不确定性分层 | PASS | `07_kendall_audit.py`，总体不确定性标注为不可估计 |
 | 6 | 肾脏 iLISI 诊断含置换对照与邻域敏感性 | PASS | `08_cilisi_diagnostic.py` |
 | 7 | 创新性表述已限定范围 | PASS | `PAPER.md`「Scope of the claims」一节 |
-| 8 | 独立验证队列 A（脑白质） | PASS | C1/C2/C3 复现 3/3 |
+| 8 | 独立验证队列 A（脑白质） | PASS | C1/C2/C3 复现 3/3；基因数 20,110 满足门槛，是唯一完全符合原协议的独立验证队列 |
 | 9 | 独立验证队列 B（扁桃体） | PASS | C1/C2/C3 复现 3/3；含 JSD 定义、供体数变更原因、组成前后对比，见 `VALIDATION_REPORT.md` |
 | 10 | 全文数字与结果文件一致 | PASS | `consistency_audit.csv`，33 项检查全部通过 |
 
