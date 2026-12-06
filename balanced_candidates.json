@@ -1,0 +1,21 @@
+[
+  {
+    "a": "f5be9ed2-5d41-4a52-91e4-4ff24ff84900",
+    "b": "856c1b98-5727-49da-bf0f-151bdb8cb056",
+    "ja": 0.5,
+    "colA": "Human photoreceptor cells from differe",
+    "colB": "Single-cell transcriptomic atlas of th",
+    "tissueA": "fovea centralis|perifoveal part of retina",
+    "tissueB": "macula lutea|peripheral region of retina",
+    "nA": 34323,
+    "nB": 20091,
+    "fsA": 252,
+    "fsB": 52,
+    "dA": 4,
+    "dB": 3,
+    "ctA": 12,
+    "ctB": 9,
+    "tA": "scRNA-seq of foveal and parafoveal ret",
+    "tB": "Retina"
+  }
+]
