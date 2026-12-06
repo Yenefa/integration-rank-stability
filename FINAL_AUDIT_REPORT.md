@@ -34,6 +34,7 @@
 | 19 | 2025 版中科院分区 | **BLOCKED** | — | 官方 fenqu.casisd.cn 本机不可达；第三方标注四区，不可作为唯一依据 | 需作者人工核实 | — |
 | 20 | 期刊级投稿细则 | **BLOCKED** | — | ScienceDirect 对本机 IP 返回人机验证；Aims & Scope、文章类型、字数、图表、参考文献格式、数据/代码共享要求、期刊级费用均未核实 | 需作者用浏览器确认 | — |
 | 21 | 交付物齐备 | **PASS** | 仓库根目录 | PAPER、SUPPLEMENTARY、COVER_LETTER、VALIDATION_REPORT、CODE_AUDIT、REPRODUCIBILITY、SUBMISSION_CHECKLIST、REFERENCES_AUDIT 全部存在；图表 5 组；单元测试；Drive 索引已更新（13 目录、125 文件） | 无 | febe1de |
+| 23 | 下游后果分析（事后 D10） | **PASS** | PAPER.md 新增小节、downstream_summary.csv / downstream_by_type.csv / downstream_supervision_split.csv | 3 队列 × 5 方法 × 1 种子重算 embedding（15 次重算，非新实验条件；180 次实验运行数不变）；四类下游读数；无监督方法间差异为 scANVI 差距的 1/4–1/18 | 仅覆盖 3/6 队列、单一种子；scANVI 对比受标签使用混淆，不能作因果解释 | c400881 |
 | 22 | 未越权操作 | **PASS** | — | 未提交论文；未添加作者、导师、基金或机构信息；未删除不支持预期假设的结果 | 无 | — |
 
 ---
@@ -44,7 +45,8 @@
 |---|---|
 | 实验队列 | 6（骨髓主分析、骨髓供体批次、血液、肾脏、脑白质、扁桃体） |
 | 组织 | 5（骨髓、血液、肾脏、脑、扁桃体） |
-| 整合运行 | 180（6 × 30） |
+| 整合运行（实验） | 180（6 × 30） |
+| 为取回 embedding 的重算 | 15（3 队列 × 5 方法 × 1 种子，t100；同设计同种子，非新实验条件） |
 | 独立数据来源（数据集） | 8 |
 | 去重后分析细胞数 | 81,299（骨髓敏感性队列的 7,679 细胞不重复计入） |
 

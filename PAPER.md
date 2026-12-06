@@ -112,6 +112,12 @@ To test whether a low iLISI reflects genuine non-mixing or an artefact of cell-t
 
 scANVI is trained with the same cell-type labels against which cLISI, cell-type ASW and ARI are computed. We therefore separated the metrics into a label-free component (iLISI, batch ASW) and a label-dependent component (cLISI, cell-type ASW, ARI), ranked the methods on each, and reported the rank shift of scANVI together with its supervision gain over scVI.
 
+### Downstream consequence readouts (post hoc, deviation D10)
+
+Embeddings were not stored during the main experiment. To obtain them without adding experimental conditions, the five integrations were recomputed at the identical design and seed (t100, seed 0) for three cohorts — 15 recomputations, written to disk so that no further recomputation is required. These are recomputations of existing conditions, not new runs, and the total of 180 experimental integrations is unchanged.
+
+On each embedding we computed: per-cell-type silhouette width (Euclidean); per-cell-type kNN purity at k = 15; Leiden clustering (resolution 1.0, fixed seed) followed by, for each type, the best cluster F1; and held-out label transfer, in which a kNN classifier (k = 15) is trained on a stratified 50% of cells and evaluated on the rest, reported as per-type accuracy and macro F1. Cell types below 2% of the cohort are treated as rare.
+
 ### Implementation notes that constrain interpretation
 
 PCA, ComBat and Harmony are deterministic in this implementation (the Harmony call uses the default fixed random state), so their seed-to-seed variation is exactly zero and the seed factor is informative only for scVI and scANVI. Leiden clustering used a fixed `random_state = 0`, so the seed variance of ARI reflects model initialisation only and is a lower bound on total clustering variability.
@@ -276,6 +282,29 @@ Composite scores were scANVI 0.787, Harmony 0.461, ComBat 0.410, scVI 0.347, uni
 
 Two observations follow, both subject to the D9 qualification above. First, the structural findings replicate in a cohort chosen for a property the first validation cohort lacked, which is the reason it was added. Second, the winner is again different from the brain cohort — reinforcing that the identity of the top method is cohort-dependent while the audited structure is not. Because this cohort falls below the protocol's gene-count threshold, we treat it as supporting evidence rather than as a second fully compliant validation.
 
+### Does a change of champion change a biological conclusion?
+
+A ranking that moves is only a problem if something a biologist would actually conclude moves with it. We tested this directly, using embeddings recomputed at the identical design and seed (t100, seed 0; 15 recomputations in total, written to disk so that no further recomputation is needed) and four downstream readouts: per-cell-type silhouette width, per-cell-type kNN purity (k = 15), Leiden recovery of each type as its own cluster (best cluster F1), and held-out label transfer (50% of cells used to train a kNN classifier, per-type accuracy and macro F1 on the rest). Rare types are those below 2% of the cohort. This is a post hoc analysis, registered as deviation D10.
+
+The result separates cleanly into two parts.
+
+**Among the four unsupervised methods, a change of champion changes almost nothing downstream.** In bone marrow the four unsupervised methods span 0.035 in transfer macro F1 and 0.012 in rare-type macro F1. For the rarest type in that cohort (gamma-delta T cells, 1.25% of cells) the best cluster F1 across the four unsupervised methods is 0.108–0.126 and the transfer accuracy is 0.122–0.235: every one of them fails to resolve that population, so the conclusion "this rare population is not recoverable from these data by unsupervised integration" is identical whichever of them is ranked first. The same holds in blood (gamma-delta T cells: cluster F1 0.167–0.209, transfer accuracy 0.035–0.266) and in tonsil (T follicular regulatory cells: cluster F1 0.148–0.201, transfer accuracy 0.359–0.544).
+
+**The method that changes downstream conclusions is the one that uses the labels.** scANVI recovers 3/3, 4/4 and 4/4 rare types in bone marrow, blood and tonsil respectively, against 1/3, 0–1/4 and 0/4 for the unsupervised methods, and its transfer macro F1 is 0.970–0.980 against 0.709–0.778. Quantitatively, the gap between scANVI and the unsupervised mean exceeds the entire spread among the unsupervised methods by a factor of 7–18 for transfer macro F1 and 4–16 for rare-type macro F1:
+
+| Cohort | Readout | Spread among unsupervised methods | scANVI − unsupervised mean | Ratio |
+|---|---|---|---|---|
+| Bone marrow | transfer macro F1 | 0.035 | +0.247 | 7.1× |
+| Bone marrow | rare-type macro F1 | 0.012 | +0.175 | 14.2× |
+| Blood | transfer macro F1 | 0.013 | +0.219 | 16.5× |
+| Blood | rare-type macro F1 | 0.014 | +0.213 | 15.7× |
+| Tonsil | transfer macro F1 | 0.016 | +0.208 | 12.9× |
+| Tonsil | rare-type macro F1 | 0.052 | +0.194 | 3.8× |
+
+The consequence for how the leaderboard should be read is direct. In bone marrow the composite champion switches from scANVI to Harmony at w = 0.733, and on the downstream readouts those two methods are far apart — gamma-delta T-cell transfer accuracy 0.918 versus 0.122, a factor of 7.5. That is a real change in what an analyst would conclude. But it is not a ranking effect: it is the difference between a semi-supervised method that was trained on the labels used to define the readouts and an unsupervised method that was not. The instability of the leaderboard among unsupervised methods, which is what the margins in this paper measure, has little downstream consequence in these cohorts; the large downstream consequences track label use instead.
+
+One qualification runs the other way. In blood, scVI is both last in the composite and worst on the downstream readouts (mean silhouette 0.012, 7 of 13 types recovered, 0 of 4 rare types), so the composite is not blind to real differences among unsupervised methods either — it is simply insensitive to differences that are small compared with the supervision effect.
+
 ### What the cohorts imply for practice
 
 Across cohorts, the quantity that determined whether a conclusion was safe was not the method's rank but the margin between the chosen weight and the nearest inversion point. These margins must be reported at two levels, because they answer different questions: in the kidney cohort the first-place margin is 0.287 while the full-ranking margin is only 0.055, so a reader asking "is the winner safe?" and a reader asking "is the whole table safe?" get answers that differ by a factor of five.
@@ -323,10 +352,14 @@ The mathematical statements in this paper hold only for a fixed two-dimensional 
 8. **Kidney cohort is a stress test, not validation.** Its two datasets do not mix even within a single cell type, so it cannot support claims about generalisability.
 9. **Validation cohort composition and protocol compliance.** The brain cohort was selected by a mechanical rule fixed before any data were downloaded and satisfies the protocol in full, but its donor composition is only moderately balanced, which is reported rather than corrected. The tonsil cohort was added under deviation D8 to supply a more balanced composition, but it contains 19,517 genes and falls below the protocol's 20,000-gene threshold; that threshold was retained, the shortfall is registered as deviation D9, and the cohort is reported as a supplementary validation rather than a fully compliant one. Only one independent validation cohort therefore satisfies the original protocol.
 10. **Post hoc analyses.** The weight sweep, inversion thresholds, Pareto analysis and the CiLISI diagnostic were specified after the primary results were known (deviation D6) and are labelled exploratory. They are internally validated by replication across cohorts, but they were not pre-registered.
+11. **Downstream readouts are post hoc and partly confounded.** The downstream analysis (deviation D10) was specified after all 180 runs were complete, covers three of the six cohorts at a single seed, and its central contrast — scANVI against the unsupervised methods — is confounded by the fact that scANVI was trained on the labels used to define the readouts. It supports a statement about how the readouts differ; it does not isolate the cause of that difference.
+12. **Rare-type conclusions are cohort-specific.** In the three cohorts examined, unsupervised methods consistently failed to resolve the rarest populations, but this is a property of these data and these methods, not a general claim.
 
 ## Conclusion
 
 A single-cell integration leaderboard is a weighted aggregation of several criteria, and its stability is therefore a computable property of the score table that produced it. Across six cohorts, five tissues and 180 integrations we find that the number of method pairs able to invert equals the number of Pareto-incomparable pairs; that the distance from the chosen weight to the nearest winner change and to the nearest inversion of any pair are different quantities which benchmarks currently conflate; and that the structural properties we audited — method-dominated variance, reproducible metric discordance, and the dominance of scVI by Harmony in the cohorts studied — held in every cohort, while the identity of the winner and the location of the inversion points did not.
+
+The downstream audit adds a boundary to that conclusion. When the champion changes among unsupervised methods, what an analyst would conclude changes very little: in three cohorts the four unsupervised methods were indistinguishable on rare-population recovery, and all of them failed to resolve the rarest populations. The large downstream differences in these data track the use of cell-type labels during training rather than the ranking. A leaderboard that mixes semi-supervised and unsupervised methods therefore conflates two very different things: a small, largely inconsequential instability among unsupervised methods, and a large, consequential difference in what can be concluded, which the composite score does not distinguish from the former.
 
 None of this makes a leaderboard useless. It makes its precision legible. A benchmark that reports its Pareto set, its count of invertible pairs and both stability margins tells a reader, at no additional computational cost, how much of its ordering can be relied upon — and, as the blood cohort shows, that can be a margin of 0.0003.
 

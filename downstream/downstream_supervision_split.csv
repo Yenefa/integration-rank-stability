@@ -1,0 +1,22 @@
+cohort,readout,unsup_min,unsup_max,unsup_spread,scanvi,scanvi_minus_unsup_mean,gap_over_spread
+Bone marrow,mean_silhouette,0.0534,0.0613,0.0079,0.1948,0.1386,17.55
+Bone marrow,mean_knn_purity,0.7181,0.7321,0.014,0.952,0.227,16.21
+Bone marrow,types_recovered_f1_ge_0.5,9.0,10.0,1.0,18.0,8.75,8.75
+Bone marrow,rare_types_recovered,1.0,1.0,0.0,3.0,2.0,
+Bone marrow,transfer_macro_f1,0.7086,0.7436,0.035,0.9696,0.2467,7.05
+Bone marrow,transfer_accuracy,0.8012,0.8161,0.0149,0.9769,0.168,11.28
+Bone marrow,transfer_rare_macro_f1,0.1105,0.1228,0.0123,0.2905,0.175,14.23
+Blood,mean_silhouette,0.0116,0.0534,0.0418,0.1062,0.064,1.53
+Blood,mean_knn_purity,0.8184,0.8575,0.0391,0.9629,0.1166,2.98
+Blood,types_recovered_f1_ge_0.5,7.0,10.0,3.0,13.0,4.0,1.33
+Blood,rare_types_recovered,0.0,1.0,1.0,4.0,3.25,3.25
+Blood,transfer_macro_f1,0.7454,0.7587,0.0133,0.9694,0.2194,16.5
+Blood,transfer_accuracy,0.8925,0.8996,0.0071,0.9834,0.0865,12.19
+Blood,transfer_rare_macro_f1,0.1613,0.1748,0.0135,0.3779,0.2125,15.74
+Tonsil,mean_silhouette,0.0359,0.043,0.0071,0.1212,0.0819,11.53
+Tonsil,mean_knn_purity,0.7497,0.7867,0.037,0.9576,0.1853,5.01
+Tonsil,types_recovered_f1_ge_0.5,2.0,7.0,5.0,14.0,8.25,1.65
+Tonsil,rare_types_recovered,0.0,0.0,0.0,4.0,4.0,
+Tonsil,transfer_macro_f1,0.7622,0.7783,0.0161,0.9796,0.2075,12.89
+Tonsil,transfer_accuracy,0.848,0.8585,0.0105,0.9851,0.1314,12.51
+Tonsil,transfer_rare_macro_f1,0.2157,0.2673,0.0516,0.4349,0.1937,3.75

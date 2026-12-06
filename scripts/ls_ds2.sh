@@ -1,0 +1,1 @@
+ls -l ~/research/bplus/results_blood/emb_*.npy 2>/dev/null; ls -l ~/research/bplus/results_tonsil/emb_*.npy 2>/dev/null
