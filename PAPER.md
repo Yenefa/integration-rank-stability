@@ -298,6 +298,12 @@ The mathematical statements in this paper hold only for a fixed two-dimensional 
 9. **Validation cohort composition.** The brain cohort was selected by a mechanical rule fixed before any data were downloaded; its donor composition is only moderately balanced, which is reported rather than corrected.
 10. **Post hoc analyses.** The weight sweep, inversion thresholds, Pareto analysis and the CiLISI diagnostic were specified after the primary results were known (deviation D6) and are labelled exploratory. They are internally validated by replication across cohorts, but they were not pre-registered.
 
+## Conclusion
+
+A single-cell integration leaderboard is a weighted aggregation of several criteria, and its stability is therefore a computable property of the score table that produced it. Across six cohorts, five tissues and 180 integrations we find that the number of method pairs able to invert equals the number of Pareto-incomparable pairs; that the distance from the chosen weight to the nearest winner change and to the nearest inversion of any pair are different quantities which benchmarks currently conflate; and that the structural properties we audited — method-dominated variance, reproducible metric discordance, and the dominance of scVI by Harmony in the cohorts studied — held in every cohort, while the identity of the winner and the location of the inversion points did not.
+
+None of this makes a leaderboard useless. It makes its precision legible. A benchmark that reports its Pareto set, its count of invertible pairs and both stability margins tells a reader, at no additional computational cost, how much of its ordering can be relied upon — and, as the blood cohort shows, that can be a margin of 0.0003.
+
 ### Data and code availability
 
 Code, pre-registration, deviation log, figures and result tables: https://github.com/Yenefa/integration-rank-stability (private; available to reviewers). Raw H5AD files are not redistributed; dataset identifiers and the CELLxGENE census URL are listed in the repository README, and SHA-256 checksums in the data manifest.
