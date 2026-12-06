@@ -304,4 +304,12 @@ Code, pre-registration, deviation log, figures and result tables: https://github
 
 ## Supplementary File 1 — Pre-registration and deviations
 
-The locked protocol and the full deviation log (D1–D6, including D4b) are provided as `PREREGISTRATION.md`. Deviations were: two data-source substitutions driven by bandwidth and dataset availability (D1, D3), a QC threshold scaled to panel size (D4) and capped (D4b), an adaptive batch-axis rule (D5), and the post hoc rank-inversion analyses (D6). No pre-registered hypothesis, metric, weight or decision rule was altered after results were seen.
+The locked protocol and the full deviation log (D1–D7, including D4b) are provided as `PREREGISTRATION.md`. Deviations were: two data-source substitutions driven by bandwidth and dataset availability (D1, D3), a QC threshold scaled to panel size (D4) and capped (D4b), an adaptive batch-axis rule (D5), the post hoc rank-inversion analyses (D6), and the interpretation of the single-dataset cell cap in the validation cohort (D7). No pre-registered hypothesis, metric, weight or decision rule was altered after results were seen.
+
+## Supplementary File 2 — Independent validation protocol
+
+`VALIDATION_PROTOCOL.md` contains the cohort selection rules, design and decision criteria, committed to the repository (commit cf0f3d1, 2026-12-06 12:36:04) before the validation cohort was downloaded or analysed. Its execution record, including the composition observation and deviation D7, is recorded in the same file. The verdict was produced mechanically by `10_validation_verdict.py`.
+
+## Supplementary File 3 — Code audit
+
+`CODE_AUDIT.md` records eight findings: five defects that were confirmed and fixed (hardcoded inversion direction, conflated stability margins, a sign error in the critical-weight formula, a mislabelled Kendall W interval, and a variance decomposition without a residual term), and three design facts that constrain interpretation (seed variance is structurally zero for three of five methods; Leiden used a fixed random state; scANVI is trained on the evaluation labels).
