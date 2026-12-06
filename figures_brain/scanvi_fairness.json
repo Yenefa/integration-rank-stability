@@ -1,57 +1,72 @@
 {
- "per_method": [
-  {
-   "method": "combat",
-   "label_free_score": 0.0469,
-   "label_dependent_score": 0.2534,
-   "rank_label_free": 5,
-   "rank_label_dependent": 4,
-   "rank_shift": 1
+  "classification": {
+    "label_free": ["iLISI"],
+    "label_using_batch": ["batch_ASW"],
+    "label_using_biology": ["cLISI", "celltype_ASW", "ARI"]
   },
-  {
-   "method": "harmony",
-   "label_free_score": 1.0,
-   "label_dependent_score": 0.9424,
-   "rank_label_free": 1,
-   "rank_label_dependent": 1,
-   "rank_shift": 0
+  "per_method": [
+    {
+      "method": "combat",
+      "iLISI": 0.1366,
+      "rank_iLISI_label_free": 4,
+      "label_using_score_z": -1.0432,
+      "rank_label_using": 5,
+      "rank_shift": -1
+    },
+    {
+      "method": "harmony",
+      "iLISI": 0.9398,
+      "rank_iLISI_label_free": 1,
+      "label_using_score_z": 0.9774,
+      "rank_label_using": 1,
+      "rank_shift": 0
+    },
+    {
+      "method": "scanvi",
+      "iLISI": 0.7685,
+      "rank_iLISI_label_free": 3,
+      "label_using_score_z": 0.4659,
+      "rank_label_using": 2,
+      "rank_shift": 1
+    },
+    {
+      "method": "scvi",
+      "iLISI": 0.7863,
+      "rank_iLISI_label_free": 2,
+      "label_using_score_z": -0.4275,
+      "rank_label_using": 4,
+      "rank_shift": -2
+    },
+    {
+      "method": "unintegrated",
+      "iLISI": 0.0534,
+      "rank_iLISI_label_free": 5,
+      "label_using_score_z": 0.0274,
+      "rank_label_using": 3,
+      "rank_shift": 2
+    }
+  ],
+  "causal_claim_supported": false,
+  "interpretation_limit": "No label-masking, held-out-label or controlled ablation experiment was performed. These numbers quantify a potential evaluation bias and a comparability limitation; they do not establish that scANVI's advantage is caused by label leakage.",
+  "ranking_with_scanvi": {
+    "harmony": 0.9295,
+    "scanvi": 0.7607,
+    "scvi": 0.5342,
+    "unintegrated": 0.513,
+    "combat": 0.2387
   },
-  {
-   "method": "scanvi",
-   "label_free_score": 0.7987,
-   "label_dependent_score": 0.7703,
-   "rank_label_free": 3,
-   "rank_label_dependent": 2,
-   "rank_shift": 1
+  "ranking_without_scanvi": {
+    "harmony": 0.9295,
+    "scvi": 0.5342,
+    "unintegrated": 0.513,
+    "combat": 0.2387
   },
-  {
-   "method": "scvi",
-   "label_free_score": 0.9035,
-   "label_dependent_score": 0.2121,
-   "rank_label_free": 2,
-   "rank_label_dependent": 5,
-   "rank_shift": -3
+  "scanvi_minus_scvi": {
+    "iLISI": -0.0178,
+    "batch_ASW": -0.1661,
+    "cLISI": 0.7517,
+    "celltype_ASW": 0.7351,
+    "ARI": -0.1704
   },
-  {
-   "method": "unintegrated",
-   "label_free_score": 0.3158,
-   "label_dependent_score": 0.6274,
-   "rank_label_free": 4,
-   "rank_label_dependent": 3,
-   "rank_shift": 1
-  }
- ],
- "supervision_gain": {
-  "bio_metrics": {
-   "cLISI": 0.7517,
-   "celltype_ASW": 0.7351,
-   "ARI": -0.1704
-  },
-  "batch_metrics": {
-   "iLISI": -0.0178,
-   "batch_ASW": -0.1661
-  }
- },
- "scanvi_better_on_label_free": false,
- "scanvi_better_on_label_dependent": true
+  "scanvi_beats_scvi_on_label_free": false
 }

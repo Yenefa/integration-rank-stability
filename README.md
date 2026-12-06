@@ -14,14 +14,14 @@ The underlying mathematics — weight stability intervals for the weighted sum m
 
 ## Cohorts
 
-| Cohort | Datasets | Cells after QC | Genes | Donors | Cell types | Role |
-|---|---|---|---|---|---|---|
-| Bone marrow (targeted panel) | 2 | 15,671 | 458 | 21 | 18 | primary |
-| Bone marrow, donor-batch axis | 1 | 7,679 | 458 | 15 | 16 | sensitivity |
-| Blood (whole transcriptome) | 2 | 16,000 | 3,000 HVGs of 35,477 | 10 | 13 | gene-space comparison |
-| Kidney (unmixable batches) | 2 | 15,980 | 3,000 HVGs of 31,875 | 18 | 5 | stress test |
-| Brain white matter | 1 | 17,648 | 3,000 HVGs of 20,110 | 9 | 10 | independent validation A |
-| Tonsil | 1 | 16,000 | 3,000 HVGs of 19,517 | 7 | 14 | independent validation B |
+| Cohort                        | Datasets | Cells after QC | Genes                | Donors | Cell types | Role                     |
+| ----------------------------- | -------- | -------------- | -------------------- | ------ | ---------- | ------------------------ |
+| Bone marrow (targeted panel)  | 2        | 15,671         | 458                  | 21     | 18         | primary                  |
+| Bone marrow, donor-batch axis | 1        | 7,679          | 458                  | 15     | 16         | sensitivity              |
+| Blood (whole transcriptome)   | 2        | 16,000         | 3,000 HVGs of 35,477 | 10     | 13         | gene-space comparison    |
+| Kidney (unmixable batches)    | 2        | 15,980         | 3,000 HVGs of 31,875 | 18     | 5          | stress test              |
+| Brain white matter            | 1        | 17,648         | 3,000 HVGs of 20,110 | 9      | 10         | independent validation A |
+| Tonsil                        | 1        | 16,000         | 3,000 HVGs of 19,517 | 7      | 14         | independent validation B |
 
 The bone-marrow donor-batch cohort is an independent sample from the same source dataset as one of the two datasets in the primary cohort; its cells are not counted again in any total.
 
@@ -29,15 +29,17 @@ All data from CZ CELLxGENE Discover (census mirror 2025-11-17).
 
 ## Headline results
 
-- Method identity explains 66.5–99.1% of variance in every metric; random seed contributes nothing for the three deterministic methods (H3 refuted)
-- Metric discordance is reproducible: Kendall's W = 0.360 (bone marrow), 0.344 (blood), 0.376 (brain), 0.082 (kidney)
+- Method identity explains 66.5–99.8% of variance in every metric; random seed contributes nothing for the three deterministic methods (H3 refuted)
+- Metric discordance is reproducible across non-stress cohorts: tie-corrected Kendall's W = 0.360 (bone marrow), 0.344 (blood), 0.376 (brain), 0.328 (tonsil), and 0.082 (kidney stress test)
 - The number of method pairs that can invert equals the number of Pareto-incomparable pairs and is countable from the score table
-- First-place and full-ranking margins differ by up to a factor of five within one cohort; the pre-registered weight 0.4 sat 0.333 from the nearest winner change in bone marrow but 0.0003 in blood
-- Harmony Pareto-dominated scVI in every cohort examined; the winner itself was cohort-dependent
+- First-place and full-ranking margins differ by up to 5.2-fold within one tissue cohort (kidney; 14.1-fold under a donor-batch axis); the pre-registered weight 0.4 sat 0.3332 from the nearest winner change in bone marrow but 0.0003 in blood
+- Harmony strictly Pareto-dominated scVI in all four well-mixed multi-study and validation cohorts (bone marrow primary, blood, brain, and tonsil), while breaking down in the unmixable kidney stress cohort and donor-batch bone-marrow sensitivity cohort; the winner itself was cohort-dependent
+- Task-driven audit (D10): stability does not guarantee task-optimality — for transductive author-resolution annotation (T2), no composite weight w ∈ [0, 1] can select the task-optimal method in either blood (ComBat, unreachable gap 0.100) or the maximally stable brain leaderboard (unintegrated, unreachable gap 0.074)
 
 ## Files
 
 ### Manuscript and submission materials
+
 - `PAPER.md` — full English manuscript
 - `SUPPLEMENTARY.md` — supplementary tables, generated from result files
 - `COVER_LETTER.md` — cover letter (author details intentionally blank)
@@ -48,11 +50,13 @@ All data from CZ CELLxGENE Discover (census mirror 2025-11-17).
 - `REPRODUCIBILITY.md` — full reproduction guide
 
 ### Protocol and literature
+
 - `PREREGISTRATION.md` — locked protocol with deviations D1–D8
 - `VALIDATION_PROTOCOL.md` — independent validation protocol, locked before data download
 - `LITERATURE.md` — references with verified DOIs, including the MCDA literature
 
 ### Code
+
 - `rankinversion.py` — tested core mathematics (`w* = dG/(dG-dB)`)
 - `tests/test_rank_inversion.py` — 11 unit tests
 - `01_prep_local.py`, `02_integrate.py`, `03_analyze.py`, `05_upgrade_analysis.py`,
@@ -61,6 +65,7 @@ All data from CZ CELLxGENE Discover (census mirror 2025-11-17).
 - `scripts/` — download, screening and audit helpers
 
 ### Results and figures
+
 - `figures/`, `figures_blood/`, `figures_kidney/`, `figures_brain/`, `figures_tonsil/`
 
 ## Reproducing

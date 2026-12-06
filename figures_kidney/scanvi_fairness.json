@@ -1,0 +1,72 @@
+{
+  "classification": {
+    "label_free": ["iLISI"],
+    "label_using_batch": ["batch_ASW"],
+    "label_using_biology": ["cLISI", "celltype_ASW", "ARI"]
+  },
+  "per_method": [
+    {
+      "method": "combat",
+      "iLISI": 0.014,
+      "rank_iLISI_label_free": 3,
+      "label_using_score_z": 0.311,
+      "rank_label_using": 2,
+      "rank_shift": 1
+    },
+    {
+      "method": "harmony",
+      "iLISI": 0.0,
+      "rank_iLISI_label_free": 4,
+      "label_using_score_z": 0.1108,
+      "rank_label_using": 4,
+      "rank_shift": 0
+    },
+    {
+      "method": "scanvi",
+      "iLISI": 0.6443,
+      "rank_iLISI_label_free": 2,
+      "label_using_score_z": 0.5206,
+      "rank_label_using": 1,
+      "rank_shift": 1
+    },
+    {
+      "method": "scvi",
+      "iLISI": 0.9287,
+      "rank_iLISI_label_free": 1,
+      "label_using_score_z": -1.1144,
+      "rank_label_using": 5,
+      "rank_shift": -4
+    },
+    {
+      "method": "unintegrated",
+      "iLISI": 0.0,
+      "rank_iLISI_label_free": 4,
+      "label_using_score_z": 0.1719,
+      "rank_label_using": 3,
+      "rank_shift": 1
+    }
+  ],
+  "causal_claim_supported": false,
+  "interpretation_limit": "No label-masking, held-out-label or controlled ablation experiment was performed. These numbers quantify a potential evaluation bias and a comparability limitation; they do not establish that scANVI's advantage is caused by label leakage.",
+  "ranking_with_scanvi": {
+    "scanvi": 0.7897,
+    "combat": 0.5694,
+    "unintegrated": 0.5337,
+    "harmony": 0.5206,
+    "scvi": 0.431
+  },
+  "ranking_without_scanvi": {
+    "combat": 0.5694,
+    "unintegrated": 0.5337,
+    "harmony": 0.5206,
+    "scvi": 0.431
+  },
+  "scanvi_minus_scvi": {
+    "iLISI": -0.2843,
+    "batch_ASW": 0.0703,
+    "cLISI": 0.8121,
+    "celltype_ASW": 0.6853,
+    "ARI": 0.5099
+  },
+  "scanvi_beats_scvi_on_label_free": false
+}

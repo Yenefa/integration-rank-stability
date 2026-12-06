@@ -1,0 +1,40 @@
+{
+  "kendall_W_point": 0.08163265306122448,
+  "tie_correction": "standard correction applied; ties handled by average ranks",
+  "n_methods": 5,
+  "n_metrics": 5,
+  "n_runs": 30,
+  "source1_metric_selection": {
+    "resample_interval95": [0.05154639175257732, 0.7616161616161616],
+    "leave_one_metric_out": {
+      "iLISI": 0.14343434343434344,
+      "batch_ASW": 0.10612244897959183,
+      "cLISI": 0.0707070707070707,
+      "celltype_ASW": 0.0653061224489796,
+      "ARI": 0.05714285714285714
+    }
+  },
+  "source2_algorithm_run": {
+    "seed_bootstrap_interval95": [0.05714285714285714, 0.10612244897959183],
+    "leave_one_seed_out": {
+      "0": 0.08163265306122448,
+      "1": 0.05714285714285714,
+      "2": 0.08163265306122448
+    },
+    "pairing": "seeds resampled jointly across methods"
+  },
+  "source3_sample_size": {
+    "W_by_tier": {
+      "t100": 0.11578947368421053,
+      "t50": 0.08163265306122448
+    }
+  },
+  "source4_population": {
+    "estimable": false,
+    "reason": "runs share the same cells; the two size tiers are not independent biological replicates; three methods are deterministic; only three seeds per method"
+  },
+  "deterministic_methods": ["combat", "harmony", "unintegrated"],
+  "H2_threshold": 0.7,
+  "H2_point_estimate_below_threshold": true,
+  "claim_scope": "All intervals are conditional on this cohort's cells and describe sources 1-3. No population-level confidence interval and no statistical significance claim is made."
+}

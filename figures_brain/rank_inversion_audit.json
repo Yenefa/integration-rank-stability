@@ -1,164 +1,191 @@
 {
- "w_pre": 0.4,
- "winner_at_w_pre": "harmony",
- "first_place_margin": null,
- "full_ranking_margin": 0.025484,
- "nearest_inverting_pair": {
-  "a": "scvi",
-  "b": "unintegrated",
-  "critical_w": 0.374516,
-  "invertible": true,
-  "direction": "unintegrated>scvi for w<0.3745; scvi>unintegrated for w>0.3745",
-  "dB": 0.519325,
-  "dG": -0.310952
- },
- "winner_flips": [],
- "segments": [
-  {
-   "w_lo": 0.0,
-   "w_hi": 0.013929,
-   "winner": "harmony"
+  "w_pre": 0.4,
+  "winner_set_at_w_pre": ["harmony"],
+  "first_place_margin": null,
+  "full_ranking_margin": 0.025483551259983805,
+  "nearest_inverting_pair": {
+    "a": "scvi",
+    "b": "unintegrated",
+    "critical_w": 0.3745164487400162
   },
-  {
-   "w_lo": 0.013929,
-   "w_hi": 0.374516,
-   "winner": "harmony"
-  },
-  {
-   "w_lo": 0.374516,
-   "w_hi": 0.826703,
-   "winner": "harmony"
-  },
-  {
-   "w_lo": 0.826703,
-   "w_hi": 1.0,
-   "winner": "harmony"
-  }
- ],
- "pairs": [
-  {
-   "a": "combat",
-   "b": "harmony",
-   "critical_w": -2.371934,
-   "invertible": false,
-   "direction": "harmony>combat at every w",
-   "dB": -0.840326,
-   "dG": -0.591114
-  },
-  {
-   "a": "combat",
-   "b": "scanvi",
-   "critical_w": -1.823812,
-   "invertible": false,
-   "direction": "scanvi>combat at every w",
-   "dB": -0.66286,
-   "dG": -0.428121
-  },
-  {
-   "a": "combat",
-   "b": "scvi",
-   "critical_w": 0.013929,
-   "invertible": true,
-   "direction": "combat>scvi for w<0.0139; scvi>combat for w>0.0139",
-   "dB": -0.754839,
-   "dG": 0.010662
-  },
-  {
-   "a": "combat",
-   "b": "unintegrated",
-   "critical_w": 4.635885,
-   "invertible": false,
-   "direction": "unintegrated>combat at every w",
-   "dB": -0.235515,
-   "dG": -0.30029
-  },
-  {
-   "a": "harmony",
-   "b": "scanvi",
-   "critical_w": -11.262339,
-   "invertible": false,
-   "direction": "harmony>scanvi at every w",
-   "dB": 0.177466,
-   "dG": 0.162993
-  },
-  {
-   "a": "harmony",
-   "b": "scvi",
-   "critical_w": 1.165579,
-   "invertible": false,
-   "direction": "harmony>scvi at every w",
-   "dB": 0.085487,
-   "dG": 0.601777
-  },
-  {
-   "a": "harmony",
-   "b": "unintegrated",
-   "critical_w": -0.92623,
-   "invertible": false,
-   "direction": "harmony>unintegrated at every w",
-   "dB": 0.604811,
-   "dG": 0.290824
-  },
-  {
-   "a": "scanvi",
-   "b": "scvi",
-   "critical_w": 0.826703,
-   "invertible": true,
-   "direction": "scanvi>scvi for w<0.8267; scvi>scanvi for w>0.8267",
-   "dB": -0.091979,
-   "dG": 0.438783
-  },
-  {
-   "a": "scanvi",
-   "b": "unintegrated",
-   "critical_w": -0.426793,
-   "invertible": false,
-   "direction": "scanvi>unintegrated at every w",
-   "dB": 0.427345,
-   "dG": 0.127831
-  },
-  {
-   "a": "scvi",
-   "b": "unintegrated",
-   "critical_w": 0.374516,
-   "invertible": true,
-   "direction": "unintegrated>scvi for w<0.3745; scvi>unintegrated for w>0.3745",
-   "dB": 0.519325,
-   "dG": -0.310952
-  }
- ],
- "pareto": [
-  {
-   "method": "combat",
-   "batch": 0.0889,
-   "bio": 0.3385,
-   "pareto_optimal": false
-  },
-  {
-   "method": "harmony",
-   "batch": 0.9292,
-   "bio": 0.9296,
-   "pareto_optimal": true
-  },
-  {
-   "method": "scanvi",
-   "batch": 0.7518,
-   "bio": 0.7666,
-   "pareto_optimal": false
-  },
-  {
-   "method": "scvi",
-   "batch": 0.8437,
-   "bio": 0.3278,
-   "pareto_optimal": false
-  },
-  {
-   "method": "unintegrated",
-   "batch": 0.3244,
-   "bio": 0.6388,
-   "pareto_optimal": false
-  }
- ],
- "n_invertible_pairs": 3,
- "n_pairs": 10
+  "winner_changes": [],
+  "segments": [
+    {
+      "w_lo": 0.0,
+      "w_hi": 0.013928732952485175,
+      "winners": ["harmony"]
+    },
+    {
+      "w_lo": 0.013928732952485175,
+      "w_hi": 0.3745164487400162,
+      "winners": ["harmony"]
+    },
+    {
+      "w_lo": 0.3745164487400162,
+      "w_hi": 0.8267033741851441,
+      "winners": ["harmony"]
+    },
+    {
+      "w_lo": 0.8267033741851441,
+      "w_hi": 1.0,
+      "winners": ["harmony"]
+    }
+  ],
+  "pairs": [
+    {
+      "a": "combat",
+      "b": "harmony",
+      "dB": -0.8403258755301831,
+      "dG": -0.5911140428580683,
+      "critical_w": -2.371934095263408,
+      "observable": false,
+      "at_boundary": false,
+      "exact_tie": false,
+      "lead_below": "harmony",
+      "lead_above": "harmony"
+    },
+    {
+      "a": "combat",
+      "b": "scanvi",
+      "dB": -0.6628600098040481,
+      "dG": -0.42812060876757324,
+      "critical_w": -1.8238123079348314,
+      "observable": false,
+      "at_boundary": false,
+      "exact_tie": false,
+      "lead_below": "scanvi",
+      "lead_above": "scanvi"
+    },
+    {
+      "a": "combat",
+      "b": "scvi",
+      "dB": -0.7548393453831346,
+      "dG": 0.010662470366215204,
+      "critical_w": 0.013928732952485175,
+      "observable": true,
+      "at_boundary": false,
+      "exact_tie": false,
+      "lead_below": "combat",
+      "lead_above": "scvi"
+    },
+    {
+      "a": "combat",
+      "b": "unintegrated",
+      "dB": -0.23551479122816693,
+      "dG": -0.30028989180832283,
+      "critical_w": 4.635884608727536,
+      "observable": false,
+      "at_boundary": false,
+      "exact_tie": false,
+      "lead_below": "unintegrated",
+      "lead_above": "unintegrated"
+    },
+    {
+      "a": "harmony",
+      "b": "scanvi",
+      "dB": 0.17746586572613499,
+      "dG": 0.16299343409049516,
+      "critical_w": -11.262339197312727,
+      "observable": false,
+      "at_boundary": false,
+      "exact_tie": false,
+      "lead_below": "harmony",
+      "lead_above": "harmony"
+    },
+    {
+      "a": "harmony",
+      "b": "scvi",
+      "dB": 0.08548653014704855,
+      "dG": 0.6017765132242836,
+      "critical_w": 1.165578517788636,
+      "observable": false,
+      "at_boundary": false,
+      "exact_tie": false,
+      "lead_below": "harmony",
+      "lead_above": "harmony"
+    },
+    {
+      "a": "harmony",
+      "b": "unintegrated",
+      "dB": 0.6048110843020162,
+      "dG": 0.29082415104974557,
+      "critical_w": -0.9262301078500133,
+      "observable": false,
+      "at_boundary": false,
+      "exact_tie": false,
+      "lead_below": "harmony",
+      "lead_above": "harmony"
+    },
+    {
+      "a": "scanvi",
+      "b": "scvi",
+      "dB": -0.09197933557908644,
+      "dG": 0.43878307913378845,
+      "critical_w": 0.8267033741851441,
+      "observable": true,
+      "at_boundary": false,
+      "exact_tie": false,
+      "lead_below": "scanvi",
+      "lead_above": "scvi"
+    },
+    {
+      "a": "scanvi",
+      "b": "unintegrated",
+      "dB": 0.4273452185758812,
+      "dG": 0.1278307169592504,
+      "critical_w": -0.4267930810337515,
+      "observable": false,
+      "at_boundary": false,
+      "exact_tie": false,
+      "lead_below": "scanvi",
+      "lead_above": "scanvi"
+    },
+    {
+      "a": "scvi",
+      "b": "unintegrated",
+      "dB": 0.5193245541549676,
+      "dG": -0.31095236217453803,
+      "critical_w": 0.3745164487400162,
+      "observable": true,
+      "at_boundary": false,
+      "exact_tie": false,
+      "lead_below": "unintegrated",
+      "lead_above": "scvi"
+    }
+  ],
+  "pareto": [
+    {
+      "method": "scanvi",
+      "batch": 0.7517688391615169,
+      "bio": 0.7666294261716406,
+      "pareto_optimal": false
+    },
+    {
+      "method": "harmony",
+      "batch": 0.9292347048876519,
+      "bio": 0.9296228602621358,
+      "pareto_optimal": true
+    },
+    {
+      "method": "scvi",
+      "batch": 0.8437481747406034,
+      "bio": 0.3278463470378522,
+      "pareto_optimal": false
+    },
+    {
+      "method": "unintegrated",
+      "batch": 0.32442362058563573,
+      "bio": 0.6387987092123902,
+      "pareto_optimal": false
+    },
+    {
+      "method": "combat",
+      "batch": 0.08890882935746879,
+      "bio": 0.3385088174040674,
+      "pareto_optimal": false
+    }
+  ],
+  "n_observable_inversions": 3,
+  "n_pairs": 10,
+  "formula": "w* = dG / (dG - dB), dB = B_a - B_b, dG = G_a - G_b"
 }

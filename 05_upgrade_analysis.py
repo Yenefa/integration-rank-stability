@@ -19,10 +19,26 @@ FIG = os.path.expanduser(os.environ.get("BPLUS_FIG", "~/research/bplus/figures")
 W_PRE = float(os.environ.get("BPLUS_WPRE", "0.4"))
 os.makedirs(FIG, exist_ok=True)
 
+METHOD_LABELS = {
+    "scanvi": "scANVI",
+    "harmony": "Harmony",
+    "scvi": "scVI",
+    "unintegrated": "Unintegrated",
+    "combat": "ComBat",
+}
+COLORS = {
+    "unintegrated": "#7F7F7F",
+    "combat": "#D97706",
+    "harmony": "#7B3294",
+    "scvi": "#1D6996",
+    "scanvi": "#B2182B",
+}
+
 df = pd.read_csv(f"{RES}/runs_normalised.csv")
 g = df.groupby("method")[["batch_score", "bio_score"]].mean()
 scores = {m: (float(g.loc[m, "batch_score"]), float(g.loc[m, "bio_score"])) for m in g.index}
-methods = list(scores)
+methods = ["scanvi", "harmony", "scvi", "unintegrated", "combat"]
+methods = [m for m in methods if m in scores]
 
 pairs = analyse_all(scores)
 segs = winner_trajectory(scores)
@@ -58,78 +74,155 @@ out = {
 }
 json.dump(out, open(f"{RES}/rank_inversion_audit.json", "w"), indent=1)
 
-print("=== method means ===")
-print(g.round(4).to_string())
-print("\n=== pairwise critical weights (unrounded in JSON) ===")
-for p in pairs:
-    if p.observable:
-        print(f"  {p.a:>13} vs {p.b:<13}: w*={p.critical_w:.6f}  "
-              f"{p.lead_below} > {p.lead_above if p.lead_above != p.lead_below else p.a} below, reversed above")
-    elif p.exact_tie:
-        print(f"  {p.a:>13} vs {p.b:<13}: exact tie at every w")
-    elif p.at_boundary:
-        print(f"  {p.a:>13} vs {p.b:<13}: tie at endpoint w*={p.critical_w:.6f} (not an observable inversion)")
-    elif p.critical_w is None:
-        print(f"  {p.a:>13} vs {p.b:<13}: parallel score functions")
-    else:
-        print(f"  {p.a:>13} vs {p.b:<13}: w*={p.critical_w:.6f} outside (0,1); {p.lead_below} leads throughout")
+# ---------- Publication-grade Figure 5 ----------
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "font.size": 8.5,
+    "axes.linewidth": 0.85,
+    "xtick.major.width": 0.75,
+    "ytick.major.width": 0.75,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+})
 
-print("\n=== winner trajectory (upper envelope) ===")
-for lo, hi, w in segs:
-    print(f"  w in [{lo:.6f}, {hi:.6f}] -> {', '.join(w)}")
-
-print("\n=== margins at w_pre = %.2f ===" % W_PRE)
-print("  winner set at w_pre   :", mg["winner_set_at_w_pre"])
-print("  first_place_margin    :", mg["first_place_margin"],
-      "(None = winner set never changes in (0,1))")
-print("  full_ranking_margin   :", mg["full_ranking_margin"])
-print("  nearest inverting pair:", mg["nearest_inverting_pair"])
-print("\n=== Pareto ===")
-for p in pareto:
-    print(f"  {p['method']:>13}: batch={p['batch']:.4f} bio={p['bio']:.4f} "
-          f"{'PARETO' if p['pareto_optimal'] else 'dominated'}")
-print("  observable inversions:", n_obs, "/", len(pairs))
-
-# ---------- figure ----------
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.linewidth": 0.8,
-                     "xtick.major.width": 0.7, "ytick.major.width": 0.7})
-colors = {"unintegrated": "#8C8C8C", "combat": "#E08214", "harmony": "#7B3294",
-          "scvi": "#2166AC", "scanvi": "#B2182B"}
 ws = np.linspace(0, 1, 2001)
-fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw={"wspace": 0.32})
+fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.4), gridspec_kw={"wspace": 0.34})
 
 ax = axes[0]
+all_y = []
 for m in methods:
     B, G = scores[m]
-    ax.plot(ws, ws * B + (1 - ws) * G, lw=1.5, color=colors[m], label=m)
-for c in changes:
-    ax.axvline(c["w"], ls=":", lw=0.8, color="#444444")
-ax.axvline(W_PRE, ls="--", lw=1.0, color="#B2182B", alpha=0.7)
-ax.text(W_PRE, 0.02, f"w={W_PRE}", rotation=90, fontsize=6.5, va="bottom", ha="right", color="#B2182B")
-ax.set_xlabel("Weight on batch removal  $w$", fontsize=8)
-ax.set_ylabel("Composite score", fontsize=8)
-ax.set_xlim(0, 1)
-for s in ("top", "right"): ax.spines[s].set_visible(False)
-ax.grid(axis="y", ls=(0, (2, 2)), lw=0.5, color="#DCDCDC", zorder=0)
-ax.legend(frameon=False, fontsize=7, loc="lower left")
-ax.text(-0.16, 1.04, "a", transform=ax.transAxes, fontsize=11, fontweight="bold")
+    ys = ws * B + (1 - ws) * G
+    all_y.extend([B, G])
+    ax.plot(ws, ys, lw=1.7, color=COLORS[m], label=METHOD_LABELS[m], zorder=3)
 
+ymin = max(0.0, min(all_y) - 0.06)
+ymax = min(1.06, max(all_y) + 0.11)
+ax.set_ylim(ymin, ymax)
+
+# Pre-registered weight line
+ax.axvline(W_PRE, ls="--", lw=1.05, color="#B2182B", alpha=0.85, zorder=2)
+# Check if any winner flip is very close to W_PRE (e.g., blood 0.4003)
+close_to_wpre = any(abs(c["w"] - W_PRE) < 0.04 for c in changes)
+if close_to_wpre:
+    ax.text(W_PRE - 0.018, ymax - 0.015, f"$w_{{pre}}$={W_PRE:.1f}", fontsize=6.8,
+            va="top", ha="right", color="#B2182B")
+else:
+    ax.text(W_PRE + 0.015, ymax - 0.015, f"$w_{{pre}}$={W_PRE:.1f}", fontsize=6.8,
+            va="top", ha="left", color="#B2182B")
+
+for c in changes:
+    cw = c["w"]
+    ax.axvline(cw, ls=":", lw=1.0, color="#333333", zorder=2)
+    if abs(cw - W_PRE) < 0.04:
+        ax.text(cw + 0.018, ymax - 0.015, f"$w^*$={cw:.4f}", fontsize=6.8,
+                va="top", ha="left", color="#222222")
+    else:
+        ha_align = "right" if cw > 0.80 else "left"
+        dx = -0.018 if cw > 0.80 else 0.018
+        ax.text(cw + dx, ymax - 0.015, f"$w^*$={cw:.3f}", fontsize=6.8,
+                va="top", ha=ha_align, color="#222222")
+
+ax.set_xlabel("Batch-removal weight, $w$", fontsize=8.5)
+ax.set_ylabel("Composite score, $S(w)$", fontsize=8.5)
+ax.set_xlim(0, 1)
+for s in ("top", "right"):
+    ax.spines[s].set_visible(False)
+ax.grid(axis="y", ls=(0, (2, 2)), lw=0.5, color="#E0E0E0", zorder=0)
+ax.text(-0.17, 1.07, "a", transform=ax.transAxes, fontsize=11, fontweight="bold")
+
+# Panel b: Pareto plane with collision-free annotations
 ax2 = axes[1]
-for p in pareto:
-    ax2.scatter(p["batch"], p["bio"], s=42, color=colors[p["method"]],
-                edgecolor="white", linewidth=0.6, zorder=3)
-    ax2.annotate(p["method"], (p["batch"], p["bio"]), textcoords="offset points",
-                 xytext=(6, 4), fontsize=7, color=colors[p["method"]])
+xs = [p["batch"] for p in pareto]
+ys = [p["bio"] for p in pareto]
+xr = max(xs) - min(xs)
+yr = max(ys) - min(ys)
+xlo = max(-0.04, min(xs) - max(0.08, 0.14 * xr))
+xhi = min(1.12, max(xs) + max(0.14, 0.24 * xr))
+ylo = max(-0.04, min(ys) - max(0.08, 0.14 * yr))
+yhi = min(1.08, max(ys) + max(0.10, 0.16 * yr))
+ax2.set_xlim(xlo, xhi)
+ax2.set_ylim(ylo, yhi)
+
 front = sorted([p for p in pareto if p["pareto_optimal"]], key=lambda p: p["batch"])
 if len(front) > 1:
-    ax2.plot([p["batch"] for p in front], [p["bio"] for p in front], "--", lw=1.1,
-             color="#444444", zorder=2)
-ax2.set_xlabel("Batch-removal score", fontsize=8)
-ax2.set_ylabel("Biological-conservation score", fontsize=8)
-for s in ("top", "right"): ax2.spines[s].set_visible(False)
-ax2.grid(ls=(0, (2, 2)), lw=0.5, color="#DCDCDC", zorder=0)
-ax2.text(-0.16, 1.04, "b", transform=ax2.transAxes, fontsize=11, fontweight="bold")
+    ax2.plot([p["batch"] for p in front], [p["bio"] for p in front], "--", lw=1.2,
+             color="#444444", zorder=2, label="Pareto frontier")
+
+# Compute smart non-overlapping label offsets
+placed = []
+for p in sorted(pareto, key=lambda q: (-q["bio"], q["batch"])):
+    bx, by = p["batch"], p["bio"]
+    mk = "o" if p["pareto_optimal"] else "s"
+    sz = 56 if p["pareto_optimal"] else 42
+    ax2.scatter(bx, by, s=sz, marker=mk, color=COLORS[p["method"]],
+                edgecolor="#111111" if p["pareto_optimal"] else "white",
+                linewidth=0.9 if p["pareto_optimal"] else 0.6, zorder=4)
+    # Candidate offset directions (dx_pts, dy_pts, ha, va)
+    candidates = [
+        (0, 9, "center", "bottom"),
+        (7, 5, "left", "bottom"),
+        (-7, 5, "right", "bottom"),
+        (7, -6, "left", "top"),
+        (-7, -6, "right", "top"),
+        (0, -10, "center", "top"),
+    ]
+    # Prefer right-aligned if near right edge; prefer left-aligned if near left edge
+    if bx > xlo + 0.78 * (xhi - xlo):
+        candidates = [(-7, 5, "right", "bottom"), (-7, -6, "right", "top"), (0, -10, "center", "top"), (7, 5, "left", "bottom")]
+    elif bx < xlo + 0.22 * (xhi - xlo):
+        candidates = [(8, -5, "left", "top"), (8, 5, "left", "bottom"), (8, 0, "left", "center")]
+    elif by > ylo + 0.85 * (yhi - ylo):
+        candidates = [(7, -4, "left", "top"), (-7, -4, "right", "top"), (7, 3, "left", "bottom"), (-7, 3, "right", "bottom")]
+    best_cand = candidates[0]
+    best_score = -1e9
+    for dx, dy, ha, va in candidates:
+        # approximate label anchor in normalized axes coords
+        nx = (bx - xlo) / (xhi - xlo) + (0.08 if ha == "left" else (-0.08 if ha == "right" else 0.0))
+        ny = (by - ylo) / (yhi - ylo) + (0.05 if va == "bottom" else -0.05)
+        penalty = 0.0
+        if nx < 0.05 or nx > 0.94 or ny < 0.05 or ny > 0.96:
+            penalty -= 10.0
+        for px, py in placed:
+            dist = ((nx - px) ** 2 + (ny - py) ** 2) ** 0.5
+            if dist < 0.24:
+                penalty -= (0.24 - dist) * 60.0
+        # also avoid other points
+        for q in pareto:
+            if q["method"] == p["method"]:
+                continue
+            qx = (q["batch"] - xlo) / (xhi - xlo)
+            qy = (q["bio"] - ylo) / (yhi - ylo)
+            dist = ((nx - qx) ** 2 + (ny - qy) ** 2) ** 0.5
+            if dist < 0.16:
+                penalty -= (0.16 - dist) * 40.0
+        if penalty > best_score:
+            best_score = penalty
+            best_cand = (dx, dy, ha, va)
+    dx, dy, ha, va = best_cand
+    nx = (bx - xlo) / (xhi - xlo) + (0.08 if ha == "left" else (-0.08 if ha == "right" else 0.0))
+    ny = (by - ylo) / (yhi - ylo) + (0.05 if va == "bottom" else -0.05)
+    placed.append((nx, ny))
+    ax2.annotate(
+        METHOD_LABELS[p["method"]], (bx, by),
+        textcoords="offset points", xytext=(dx, dy),
+        ha=ha, va=va, fontsize=7.6, fontweight="bold" if p["pareto_optimal"] else "normal",
+        color=COLORS[p["method"]], zorder=5,
+    )
+
+ax2.set_xlabel("Batch-removal score, $B$", fontsize=8.5)
+ax2.set_ylabel("Biological-conservation score, $G$", fontsize=8.5)
+for s in ("top", "right"):
+    ax2.spines[s].set_visible(False)
+ax2.grid(ls=(0, (2, 2)), lw=0.5, color="#E0E0E0", zorder=0)
+ax2.text(-0.17, 1.07, "b", transform=ax2.transAxes, fontsize=11, fontweight="bold")
+
+# Shared horizontal legend cleanly above both panels (zero collision with curves!)
+handles, labels = ax.get_legend_handles_labels()
+fig.legend(handles, labels, frameon=False, fontsize=8, ncol=5,
+           loc="upper center", bbox_to_anchor=(0.5, 1.06), columnspacing=1.3)
 
 fig.savefig(f"{FIG}/fig5_weight_pareto.png", dpi=300, bbox_inches="tight", facecolor="white")
 fig.savefig(f"{FIG}/fig5_weight_pareto.pdf", bbox_inches="tight", facecolor="white")
-print("\nAUDIT_DONE")
+plt.close(fig)
+print("AUDIT_DONE")

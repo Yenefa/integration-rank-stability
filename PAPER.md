@@ -1,475 +1,533 @@
 # Beyond Ranking Stability: A Task-Aware Audit of Single-Cell Batch-Integration Benchmarks
 
-**Running title:** Predictable rank instability in integration benchmarks
+**Running title:** Task-aware audit of integration benchmarks
+
+**Author:** Shuaichao An
+
+**Affiliation:** School of Big Data and Artificial Intelligence, Zhengzhou University of Science and Technology, Zhengzhou, Henan, China
+
+**Corresponding author:** Shuaichao An  
+Email: sca331613@gmail.com  
+ORCID: https://orcid.org/0009-0002-0918-5761
+
+---
+
+## Highlights
+
+- Pre-registered 180-run audit of single-cell batch integration across six cohorts.
+- Invertible method pairs equal Pareto-incomparable pairs, computable from scores.
+- First-place and full-ranking weight margins diverge up to 5.2-fold per tissue.
+- Maximally stable leaderboards can still fail to reach a task-optimal method.
+- In brain and blood, no composite weight selects the top annotation method.
 
 ---
 
 ## Abstract
 
-Batch integration is a prerequisite for most multi-cohort single-cell analyses, and method choice is routinely justified by benchmark leaderboards computed once, on one data configuration, with one composite score. That a leaderboard moves when its weighting moves is already established in the single-cell literature and, more fundamentally, is a textbook result in multi-criteria decision analysis (MCDA): weight stability intervals for the weighted sum model have been known since Mareschal (1988). We therefore do not claim the phenomenon, nor the mathematics. We ask what a single-cell integration benchmark can say about *its own* instability, and audit four public cohorts with a pre-registered design: five methods (unintegrated baseline, ComBat, Harmony, scVI, scANVI), five metrics (iLISI, batch ASW, cLISI, cell-type ASW, ARI), 30 integrations per cohort (5 methods × 3 seeds × 2 cohort sizes), on six cohorts spanning five tissues — bone marrow (15,671 cells, 458-gene targeted panel), blood (16,000 cells, whole transcriptome), a kidney stress cohort whose batches do not mix, and two independent validation cohorts from unrelated studies, brain white matter and tonsil — 180 integrations in total. Method identity dominated variance in every cohort (66.5–99.8%). Metric discordance was reproducible (Kendall's W = 0.360 and 0.344, run-level 95% CI upper bounds 0.472 and 0.344) and was exactly the set of Pareto-incomparable method pairs. Two stability margins must be distinguished: the distance from the chosen weight to the nearest winner change (first-place margin) and to the nearest inversion of any pair (full-ranking margin). The pre-registered 0.4 weight sat 0.333 from the nearest winner change in bone marrow but 0.0003 in blood, where the winner flips at w = 0.4003. An independent validation cohort from an unrelated study, selected by a rule locked before download, replicated all three structural criteria (method variance 85.5–99.1%; W = 0.376; Harmony Pareto-dominates scVI) while producing a different winner — Harmony, which could not be displaced at any weight. A second, composition-balanced cohort added under deviation D8 also met all three criteria (79.1–99.8%; W = 0.328), but it contains 19,517 genes and therefore falls below the protocol threshold of 20,000, which was retained and not relaxed; it is reported as a supplementary validation carrying protocol deviation D9, not as a second fully compliant validation. We propose that benchmarks report the Pareto set, both margins and the count of invertible pairs, all computable from the score table at no additional cost. A task-driven audit then asks the question that matters in practice: for a given research task, can any weight make the composite champion the best method? In two of four cohorts the answer was no. In the brain cohort the leaderboard was at its most stable - one method Pareto-optimal, only three of ten pairs invertible, the winner undisplaceable at any weight - and that same dominance prevented the composite from ever selecting the method that was actually best for cell annotation at the authors’ own label resolution. Stability and task-optimality are different properties, and a stable leaderboard can be systematically wrong for a specific task.
+Single-cell batch-integration methods are routinely selected from benchmark leaderboards evaluated at one composite weighting, yet weighted rankings shift with criterion weights—governed by weight stability intervals in multi-criteria decision analysis. We audited what a benchmark can diagnose about both its own rank stability and its ability to serve downstream tasks. Across six public human cohorts spanning five tissues (81,299 distinct cells; 180 pre-registered runs), we evaluated five methods (unintegrated PCA, ComBat, Harmony, scVI, scANVI) across five metrics (iLISI, batch ASW, cLISI, cell-type ASW, ARI) under a fixed 0.4/0.6 batch/biology composite. Method identity explained 66.5–99.8% of variance, whereas seed variance was minimal (structurally zero for three deterministic methods). Cross-metric discordance was reproducible across non-stress tissues (tie-corrected Kendall's $W = 0.328\text{–}0.376$; $0.082$ in an unmixable kidney cohort) and matched Pareto-incomparable pairs exactly. First-place and full-ranking stability margins diverged up to 5.2-fold per tissue (14.1-fold under donor batches); $w = 0.40$ sat $0.333$ from a flip in bone marrow but $0.0003$ in blood ($w^{\ast} = 0.4003$). Brain validation met all three criteria (3/3) with a fixed Harmony winner; tonsil met 3/3 under deviation D9 (19,517 vs. $>20{,}000$ genes) as supplementary validation. A post hoc task-driven audit (D10) across four cohorts asked whether any composite weight selects the task-optimal method. For transductive author-resolution annotation, the reachable window was empty in blood (ComBat optimal, gap $0.100$) and the maximally stable brain leaderboard (unintegrated optimal, gap $0.074$). Benchmarks should audit Pareto sets, dual margins, and task-optimum reachability.
+
+**Keywords:** Single-cell RNA sequencing; Batch integration; Benchmark stability; Task-optimum reachability; Multi-criteria decision analysis; Pareto optimality
 
 ---
 
-## Introduction
+## 1. Introduction
 
-Batch integration removes technical variation between single-cell datasets while preserving biological structure. The methods in common use span empirical Bayes correction (ComBat; Johnson et al. 2007), clustering-guided linear correction (Harmony; Korsunsky et al. 2019), and deep generative models (scVI; Lopez et al. 2018; scANVI; Xu et al. 2021). Practitioners select among them using benchmark leaderboards, most influentially the atlas-level benchmark of Luecken et al. (2022), which evaluated 68 method–preprocessing combinations across 13 tasks with 14 metrics.
+Batch integration removes technical variation across single-cell RNA-sequencing (scRNA-seq) datasets while preserving biological structure. Widely used algorithms span empirical Bayes adjustment (ComBat; Johnson et al., 2007), iterative clustering-guided linear correction (Harmony; Korsunsky et al., 2019), and deep generative models (scVI; Lopez et al., 2018; scANVI; Xu et al., 2021). Practitioners routinely select among these methods using benchmark leaderboards—most influentially the atlas-level scIB benchmark of Luecken et al. (2022), which evaluated 68 method–preprocessing combinations across 13 tasks using 14 metrics.
 
-Two earlier observations already implied that such leaderboards are not stable properties of the methods. Tran et al. (2020) recommended a partly different method set than later benchmarks, and Lütge et al. (2021) showed that batch-mixing metrics are not interchangeable, differing in scalability, sensitivity and their handling of unequal cell-type composition.
+Earlier benchmarking studies already indicated that integration rankings are sensitive to evaluation design rather than invariant properties of the algorithms. Tran et al. (2020) recommended a partly different top method set than later atlas-scale evaluations, Büttner et al. (2019) highlighted discrepancies between visual inspection and quantitative local-neighborhood batch-mixing tests, Lütge et al. (2021) demonstrated that batch-mixing metrics differ in scalability, sensitivity, and handling of unequal cell-type composition, and Luo et al. (2025) documented metric sensitivities for subpopulation detection in single-cell and spatial omics data.
 
-A second, older literature addresses the same structure from outside single-cell genomics. Aggregating several criteria into one ranking is the central problem of multi-criteria decision analysis. Mareschal (1988) defined weight stability intervals — the range of a single weight within which the ranking of alternatives does not change — and O'Shea et al. (2026) derived exact weight stability intervals for the weighted sum model, using Pareto dominance to identify the most sensitive weights. Stochastic multicriteria acceptability analysis (Lahdelma et al. 1998) provides rank acceptability indices, which formalise precisely the distinction between "how often does this alternative come first" and "how stable is the whole ranking". Rank reversal in AHP and other outranking methods has been studied since Belton & Gear (1983), and composite-indicator sensitivity analysis is an established methodology (Saisana et al. 2005; Billaut et al. 2009 applied it to the Shanghai university ranking). In benchmark research outside biology, Oyarhoseini et al. (2026) separate top-k stability from global rank agreement.
+A mature body of work outside single-cell genomics formalizes the mathematical structure underlying benchmark aggregation. Combining multiple performance criteria into a single ranking is the central problem of multi-criteria decision analysis (MCDA). Mareschal (1988) introduced weight stability intervals—the range of criterion weights over which an ordering remains invariant—and O'Shea et al. (2026) derived exact analytical weight stability intervals for the weighted sum model using Pareto dominance. Marler and Arora (2010) and Emmerich and Deutz (2018) clarified that positive linear weighted sums can attain only supported (convex) Pareto-optimal solutions. Stochastic multicriteria acceptability analysis (SMAA; Lahdelma et al., 1998; Tervonen and Figueira, 2007; Tervonen and Lahdelma, 2007) formalized rank acceptability indices separating first-place stability from full-ranking stability, while robust ordinal regression distinguishes necessary preference relations holding across all compatible weight vectors from possible relations holding for at least one (Corrente et al., 2013), and Monte Carlo weight-space studies have directly posed the inverse question of which weights place a given alternative first (Mazurek and Strzałka, 2022). Rank reversal has been studied across MCDA frameworks since Belton and Gear (1983), spanning debates over its legitimacy (Saaty and Vargas, 1984), cross-method syntheses (Aires and Ferreira, 2018), and formal infeasibility conditions (Yan and Mao, 2025). Sensitivity analyses for composite indicators are well established (Saisana et al., 2005; Billaut et al., 2009). In machine learning, parallel work has documented the "benchmark lottery" (Dehghani et al., 2021), questioned mean-score aggregation (Rofin et al., 2023; Alzahrani et al., 2024; Huang, 2026; Gjorgjevikj et al., 2026), distinguished top-$k$ from global rank agreement (Oyarhoseini et al., 2026), and tested whether static leaderboards have predictive validity for downstream tasks (Gevers and Daelemans, 2026; Patel et al., 2026).
 
-Two terminological points matter. First, "rank reversal" in the MCDA literature usually denotes reversal caused by adding or removing an alternative (a violation of independence of irrelevant alternatives); the phenomenon studied here is reversal caused by changing the weights of a fixed alternative set. Second, the mathematical fact that Pareto-incomparable alternatives invert at a computable weight is a corollary of the weighted sum model, not a new theorem.
+Two terminological distinctions frame this study. First, "rank reversal" in classical MCDA typically denotes order changes triggered by adding or removing an alternative (a violation of independence of irrelevant alternatives); here we examine rank inversions caused by perturbing criterion weights over a fixed method set. Second, the fact that Pareto-incomparable alternatives invert at an exact critical weight is an elementary corollary of the linear weighted sum model, not a new mathematical theorem.
 
-Three recent lines of work sharpened this into a research problem. Chen (2026) re-analysed the public scIB benchmark and swept the batch-versus-biology weight across 1,001 values: the leading method changed at weight 0.641 and again at 0.645, and at the most discordant weights Kendall's τb fell to 0.494 with 25.2% of method pairs inverted. Rautenstrauch & Ohler (2026) demonstrated that silhouette-based metrics violate their own assumptions in the integration setting and cannot reliably assess either batch removal or biological conservation. Myradov et al. (2026) evaluated existing metrics under composition imbalance, partial cell-type overlap, heterogeneous density and differing cluster geometry, showed that rankings can change substantially with data characteristics, and proposed sBEE as a replacement. In parallel, Jain (2026) measured how much embeddings change under seed variation alone (scVI stability 0.258–0.526), Zagaria et al. (2026) found that 40.46% of cells change cluster assignment across 100 seeds in Scanpy, Maan et al. (2024) showed with 2,600 integrations that dataset imbalance alters clustering, classification, differential expression, mapping and trajectory inference, and Kassab et al. (2026) and Park & Hauschild (2024) added hyper-parameter and preprocessing sensitivity.
+Recent single-cell studies have sharpened benchmark sensitivity into a central methodological issue. Chen (2026) re-analyzed the public scIB benchmark across 1,001 batch-versus-biology weights (17 methods including the unintegrated baseline, 14 metrics), observing winner flips at $w = 0.641$ and $w = 0.645$ and a drop in Kendall's $\tau_b$ to $0.494$ with $25.2\%$ of method pairs inverted. Rautenstrauch and Ohler (2026) showed that silhouette-based metrics violate core geometric assumptions in batch-integration embeddings. Myradov et al. (2026) demonstrated ranking shifts under composition imbalance, partial cell-type overlap, heterogeneous density, and differing cluster geometries and proposed sBEE, while Yi et al. (2025) addressed $k$-nearest-neighbor (kNN) graph metric dependence via scIB-E. Beyond single-cell integration, Kendiukhov (2026) quantified protocol-axis ranking instability in gene regulatory network benchmarking. Concurrently, Jain (2026) documented seed-driven embedding variability (scVI stability $0.258\text{–}0.526$), Zagaria et al. (2026) found that $40.46\%$ of cells change Leiden cluster assignments across 100 seeds in Scanpy, Maan et al. (2024) showed across 2,600 integrations that dataset imbalance alters clustering, classification, differential expression, mapping, and trajectory inference, and Kassab et al. (2026) and Park and Hauschild (2024) quantified hyperparameter and data-transformation sensitivity.
 
-Taken together, these studies establish that integration rankings depend on evaluation configuration. They do not establish *which* configurational changes can flip *which* pairs, nor give a criterion that a practitioner can apply before running a benchmark. Each study characterises a different axis descriptively; none provides a predictive rule.
+These studies establish that integration rankings depend heavily on evaluation configuration, yet leave two practical questions unanswered for a practitioner consulting a leaderboard: (i) what can a benchmark diagnose about its own rank stability directly from its reported score table, and (ii) even when a composite leaderboard _is_ maximally stable, can any choice of composite weights actually select the method that performs best on a concrete downstream research task?
 
-Here we ask what a single-cell integration benchmark can say about its own instability, using only quantities it already reports. We make three contributions, and we are explicit about what each is not. First, we apply the weight-stability-interval framework to integration leaderboards and show empirically that the number of invertible method pairs equals the number of Pareto-incomparable pairs, so a benchmark can count its own instability from its score table before choosing a weight; the closed form for the critical weight is the two-alternative, two-criterion special case of Mareschal (1988). Second, we separate two quantities that benchmarks conflate — first-place stability and full-ranking stability — and show that they differ by up to a factor of five within the same cohort. Third, we audit four cohorts with a pre-registered design and report where the conclusions hold and where they do not, including a case in which the metric itself becomes uninformative.
+Here we address both questions through a pre-registered 180-run audit across six public human cohorts and a post hoc task-aware audit across four cohorts (Fig. 1). We state our contributions and boundaries explicitly. First, we apply the two-criterion weight-stability-interval framework (Mareschal, 1988) to single-cell integration score tables, showing empirically that invertible pairs equal Pareto-incomparable pairs and separating **first-place stability margin** from **full-ranking stability margin**, which diverge by up to 5.2-fold per tissue (14.1-fold under a donor-batch axis). Second, we audit six cohorts spanning five tissues—including an unmixable kidney stress cohort, a protocol-locked independent brain validation cohort, and a supplementary composition-balanced tonsil cohort—together with a label-use fairness audit of scANVI. Third, we introduce an operational **task-optimum reachability** audit using the exact upper envelope of the composite score, demonstrating that a maximally stable leaderboard can still be systematically unable to select the task-optimal method at _any_ weight $w \in [0, 1]$. We do not claim discovery of weight-driven rank flips (established on scIB by Chen, 2026), do not propose a new evaluation metric (addressed by Yi et al., 2025; Myradov et al., 2026), and do not claim priority over classical MCDA reachability concepts; rather, we evaluate their concrete application and operational failure modes in single-cell integration benchmarking.
 
-We do not claim that rankings change with weighting: Chen (2026) has swept the scIB benchmark across 1,001 weights and reported winner flips at 0.641 and 0.645 with up to 25.2% of method pairs inverted. We also do not propose a new integration metric. Our claim is narrower: that the stability of an integration leaderboard is a computable property of its score table, and that reporting it changes how the leaderboard should be read.
+### 1.1. Pre-registered hypotheses
 
-We deliberately do not propose a new metric; sBEE (Myradov et al. 2026) and scIB-E (Yi et al. 2025) already address metric design. Our contribution is orthogonal: given whatever metrics a benchmark uses, when can its ranking be trusted?
+Three falsifiable hypotheses, together with all preprocessing rules, metrics, composite weights, and decision criteria, were locked before any expression data were loaded (Supplementary File 1):
 
-### Pre-registered hypotheses
-
-- **H1.** scVI and scANVI achieve higher batch-mixing scores than Harmony and ComBat.
-- **H2.** Method ranking is sensitive to metric composition: Kendall's W < 0.7 across single-metric rankings.
-- **H3.** Seed and cohort-size variance is non-negligible relative to between-method differences: method main effect < 50% of variance.
-
-All three were registered, together with the metrics, weights and decision rules, before expression data were read (Supplementary File 1).
+- **H1.** Deep generative models (scVI and scANVI) achieve higher batch-mixing scores than Harmony and ComBat.
+- **H2.** Method rankings are sensitive to metric choice: Kendall's $W < 0.7$ across single-metric rankings.
+- **H3.** Random seed and cohort-size variance are non-negligible relative to between-method variance: method main effect $< 50\%$ of total variance.
 
 ---
 
-## Methods
+## 2. Materials and methods
 
-### Data
+### 2.1. Data acquisition and cohort structure
 
-All data were obtained from CZ CELLxGENE Discover (CZI Cell Science Program et al. 2025) using census mirror 2025-11-17. Four cohorts were assembled (Table 1). All datasets are human, primary data, with cell-type labels from the original authors mapped to the Cell Ontology — labels independent of the integration procedures evaluated here.
+All datasets were retrieved from CZ CELLxGENE Discover (CZI Cell Science Program et al., 2025) using census mirror `2025-11-17`. Six cohorts spanning five human tissues were assembled from eight public primary datasets (Table 1). All cell-type annotations were generated by the original study authors and mapped to the Cell Ontology independently of the integration procedures evaluated here.
 
-**Table 1. Cohorts.**
+**Table 1.** Summary of the six human scRNA-seq cohorts evaluated across 180 integration runs.
 
-| Cohort | Datasets | Tissue | Platform | Cells after QC | Genes | Donors | Cell types | Role |
-|---|---|---|---|---|---|---|---|---|
-| Bone marrow, targeted panel | 2 | bone marrow | BD Rhapsody Targeted mRNA | 15,671 | 458 | 21 | 18 | primary |
-| Bone marrow, donor batch | 1 | bone marrow | BD Rhapsody Targeted mRNA | 7,679 | 458 | 15 | 16 | sensitivity |
-| Blood, whole transcriptome | 2 | blood | 10x 5' v1 | 16,000 | 3,000 / 35,477 | 10 | 13 | replication |
-| Kidney, unmixable batches | 2 | kidney | 10x 5' v1 / 3' v2 | 15,980 | 3,000 / 31,875 | 18 | 5 | stress test |
-| Brain white matter, single nucleus | 1 | brain | 10x 3' v2 | 17,648 | 3,000 / 20,110 | 9 | 10 | independent validation A |
-| Tonsil | 1 | tonsil | 10x 3' v2 + 5' v1 | 16,000 | 3,000 / 19,517 | 7 | 14 | supplementary validation (protocol deviation D9) |
+| Cohort                    | Datasets | Tissue      | Sequencing platform       | Batch axis | Cells after QC | Genes (HVGs / total) | Donors | Cell types | Role                            |
+| ------------------------- | -------: | ----------- | ------------------------- | ---------- | -------------: | -------------------- | -----: | ---------: | ------------------------------- |
+| Bone marrow (primary)     |        2 | Bone marrow | BD Rhapsody Targeted mRNA | Dataset    |         15,671 | 458 / 458            |     21 |         18 | Primary                         |
+| Bone marrow (donor batch) |        1 | Bone marrow | BD Rhapsody Targeted mRNA | Donor      |          7,679 | 458 / 458            |     15 |         16 | Sensitivity                     |
+| Blood                     |        2 | Blood       | 10x 5' v1                 | Dataset    |         16,000 | 3,000 / 35,477       |     10 |         13 | Replication                     |
+| Kidney                    |        2 | Kidney      | 10x 5' v1 / 3' v2         | Dataset    |         15,980 | 3,000 / 31,875       |     18 |          5 | Stress test                     |
+| Brain white matter        |        1 | Brain       | 10x 3' v2 (snRNA-seq)     | Donor      |         17,648 | 3,000 / 20,110       |      9 |         10 | Independent validation A        |
+| Tonsil                    |        1 | Tonsil      | 10x 3' v2 + 5' v1         | Donor      |         16,000 | 3,000 / 19,517       |      7 |         14 | Supplementary validation B (D9) |
 
-The brain cohort was selected by a mechanical rule fixed and committed before any of its data were downloaded (Supplementary File 2): human, primary, 10x whole transcriptome, ≥ 8 donors, 10,000–40,000 cells, ≥ 10 cell types, from a collection not used by any other cohort, and the first such dataset by collection identifier. Its batch axis is donor.
+**Cohort accounting.** The bone-marrow donor-batch sensitivity cohort re-analyzes the leukemic bone-marrow dataset alone (donor identifiers AML3, Q59, AML1, AML127, and others), which is one of the two datasets composing the primary bone-marrow cohort. Its 7,679 cells represent an independent random sample from the same 31,586-cell source dataset and may partially overlap with the primary cohort sample; accordingly, these cells are never double-counted in study totals. Distinct cells analyzed across the five tissues total $15{,}671 + 16{,}000 + 15{,}980 + 17{,}648 + 16{,}000 = 81{,}299$.
 
-The brain cohort turned out not to be composition-balanced (mean donor Jensen–Shannon divergence 0.143, against 0.006 for the blood cohort). Under deviation D8 the balance criterion was made operational and evaluated **before download** from Census obs metadata, and a second cohort was added without replacing the first: tonsil, with mean donor JSD 0.032, 7 donors and 14 cell types after filtering.
+**Validation cohort selection and protocol deviations D8–D9.** The independent validation protocol was locked and committed prior to downloading any validation data (Supplementary File 2; commit `cf0f3d1`). Its mechanical selection rule specified: human primary data, 10x whole-transcriptome sequencing ($>20{,}000$ genes), $\ge 8$ donors, 10,000–40,000 cells, $\ge 10$ cell types, file size $\le 250$ MB, from a collection unused by any earlier cohort, selecting the first match lexicographically by `collection_id` with `donor_id` as the batch axis. This rule returned a single-nucleus brain white-matter dataset (17,648 cells after QC, 20,110 genes, 9 donors, 10 cell types; validation A).
 
-The tonsil dataset contains **19,517 genes and therefore does not meet this study's own inclusion criterion of more than 20,000 genes**. That criterion was retained and not relaxed. The failure is of an inclusion criterion we set, not of scientific validity: the dataset is still whole-transcriptome sequencing, because the distinction between whole-transcriptome and targeted sequencing turns on the experimental technique (10x 3' v2 and 5' v1 here, against a BD Rhapsody targeted panel of 458 genes in the primary cohort) and not on the gene count. The criterion could not be evaluated before download because the dataset metadata endpoint used in this study did not return a feature count, and the 10x assay served only as a pre-download proxy that this dataset shows to be insufficient; reading the var layer of the Census SOMA object would not necessarily have required downloading expression data, and the actual obstacle in our environment was unstable SOMA access. Both of these statements rest on our own execution log and were not independently verified. The shortfall is registered as deviation D9, and the tonsil cohort is consequently reported as a **supplementary validation carrying a protocol deviation**, not as a second fully compliant validation. The brain cohort (20,110 genes) is the only independent validation cohort that satisfies the protocol in full. All 30 tonsil runs are retained, and no further experiments were added.
+Donor-composition auditing subsequently showed that brain white matter was only moderately composition-balanced (raw mean donor Jensen–Shannon divergence $\mathrm{JSD} = 0.143$, versus $0.006$ in blood). Under deviation D8 (registered prior to download), donor balance was operationalized directly from Census `obs` metadata, the donor floor was relaxed to $\ge 6$ (file cap $\le 300$ MB) to yield a non-empty candidate pool, and the candidate minimizing raw mean donor JSD was added without replacing brain: a human tonsil dataset (7 donors, 22 raw / 14 filtered cell types, raw mean $\mathrm{JSD} = 0.032$, sampled to 16,000 cells to match cohort scale; validation B).
 
-### Pre-processing
+After download, the tonsil H5AD file contained **19,517 genes**, falling below the protocol's self-imposed $>20{,}000$-gene inclusion threshold. That threshold was retained and not relaxed. Because whole-transcriptome versus targeted sequencing is defined by experimental chemistry (10x 3' v2 / 5' v1 versus the 458-gene BD Rhapsody panel in bone marrow) rather than a gene-count cutoff, the dataset remains valid whole-transcriptome data; however, it fails our pre-specified inclusion rule. Pre-download screening did not detect this shortfall because the `/curation/v1/datasets` metadata endpoint used during screening did not return a feature count, leaving 10x assay identity as an imperfect proxy, while intermittent SOMA access prevented reading the `var` metadata layer prior to download (recorded from our execution logs). The shortfall is registered as deviation **D9**: brain white matter (20,110 genes) stands as the sole independent validation cohort satisfying the original protocol in full, whereas tonsil is reported explicitly as a **supplementary validation carrying protocol deviation D9**. All 30 tonsil runs are retained and no replacement cohort was sought.
 
-Fixed before any expression data were read: cell types retained if present in ≥ 2 datasets and ≥ 1% of the combined cohort; at most 8,000 cells sampled per dataset with a fixed seed; two cohort-size tiers (50% and 100%); removal of cells with fewer than max(50, 10% of panel) genes — capped at 200 — or more than 20% mitochondrial counts; genes restricted to the intersection across datasets; 3,000 highly variable genes selected per tier with `batch_key = dataset_id`; log-normalisation for all methods, raw counts retained for scVI and scANVI.
+### 2.2. Preprocessing
 
-### Methods compared
+Preprocessing rules were fixed before expression matrices were loaded (with feasibility-driven threshold scaling and capping registered prior to integration as deviations D4 and D4b; Supplementary File 1). Cell types were retained if present in $\ge 2$ datasets (for multi-dataset cohorts) and accounting for $\ge 1\%$ of the combined cohort. Up to 8,000 cells were sampled per dataset using a fixed seed (16,000 total for tonsil; all 17,648 retained for brain under D7), and two cohort-size tiers were drawn: 50% (`t50`) and 100% (`t100`). Cells were excluded if they expressed fewer than $\min(200, \max(50, 0.10 \times N_{\text{genes}}))$ genes—yielding 50 genes for the 458-gene targeted panel and 200 genes for all whole-transcriptome cohorts—or $>20\%$ mitochondrial counts. Genes were restricted to the intersection across datasets within each cohort; for whole-transcriptome cohorts, 3,000 highly variable genes (HVGs) were selected per tier with `batch_key` set to the cohort batch axis. Log-normalized counts were supplied to PCA, ComBat, and Harmony, while raw counts (`layers["counts"]`) were retained for scVI and scANVI.
 
-Unintegrated PCA baseline; ComBat; Harmony; scVI (n_layers = 2, n_latent = 30, n_hidden = 128, dropout 0.1, ≤ 400 epochs with early stopping); scANVI (initialised from the trained scVI model, 100 epochs, cell-type labels used for training only). Downstream parameters were identical across methods (n_neighbors = 15, Leiden resolution 1.0).
+### 2.3. Integration methods and experimental design
 
-### Experimental design
+Five methods were evaluated in a fully crossed balanced design of 5 methods $\times$ 3 random seeds ($0, 1, 2$) $\times$ 2 cohort-size tiers (`t50`, `t100`) $= 30$ integrations per cohort, totaling 180 integrations across six cohorts (Fig. 1a):
 
-5 methods × 3 seeds (0, 1, 2) × 2 cohort-size tiers = 30 integrations per cohort, six cohorts, 180 integrations in total.
+1. **Unintegrated baseline:** 50-component PCA (`arpack` solver) on log-normalized expression without batch correction.
+2. **ComBat** (Johnson et al., 2007): empirical Bayes batch adjustment (`scanpy.pp.combat`) followed by 50-component PCA.
+3. **Harmony** (Korsunsky et al., 2019): iterative clustering-guided linear correction (`harmonypy.run_harmony`, `max_iter_harmony = 20`) on 50-component PCA.
+4. **scVI** (Lopez et al., 2018): variational autoencoder (`n_layers = 2`, `n_latent = 30`, `n_hidden = 128`, `dropout_rate = 0.1`, learning rate $10^{-3}$, up to 400 epochs with early stopping).
+5. **scANVI** (Xu et al., 2021): semi-supervised extension initialized from the trained scVI model and trained for 100 epochs using `cell_type` labels (`unlabeled_category = "unknown"`).
 
-**Cohort accounting.** The completed cohorts span four tissues (bone marrow, blood, kidney, brain); the sixth adds tonsil, making five tissues. The bone-marrow donor-batch cohort re-analyses the leukemic bone-marrow dataset alone (donor identifiers AML3, Q59, AML1, AML127 and others), which is one of the two datasets composing the primary bone-marrow cohort. Its 7,679 cells are an **independent random sample** from the same 31,586-cell source dataset, so they may overlap partially with the primary cohort's sample; the overlap was not quantified, and these cells are **not** counted again in any total. Distinct cells analysed are therefore 15,671 (bone marrow primary) + 16,000 (blood) + 15,980 (kidney) + 17,648 (brain) + 16,000 (tonsil) = 81,299.
+Downstream neighborhood graph construction and clustering were held identical across all methods (`n_neighbors = 15`; Leiden clustering with `resolution = 1.0`, `flavor = "igraph"`, `n_iterations = 2`, fixed `random_state = 0`).
 
-### Metrics
+**Implementation constraints affecting interpretation.** In this implementation, PCA (`arpack`), ComBat, and Harmony (`harmonypy.run_harmony` using its default fixed random state) are deterministic; consequently, their seed-to-seed variance is identically zero, and the seed factor carries information solely for scVI and scANVI. Fixing `random_state = 0` in Leiden clustering implies that ARI seed variance reflects integration-model stochasticity alone and constitutes a lower bound on total clustering variability.
 
-Batch removal: iLISI and batch silhouette width. Biological conservation: cLISI, cell-type silhouette width, and ARI of Leiden clusters against author labels. Graph metrics were computed with scib 1.1.7; silhouette and ARI with the same package. Composite score: 0.4 × mean(batch metrics) + 0.6 × mean(biological metrics) on min–max normalised values across all runs of a cohort.
+### 2.4. Evaluation metrics and composite score
 
-### Statistical analysis
+Following scIB conventions (Luecken et al., 2022) implemented in `scib` v1.1.7, five metrics were computed on each embedding: two batch-removal metrics—graph integration Local Inverse Simpson's Index (**iLISI**) and batch average silhouette width (**batch ASW**, `silhouette_batch`, which requires `label_key = "cell_type"`)—and three biological-conservation metrics—cell-type LISI (**cLISI**), cell-type average silhouette width (**cell-type ASW**), and Adjusted Rand Index (**ARI**) comparing Leiden clusters against author annotations. Training objectives (e.g., scVI ELBO) were never used as evaluation metrics.
 
-Variance decomposition of each metric and of the composite into method, seed and cohort-size components. Kendall's W of method rankings across the five metrics with a 1,000-resample bootstrap interval. Effect sizes reported as mean differences; p-values not used as sole evidence. Training objectives were never used as evaluation metrics.
+Within each cohort, every metric was min–max normalized to $[0, 1]$ across all 30 runs. Batch-removal score $B$ was the arithmetic mean of normalized iLISI and batch ASW; biological-conservation score $G$ was the arithmetic mean of normalized cLISI, cell-type ASW, and ARI. The pre-registered composite score was fixed at
 
-### Rank-inversion analysis (post hoc, registered as deviation D6)
+$$S(w) = w B + (1 - w) G, \qquad w_{\text{pre}} = 0.40.$$
 
-For methods a and b with batch-removal scores $B$ and biological-conservation scores $G$, the composite is $S_w = wB + (1-w)G$. Writing $\Delta B = B_a - B_b$ and $\Delta G = G_a - G_b$, the score difference is $S_a(w) - S_b(w) = w\,\Delta B + (1-w)\,\Delta G$, which vanishes at
+### 2.5. Variance decomposition and rank concordance
 
-$$w^* = \frac{\Delta G}{\Delta G - \Delta B}$$
+For each normalized metric and composite score, total sum of squares was decomposed across the three orthogonal main effects of the balanced crossed design (method, seed, cohort-size tier), with $\text{residual} = 1 - (\text{SS}_{\text{method}} + \text{SS}_{\text{seed}} + \text{SS}_{\text{tier}})/\text{SS}_{\text{total}}$ capturing interactions and residual stochasticity.
 
-This is the two-alternative, two-criterion case of the weight stability interval of Mareschal (1988). An inversion is observable only if $0 < w^* < 1$; a method at least as good on both axes (Pareto dominance) can never be overtaken. The leaders on either side of the crossing are determined at the ends of the weight interval — at $w = 0$ the leader is the method with the larger $G$, at $w = 1$ the one with the larger $B$ — rather than assumed from the sign of $\Delta G$ alone. All arithmetic uses unrounded floating-point values; rounding is applied for display only. The implementation is covered by eleven unit tests (`tests/test_rank_inversion.py`), including strict dominance, endpoint ties, exact ties, parallel score functions, simultaneous multi-way crossings and crossings between non-champion methods.
+Cross-metric ranking agreement was quantified by tie-corrected Kendall's coefficient of concordance ($W$) over the five method-mean metric rankings:
 
-Two margins were computed relative to the pre-registered weight $w_{pre} = 0.4$:
+$$W = \frac{12 \sum_{i=1}^{n} (R_i - \bar{R})^2}{k^2 (n^3 - n) - k \sum_{j=1}^{k} \sum_{g} (t_{jg}^3 - t_{jg})},$$
 
-- **first-place margin**: distance to the nearest critical weight at which the top-ranked method changes;
-- **full-ranking margin**: distance to the nearest critical weight at which *any* pair inverts.
+where $n = 5$ methods, $k = 5$ metrics, $R_i$ is the sum of average ranks for method $i$, and $t_{jg}$ is the size of tied group $g$ in metric $j$. We explicitly separated four distinct sources of uncertainty (2,000 resamples each, `numpy.random.default_rng(0)`): (i) **metric-selection sensitivity** (resampling the five metrics with replacement and leave-one-metric-out); (ii) **algorithm-run uncertainty** (resampling seeds jointly across methods to preserve pairing, plus leave-one-seed-out); (iii) **sample-size sensitivity** ($W$ computed separately within `t50` and `t100`); and (iv) **biological population uncertainty**, which is **not estimable** here because runs within a cohort share cells, size tiers are nested rather than independent biological replicates, three methods are deterministic, and only three seeds were run. Accordingly, $W$ is reported descriptively with conditional intervals, without statistical significance claims or population confidence intervals.
 
-These are distinct quantities and were reported separately throughout.
+### 2.6. Score-table rank-inversion analysis (post hoc, deviation D6)
 
-### Quantifying donor composition balance
+For any pair of methods $a$ and $b$ with cohort-mean normalized scores $(B_a, G_a)$ and $(B_b, G_b)$, let $\Delta B = B_a - B_b$ and $\Delta G = G_a - G_b$. Their linear composite difference $S_a(w) - S_b(w) = w\,\Delta B + (1 - w)\,\Delta G$ vanishes at the critical weight
 
-Where the batch axis is donor, the difficulty of the integration task depends on how differently donors are composed. We quantified this before downloading any expression data, using only the Census obs layer (donor × cell-type counts): for each donor we computed the Jensen–Shannon divergence between that donor's cell-type distribution and the pooled cohort distribution, and report the mean and maximum across donors. This makes "composition-balanced" an operational, pre-download criterion rather than a qualitative judgement.
+$$w^{\ast} = \frac{\Delta G}{\Delta G - \Delta B}.$$
 
-### Cell-type-stratified batch mixing (CiLISI diagnostic)
+This closed form is the two-alternative, two-criterion special case of the weight stability interval of Mareschal (1988) and defines the boundary between Pareto-incomparable points in the $(B, G)$ plane (Marler and Arora, 2010; Fig. 1b–c). An interior rank inversion is observable if and only if $0 < w^{\ast} < 1$ (equivalently, $\Delta B$ and $\Delta G$ have opposite signs, so neither method Pareto-dominates the other). Leaders on each side of $w^{\ast}$ are determined directly from endpoint scores ($G$ at $w = 0$; $B$ at $w = 1$) to remain exact for boundary ties and dominated pairs. All calculations operate on unrounded floating-point values and are verified by eleven unit tests (`tests/test_rank_inversion.py`).
 
-To test whether a low iLISI reflects genuine non-mixing or an artefact of cell-type composition being confounded with batch, we recomputed iLISI on neighbourhood graphs built *within* each cell type (≥ 100 cells, ≥ 2 batches present), using the standard median-of-Simpson-index definition and $(iLISI - 1)/(n_{batches} - 1)$ normalisation. This was applied to the unintegrated and Harmony embeddings.
+From the exact upper envelope $\max_m S_m(w)$ and all interior pairwise crossings $\{w^{\ast}_{a,b} \in (0, 1)\}$, we computed two distinct stability margins relative to $w_{\text{pre}} = 0.40$ (Fig. 1c):
 
-### Label-use fairness of scANVI
+- **First-place margin:** $\min_{c \in \mathcal{C}_{\text{win}}} |c - w_{\text{pre}}|$, the distance to the nearest weight at which the winning method set changes (encoded as undefined/`None`, never zero, when one method wins across all $w \in [0, 1]$).
+- **Full-ranking margin:** $\min_{(a,b):\, 0 < w^{\ast}_{a,b} < 1} |w^{\ast}_{a,b} - w_{\text{pre}}|$, the distance to the nearest weight at which _any_ pair of methods changes relative order.
 
-scANVI is trained with the same cell-type labels against which cLISI, cell-type ASW and ARI are computed. We therefore separated the metrics into a label-free component (iLISI, batch ASW) and a label-dependent component (cLISI, cell-type ASW, ARI), ranked the methods on each, and reported the rank shift of scANVI together with its supervision gain over scVI.
+### 2.7. Donor composition balance, stratified iLISI diagnostic, and label-use fairness
 
-### Task readouts and the task-driven audit (post hoc, deviation D10)
-Three task readouts are computed on the saved embeddings, described in the Results. T1 and T2 are computed for all four cohorts with embeddings; T3 is computed only in the brain cohort, where the MS lesion annotation varies within donors.
+**Donor composition balance.** For single-dataset cohorts with donor batches, composition heterogeneity was quantified prior to expression download directly from the Census `obs` layer (`donor_id` $\times$ `cell_type` counts). For each donor $d$ with empirical cell-type probability vector $p_d$ and pooled cohort distribution $q$, we computed the base-2 Jensen–Shannon divergence (un-square-rooted, bounded in $[0, 1]$):
 
-**Task-optimum reachability.** For each task we ask whether the evaluation system is capable of selecting the method that is actually best for that task. Formally, let `champion(w)` be the method maximising the composite at weight `w`, and let `m*` be the task-optimal method. The task optimum is *reachable* if there exists `w` with `m* ∈ champion(w)`; the **reachable window** is the union of exact weight segments in which that holds. When the window is empty, no weighting of the composite can select the best method for that task, and the audit reports the **unreachable gap**: the difference between the task-optimal score and the best score attainable through the composite at any weight.
+$$\mathrm{JSD}(p_d \parallel q) = \tfrac{1}{2} D_{\mathrm{KL}}\!\left(p_d \parallel m_d\right) + \tfrac{1}{2} D_{\mathrm{KL}}\!\left(q \parallel m_d\right), \qquad m_d = \tfrac{1}{2}(p_d + q),$$
 
-The audit uses the exact winner trajectory (upper envelope) from `rankinversion.py` rather than a weight grid, so that a very narrow reachable window cannot be misjudged as empty. A 1001-point scan was used in an earlier version and produced identical conclusions in all eight cohort–task combinations.
+reporting the unweighted arithmetic mean and maximum across donors.
 
-**Transductive evaluation.** T1 and T2 are transductive: embeddings were computed on the full cohort and the hold-out split is taken at random across cells, so test cells were integrated together with training cells. These scores measure how well the integrated representation separates the labels; they do not estimate performance on donors absent from the integration, and no claim about generalization to unseen donors is made. T3 avoids the donor component by splitting strictly inside each donor.
+**Cell-type-stratified batch mixing (CiLISI diagnostic).** To distinguish genuine cross-batch non-mixing from composition-induced iLISI collapse in the kidney cohort, we evaluated four complementary checks on unintegrated and Harmony embeddings using normalized median inverse Simpson index $(\mathrm{iLISI} - 1)/(n_{\text{batches}} - 1)$: (i) within-cell-type kNN graphs ($k = 90$) for every cell type with $\ge 100$ cells and $\ge 2$ batches; (ii) global neighborhood-size sensitivity at $k \in \{30, 60, 90, 150\}$; (iii) unconditional global batch-label permutation null (20 permutations, $k = 90$); and (iv) within-cell-type batch-label permutation null (20 permutations, $k = 90$), which preserves exact cell-type composition imbalance.
 
-The T3 measurement was first attempted with a pooled split; that version appeared to show ComBat ahead of Harmony by 8 points, but the difference was driven by donor effects rather than by lesion biology, so the within-donor split is the one reported.
-### Downstream consequence readouts (post hoc, deviation D10)
+**Label-use fairness of scANVI.** Because scANVI trains with the same `cell_type` labels used by four of the five metrics, metrics were strictly partitioned into the **single label-free metric** (**iLISI**) versus the **four label-using metrics** (**batch ASW**, which calls `silhouette_batch` with `label_key = "cell_type"`, plus **cLISI**, **cell-type ASW**, and **ARI**). Methods were ranked separately on normalized iLISI and on the mean $z$-score across the four label-using metrics, and every cohort leaderboard is reported both with and without scANVI.
 
-Embeddings were not stored during the main experiment. To obtain them without adding experimental conditions, the five integrations were recomputed at the identical design and seed (t100, seed 0) for three cohorts — 15 recomputations, written to disk so that no further recomputation is required. These are recomputations of existing conditions, not new runs, and the total of 180 experimental integrations is unchanged.
+### 2.8. Downstream readouts and task-optimum reachability (post hoc, deviation D10)
 
-On each embedding we computed: per-cell-type silhouette width (Euclidean); per-cell-type kNN purity at k = 15; Leiden clustering (resolution 1.0, fixed seed) followed by, for each type, the best cluster F1; and held-out label transfer, in which a kNN classifier (k = 15) is trained on a stratified 50% of cells and evaluated on the rest, reported as per-type accuracy and macro F1. Cell types below 2% of the cohort are treated as rare.
+Because embeddings were not saved during the main 180-run sweep, all five integrations were recomputed at identical preprocessing, tier, and seed (`t100`, seed 0) and persisted to disk: 15 recomputations across bone marrow primary, blood, and tonsil for the initial four-readout downstream supervision split, plus 5 recomputations in brain white matter for the four-cohort task-driven audit (20 embedding recomputations in total—existing design conditions rather than new experimental runs, leaving the 180 pre-registered integrations unchanged).
 
-### Implementation notes that constrain interpretation
+**Downstream supervision split.** On bone marrow, blood, and tonsil embeddings, we evaluated per-cell-type Euclidean silhouette width, per-cell-type kNN purity ($k = 15$), Leiden cluster recovery (maximum cluster-level $F_1$, recovery defined as $\ge 0.5$), and held-out kNN label transfer ($k = 15$, stratified 50/50 split; per-type accuracy, overall macro $F_1$, and rare-type macro $F_1$ for types $<2\%$ of the cohort), comparing the range across the four unsupervised methods against the supervision gap (scANVI minus unsupervised mean).
 
-PCA, ComBat and Harmony are deterministic in this implementation (the Harmony call uses the default fixed random state), so their seed-to-seed variation is exactly zero and the seed factor is informative only for scVI and scANVI. Leiden clustering used a fixed `random_state = 0`, so the seed variance of ARI reflects model initialisation only and is a lower bound on total clustering variability.
+**Task readouts and task-optimum reachability.** Across all four cohorts with saved embeddings (bone marrow, blood, tonsil, and brain), we defined three operational downstream tasks:
 
-### Software
+- **T1 (Rare population identification):** mean best-cluster Leiden $F_1$ across cell types representing $<2\%$ of the cohort.
+- **T2 (Author-resolution cell annotation, transductive):** held-out 50/50 kNN label transfer ($k = 15$, macro $F_1$) using the original authors' fine-grained labels (`Cell_label` in bone marrow, `seurat_clusters` in blood, `author_cell_type` in tonsil, `author_cell_types` in brain; classes with $<10$ cells excluded—2 classes / 8 cells in blood, 0 elsewhere), which represent a _different_ annotation resolution from the ontology `cell_type` labels used to train scANVI. **T1 and T2 are transductive evaluations:** embeddings were computed on the full cohort before splitting cells at random, so test cells were integrated alongside training cells. They measure representation separability of author labels and do _not_ estimate generalization to unseen donors.
+- **T3 (Within-donor disease-state preservation, brain cohort only):** held-out 50/50 kNN recovery accuracy of multiple-sclerosis (MS) lesion state (A, CA, CI, NAWM, RM) stratified strictly _within_ each MS donor (`MS121`, `MS122`, `MS176`, `MS242`) and cell type (17 donor $\times$ cell-type strata with $\ge 60$ cells and $\ge 2$ lesion classes having $\ge 20$ cells; 9,840 cells total), removing donor batch effects completely. T3 could not be evaluated in the other cohorts because available condition variables were constant within donor. An earlier pooled split without donor stratification had appeared to place ComBat ahead of Harmony by 8 percentage points due to donor confounding and was replaced by this within-donor split.
 
-Python 3.12, scanpy 1.12.6, anndata 0.13.5, scvi-tools 1.5.2, harmonypy, scib 1.1.7, PyTorch 2.4.0+cu121 on an NVIDIA RTX 4060 Laptop GPU (8 GB), CUDA 12.1, driver 531.97.
+Formally, let $\mathrm{champion}(w) = \arg\max_m S_m(w)$ be the exact winner set of the linear composite at weight $w \in [0, 1]$, and let $m^{\ast}$ be the method maximizing a given task readout. The task optimum is **reachable** if there exists $w \in [0, 1]$ such that $m^{\ast} \in \mathrm{champion}(w)$, and its **reachable window** is the union of exact upper-envelope weight segments where $m^{\ast} \in \mathrm{champion}(w)$ (computed analytically via `rankinversion.py`, avoiding grid-discretization errors; all nine cohort–task evaluations agreed identically with a 1,001-point sweep). When the reachable window is empty, no composite weighting can select the task-optimal method, and the **unreachable gap** quantifies the difference between the task-optimal score and the highest task score attainable by any composite champion across $w \in [0, 1]$.
+
+### 2.9. Software environment
+
+All analyses were executed in Python 3.12.3 with `scanpy` 1.12.6, `anndata` 0.13.5, `scvi-tools` 1.5.2, `harmonypy`, `scib` 1.1.7, `numpy` 2.5.5, `pandas` 2.3.3, `scikit-learn` 1.9.1, and `PyTorch` 2.4.0+cu121 (CUDA 12.1) on an NVIDIA RTX 4060 Laptop GPU (8 GB, driver 531.97).
 
 ---
 
-## Results
+## 3. Results
 
-### Primary cohort: two of three pre-registered hypotheses were refuted
+### 3.1. Primary bone-marrow cohort: two of three pre-registered hypotheses were refuted
 
-All 30 runs completed. Composite scores (mean ± SD over six runs per method) were scANVI 0.844 ± 0.026, Harmony 0.482 ± 0.008, scVI 0.335 ± 0.017, unintegrated 0.242 ± 0.007, ComBat 0.065 ± 0.006.
+All 30 pre-registered integrations completed cleanly (Figs. 2–4). At $w_{\text{pre}} = 0.40$, composite scores (mean $\pm$ SD across six runs per method) were scANVI $0.844 \pm 0.026$, Harmony $0.482 \pm 0.008$, scVI $0.335 \pm 0.017$, unintegrated $0.242 \pm 0.007$, and ComBat $0.065 \pm 0.006$ (Fig. 3).
 
-**H1 was refuted.** Harmony achieved the highest batch mixing (iLISI 0.480 ± 0.045), above scVI (0.380 ± 0.058) and scANVI (0.330 ± 0.052). On batch ASW Harmony also led (0.953 vs 0.934 and 0.926). ComBat scored below the unintegrated baseline on iLISI (0.036 vs 0.124), that is, on this cohort it degraded batch mixing.
+**H1 was refuted.** Rather than deep generative models leading batch removal, Harmony achieved the highest batch mixing on both raw iLISI ($0.480 \pm 0.045$, versus scVI $0.380 \pm 0.058$ and scANVI $0.330 \pm 0.052$) and raw batch ASW ($0.953$, versus $0.934$ and $0.926$; Fig. 2). ComBat scored below the unintegrated baseline on raw iLISI ($0.036 \pm 0.005$ vs. $0.124 \pm 0.019$) and batch ASW ($0.855$ vs. $0.913$), degrading batch mixing on this cohort.
 
-**H2 was supported as a descriptive statement.** Kendall's W across the five metrics was 0.360 (tie-corrected), below the pre-registered 0.7 threshold, and 15 of 50 method-pair × metric comparisons (30.0%) inverted relative to an iLISI baseline.
+**H2 was supported descriptively.** Tie-corrected Kendall's $W$ across the five metrics was $0.360$ (well below the pre-registered $0.70$ threshold), with 15 of 50 method-pair $\times$ metric comparisons ($30.0\%$) inverting relative to the iLISI ranking (Fig. 4b). Decomposing the four uncertainty sources (Table 2) confirmed that algorithm-run uncertainty (paired seed-bootstrap interval $[0.312, 0.360]$) and tier variation (`t50` $0.360$, `t100` $0.440$) stayed far below $0.70$, whereas metric resampling spanned $[0.264, 0.840]$, reflecting genuine discordance between batch and biological metrics.
 
-We separate four sources of variation and do not treat them as interchangeable:
+**Table 2.** Four-way uncertainty decomposition for tie-corrected Kendall's $W$ in the primary bone-marrow cohort (cross-cohort breakdown in Table S4).
 
-| Source | How it was probed | Bone-marrow result |
-|---|---|---|
-| Metric selection | resampling the five metrics; leave-one-metric-out | interval 0.264–0.840; leave-one-out 0.168–0.304 |
-| Algorithm run | resampling seeds **jointly across methods** (pairing preserved); leave-one-seed-out | interval 0.312–0.360; leave-one-out 0.32–0.36 |
-| Sample size | W computed within each tier | t50 0.36, t100 0.44 |
-| Biological population | not estimable from this design | — |
+| Uncertainty source    | Operational probe                                   | Bone-marrow result                                  |
+| --------------------- | --------------------------------------------------- | --------------------------------------------------- |
+| Metric selection      | 2,000 metric resamples; leave-one-metric-out        | Interval $[0.264, 0.840]$; LOO $0.168\text{–}0.304$ |
+| Algorithm run         | 2,000 paired seed resamples; leave-one-seed-out     | Interval $[0.312, 0.360]$; LOO $0.320\text{–}0.360$ |
+| Sample size (tier)    | $W$ computed within each tier                       | `t50` $= 0.360$, `t100` $= 0.440$                   |
+| Biological population | Not estimable from single-cohort shared-cell design | Not estimable                                       |
 
-The fourth source cannot be estimated here: the runs within a cohort share the same cells, the two size tiers are not independent biological replicates, three of the five methods are deterministic in our implementation (ComBat, Harmony and the unintegrated baseline have exactly zero seed variance), and only three seeds per method were run. We therefore report W as a descriptive quantity with conditional uncertainty, and make **no claim of statistical significance and no population-level confidence interval**. An earlier version reported [0.264, 0.840] as a "95% CI"; that interval measures metric-selection sensitivity and is now labelled as such.
+**H3 was refuted.** Method identity accounted for $95.0\text{–}99.8\%$ of total variance across individual metrics and $99.7\%$ of composite variance (Fig. 4a), while seed accounted for $\le 0.1\%$ and cohort-size tier $\le 3.5\%$ (highest for iLISI; $0.1\%$ for ARI). Within the two stochastic methods, within-tier raw iLISI ranges across seeds were $0.037$ (`t100`) to $0.060$ (`t50`) for scVI and $0.019$ (`t50`) to $0.021$ (`t100`) for scANVI—measurable, but small relative to inter-method gaps.
 
-**H3 was refuted.** The method factor accounted for 95.0–99.8% of variance in every metric and in the composite; seed ≤ 0.1%, cohort-size tier ≤ 3.5%. Within the stochastic methods the seed spread of iLISI was 0.037–0.060 for scVI and 0.019–0.021 for scANVI — real but small relative to between-method gaps.
+### 3.2. Rank instability is exactly Pareto incompatibility
 
-### Rank instability is exactly Pareto incompatibility
+Sweeping batch weight $w$ continuously across $[0, 1]$ produced a single global winner switch in bone marrow at exact critical weight $w^{\ast} = 0.7332$ (scANVI $\to$ Harmony; Fig. 5a), leaving a first-place margin of $0.3332$ from $w_{\text{pre}} = 0.40$.
 
-Sweeping the batch weight from 0 to 1 revealed a single winner change, at $w^* = 0.734$ (scANVI → Harmony). The pre-registered weight of 0.4 lies 0.334 away from it.
+Pairwise critical thresholds were markedly heterogeneous (Table 3). Exactly 4 of the 10 method pairs inverted within $(0, 1)$, whereas the remaining 6 never inverted at any weight. Score-plane geometry explains this exactly (Fig. 5b): only Harmony ($B = 0.957$, $G = 0.166$) and scANVI ($B = 0.667$, $G = 0.961$) lay on the Pareto frontier, while scVI ($0.758, 0.052$), unintegrated ($0.392, 0.142$), and ComBat ($0.010, 0.102$) were strictly dominated. Notably, **Harmony strictly Pareto-dominated scVI** on both axes ($B$: $0.957$ vs. $0.758$; $G$: $0.166$ vs. $0.052$), so no non-negative weighting can rank scVI above Harmony. Excluding scANVI left Harmony as the winner across all $w \in [0, 1]$ with zero winner inversions.
 
-Pairwise thresholds were heterogeneous (Table 2). Four of ten pairs invert somewhere in the unit interval; the remaining six never do. The reason is visible in the two-dimensional score plane: only Harmony (batch 0.957, biology 0.166) and scANVI (0.667, 0.961) are Pareto-optimal; scVI, ComBat and the unintegrated baseline are dominated.
+**Table 3.** Exact pairwise critical-weight inversion thresholds ($w^{\ast}$) in the primary bone-marrow cohort (leaders verified at endpoints $w = 0$ and $w = 1$).
 
-**Table 2. Pairwise inversion thresholds, bone-marrow cohort (directions verified at $w=0$).**
+| Method pair           | Critical weight $w^{\ast}$ | Ordering across $w \in [0, 1]$                                                  |
+| --------------------- | -------------------------: | ------------------------------------------------------------------------------- |
+| ComBat vs. scVI       |                   $0.0626$ | ComBat $>$ scVI for $w < 0.0626$; scVI $>$ ComBat above                         |
+| scVI vs. Unintegrated |                   $0.1962$ | Unintegrated $>$ scVI for $w < 0.1962$; scVI $>$ Unintegrated above             |
+| Harmony vs. scANVI    |                   $0.7332$ | **scANVI $>$ Harmony for $w < 0.7332$; Harmony $>$ scANVI above** (winner flip) |
+| scANVI vs. scVI       |                   $0.9089$ | scANVI $>$ scVI for $w < 0.9089$; scVI $>$ scANVI above                         |
+| Remaining 6 pairs     |           None in $(0, 1)$ | Dominated pairs never invert                                                    |
 
-| Pair | $w^*$ | Direction |
-|---|---|---|
-| ComBat vs scVI | 0.0626 | ComBat > scVI for $w<0.0626$; scVI > ComBat above |
-| scVI vs unintegrated | 0.1962 | unintegrated > scVI for $w<0.1962$; scVI > unintegrated above |
-| Harmony vs scANVI | 0.7332 | **scANVI > Harmony for $w<0.7332$; Harmony > scANVI above** (the global winner flip) |
-| scANVI vs scVI | 0.9089 | scANVI > scVI for $w<0.9089$; scVI > scANVI above |
-| other 6 pairs | none in (0,1) | dominated pairs never invert |
+Because the nearest pairwise inversion to $w_{\text{pre}} = 0.40$ was scVI versus unintegrated at $w^{\ast} = 0.1962$, the **full-ranking margin** ($0.2038$) was substantially narrower than the **first-place margin** ($0.3332$; Table 4). Removing both silhouette metrics in an exploratory sensitivity check (deviation D2, motivated by Rautenstrauch and Ohler, 2026) preserved the exact composite ordering (scANVI $0.819$, Harmony $0.514$, scVI $0.325$, unintegrated $0.188$, ComBat $0.092$), confirming that the leaderboard did not depend on silhouette assumptions.
 
-An earlier version of this table reported the Harmony–scANVI direction reversed, and an earlier version of the Methods section stated the critical weight with the denominator sign reversed ($w^* = \Delta G/(\Delta B-\Delta G)$, which yields $-w^*$). Both have been corrected, and the sign convention is now covered by a unit test.
+**Table 4.** First-place and full-ranking weight stability margins relative to $w_{\text{pre}} = 0.40$ across all six cohorts.
 
-**Table 3. The two stability margins at the pre-registered weight 0.4.**
+| Cohort                      | Winner at $w = 0.40$ | First-place margin | Full-ranking margin | Nearest inverting pair ($w^{\ast}$) | Margin ratio (first / full) |
+| --------------------------- | -------------------- | -----------------: | ------------------: | ----------------------------------- | --------------------------: |
+| Bone marrow (primary)       | scANVI               |           $0.3332$ |            $0.2038$ | scVI vs. Unintegrated ($0.1962$)    |                 $1.6\times$ |
+| Bone marrow (donor batch)   | scANVI               |           $0.2644$ |            $0.0187$ | Harmony vs. scVI ($0.3813$)         |                $14.1\times$ |
+| Blood                       | scANVI               |           $0.0003$ |            $0.0003$ | Harmony vs. scANVI ($0.4003$)       |                 $1.0\times$ |
+| Kidney (stress)             | scANVI               |           $0.2874$ |            $0.0549$ | Harmony vs. scVI ($0.4549$)         |                 $5.2\times$ |
+| Brain white matter (val. A) | Harmony              |  Undefined (fixed) |            $0.0255$ | scVI vs. Unintegrated ($0.3745$)    |                           — |
+| Tonsil (val. B, D9)         | scANVI               |           $0.3585$ |            $0.3585$ | Harmony vs. scANVI ($0.7585$)       |                 $1.0\times$ |
 
-| Cohort | First-place margin | Full-ranking margin | Nearest inverting pair |
-|---|---|---|---|
-| Bone marrow | 0.3332 | 0.2038 | scVI vs unintegrated (0.1962) |
-| Blood | 0.0003 | 0.0003 | Harmony vs scANVI (0.4003) |
-| Kidney (stress) | 0.2874 | 0.0549 | Harmony vs scVI (0.4549) |
-| Brain (validation A) | none (winner fixed) | 0.0255 | scVI vs unintegrated (0.3745) |
-| Tonsil (validation B) | 0.3585 | 0.3585 | Harmony vs scANVI (0.7585) |
+### 3.3. Whole-transcriptome replication: structural properties hold, winner margin collapses
 
-The two margins differ by up to a factor of five in the same cohort (kidney), so a benchmark that reports only one of them is not reporting the same quantity as a benchmark that reports the other.
+In the whole-transcriptome blood cohort (16,000 cells, 3,000 HVGs of 35,477 genes), composite scores were scANVI $0.7415 \pm 0.0451$, Harmony $0.7413 \pm 0.0452$ (numerically tied at three decimal places), unintegrated $0.664 \pm 0.002$, ComBat $0.498 \pm 0.068$, and scVI $0.399 \pm 0.020$ (Fig. 6b; Table S2).
 
-The strongest single result is that **Harmony strictly dominates scVI** (batch 0.957 vs 0.758; biology 0.166 vs 0.052). No weighting of the composite can rank scVI above Harmony. Excluding scANVI — the only method trained with the evaluation labels — left Harmony as the winner at every weight, with no inversion at all.
+Three structural findings replicated directly: method identity dominated variance ($66.5\text{–}98.3\%$ across metrics; $92.6\%$ composite), metric discordance remained reproducible (tie-corrected $W = 0.344$, paired seed-bootstrap interval $[0.232, 0.344]$; metric-selection interval $[0.152, 0.968]$), and Harmony again strictly Pareto-dominated scVI ($B$: $0.846$ vs. $0.755$; $G$: $0.672$ vs. $0.162$).
 
-Removing both silhouette metrics, whose assumptions are known to be violated (Rautenstrauch & Ohler 2026), preserved the ordering (scANVI 0.819, Harmony 0.514, scVI 0.325, unintegrated 0.188, ComBat 0.092), so the composite conclusion does not depend on them.
+Two critical features diverged from bone marrow. First, the global winner inversion occurred at exact critical weight $w^{\ast} = 0.4003$ ($0.400284$, scANVI $\to$ Harmony), placing $w_{\text{pre}} = 0.40$ on a knife-edge with both stability margins equal to **$0.0003$** (Table 4; Fig. 6c). Second, the unintegrated baseline moved onto the Pareto frontier alongside Harmony and scANVI (6/10 invertible pairs) and rose to third place, while cohort-size tier explained $29.8\%$ of ARI variance (versus $0.1\%$ in bone marrow).
 
-### Replication in a whole-transcriptome cohort: structure conserved, winner not
+### 3.4. Changing the batch axis alters method rankings and dominance
 
-The blood cohort reproduced the structural findings but not the specific ranking. Composite scores were scANVI 0.741 ± 0.045 and Harmony 0.741 ± 0.045 (statistically indistinguishable), unintegrated 0.664 ± 0.002, ComBat 0.498 ± 0.068, scVI 0.399 ± 0.020. Kendall's W was 0.344 (run-level 95% CI 0.144–0.344); method variance was 66.5–98.3%.
+Re-executing the identical 30-run design on the single leukemic bone-marrow dataset with donor as the batch axis (15 donors, 7,679 cells) rearranged the composite leaderboard completely: scANVI $0.670$, ComBat $0.354$, unintegrated $0.323$, scVI $0.311$, and Harmony $0.307$ (Table S2). Tie-corrected Kendall's $W$ dropped to $0.144$ (paired seed-bootstrap interval $[0.104, 0.176]$; Table S4), 9 of 10 method pairs inverted across $w \in [0, 1]$, and Harmony moved from Pareto-optimal in cross-dataset bone marrow to Pareto-dominated and last overall (Table S5). Here the first-place margin ($0.2644$) exceeded the full-ranking margin ($0.0187$, Harmony vs. scVI at $w^{\ast} = 0.3813$) by 14.1-fold (Table 4). Because this sensitivity analysis alters both batch axis and cell subset, we report it as a sensitivity observation rather than a controlled contrast.
 
-Three features replicated: metric discordance (W ≈ 0.34–0.36 in both cohorts), method-dominated variance, and strict dominance of scVI by Harmony (batch 0.846 vs 0.755; biology 0.672 vs 0.162).
+### 3.5. Kidney stress test: genuine non-mixing collapses the leaderboard
 
-Two features did not. First, the winner flip occurred at $w^* = 0.401$, only 0.001 from the pre-registered weight of 0.4; the same weighting that was safely inside the scANVI region in bone marrow sits exactly on the boundary in blood. Second, the unintegrated baseline became Pareto-optimal and ranked third (0.664), whereas in bone marrow it was dominated and fourth. Cohort-size tier also mattered more in blood, contributing 29.8% of ARI variance versus 0.1% in bone marrow.
+In the kidney cohort (15,980 cells, 2 datasets differing in laboratory and chemistry: 10x 5' v1 vs. 3' v2), composition was severely skewed: 7,640 of 8,000 sampled cells in `KIDNEY_B` were proximal-tubule epithelial cells, versus 3,136 in `KIDNEY_A`, whereas the four rarer surviving types were $95\text{–}98\%$ `KIDNEY_A`. Under this stress condition, both Harmony and the unintegrated baseline scored raw iLISI $= 0.000$ across all six runs, whereas ComBat reached $0.009 \pm 0.005$ ($0.004$ at `t100`, $0.013$ at `t50`), scANVI reached $0.403 \pm 0.059$ (range $0.330\text{–}0.481$), and scVI reached $0.580 \pm 0.036$ (range $0.525\text{–}0.625$).
 
-### Changing the batch axis changes the leaderboard
+Four targeted diagnostics tested whether Harmony's zero iLISI reflected a composition-confounding metric artifact or genuine non-mixing (Table S7):
 
-Re-running the same design on a single bone-marrow cohort with donor as the batch axis (15 donors, 7,679 cells) produced a different order: scANVI 0.670, ComBat 0.354, unintegrated 0.323, scVI 0.311, Harmony 0.307, with Kendall's W = 0.144 (run-level 95% CI 0.056–0.176). Harmony moved from first on batch mixing to last on the composite; ComBat moved from last to second. Because this comparison also changes the cell set, we report it as a sensitivity observation rather than a controlled contrast.
+1. **Within-cell-type neighborhoods:** Recomputing iLISI on graphs built strictly _within_ each of the five cell types yielded $1.000$ (normalized $0.000$) for both unintegrated and Harmony embeddings across all five types—contrasting with within-cell-type medians of $0.641$ in bone marrow and $0.939$ in blood.
+2. **Neighborhood scale:** Global normalized iLISI remained $0.000$ across $k = 30, 60, 90,$ and $150$, ruling out a scale-specific artifact.
+3. **Global permutation null:** Shuffling batch labels unconditionally yielded an expected iLISI of $1.991$ (normalized $0.991$).
+4. **Within-cell-type permutation null:** Shuffling batch labels _within_ each cell type—preserving exact composition imbalance—yielded an expected iLISI of $1.628$ (normalized $0.628$, SD $0.014$ over 20 permutations), far above the observed $1.000$ ($0.000$).
 
-### Stress test: when the metric assumptions fail
+Thus, composition imbalance alone does not explain the zero iLISI under this neighborhood definition and implementation; the two datasets genuinely fail to mix even within shared cell-type annotations. We refrain from asserting a single biological cause, as we did not test whether identically annotated "proximal tubule" cells represent distinct biological states across studies.
 
-The kidney cohort was intended as external validation but its two datasets are severely composition-imbalanced: 7,640 of 8,000 sampled cells in the second dataset are proximal-tubule epithelial cells, and only 5 cell types survive the pre-registered filter. Harmony, the strongest mixer in both other cohorts, obtained iLISI = 0.000 in all six runs, as did the unintegrated baseline; ComBat reached 0.004–0.013, scVI 0.574–0.586 and scANVI 0.398–0.407.
+Crucially, this failure collapsed leaderboard agreement: composite scores were scANVI $0.790 \pm 0.018$, ComBat $0.569 \pm <0.001$, unintegrated $0.534 \pm 0.003$, Harmony $0.521 \pm 0.011$, and scVI $0.431 \pm 0.033$, with tie-corrected Kendall's $W = 0.082$ (paired seed-bootstrap interval $[0.057, 0.106]$). Method variance remained $94.6\text{–}99.5\%$ ($98.2\%$ composite), proving that the collapse was structural rather than stochastic noise: **all five methods lay on the Pareto frontier**, **all 10 of 10 method pairs inverted**, and two global winner changes occurred ($w^{\ast} = 0.1126$, unintegrated $\to$ scANVI; $w^{\ast} = 0.8621$, scANVI $\to$ scVI). Moreover, the first-place margin ($0.2874$) was 5.2 times larger than the full-ranking margin ($0.0549$, Harmony vs. scVI at $w^{\ast} = 0.4549$; Table 4; Fig. 6c).
 
-We tested whether this zero is a metric artefact, using four diagnostics rather than one.
+### 3.6. Pareto incompatibility tracks cross-metric rank concordance
 
-**Within-cell-type neighbourhoods.** Recomputing iLISI on graphs built within each cell type gives 1.000 (normalised 0.000) for both the unintegrated and the Harmony embedding, in all five cell types. For comparison, the same diagnostic gives a within-cell-type median of 0.641 in bone marrow and 0.939 in blood.
+Across the six cohorts, the count of invertible method pairs—directly computable from the $(B, G)$ score table—tracked cross-metric rank concordance inversely (Table 5; Fig. 6a).
 
-**Neighbourhood size.** The global value is 0.000 at k = 30, 60, 90 and 150, so the result is not an artefact of the neighbourhood scale.
+**Table 5.** Pareto frontier cardinality, invertible-pair counts, and tie-corrected Kendall's $W$ across cohorts.
 
-**Permutation controls.** Shuffling batch labels globally gives an expected iLISI of 1.991 (normalised 0.991). Shuffling batch labels *within* each cell type — the more informative null, because it respects the composition imbalance — gives 1.628 (normalised 0.628, SD 0.014 over 20 permutations). The observed value is 1.000 (normalised 0.000), far below both.
+| Cohort                      | Pareto-optimal methods (of 5) | Invertible pairs (of 10) | Tie-corrected Kendall's $W$ | Paired seed interval |
+| --------------------------- | ----------------------------: | -----------------------: | --------------------------: | -------------------- |
+| Tonsil (val. B, D9)         |                             2 |                        3 |                     $0.328$ | $[0.304, 0.328]$     |
+| Brain white matter (val. A) |                             1 |                        3 |                     $0.376$ | $[0.376, 0.376]$     |
+| Bone marrow (primary)       |                             2 |                        4 |                     $0.360$ | $[0.312, 0.360]$     |
+| Blood                       |                             3 |                        6 |                     $0.344$ | $[0.232, 0.344]$     |
+| Bone marrow (donor batch)   |                             4 |                        9 |                     $0.144$ | $[0.104, 0.176]$     |
+| Kidney (stress)             |                             5 |                       10 |                     $0.082$ | $[0.057, 0.106]$     |
 
-**Composition.** KIDNEY_A contributes 3,136 proximal-tubule cells and KIDNEY_B 7,640, while the four rarer types are 95–98% KIDNEY_A.
+This relationship is an **empirical association observed across six cohorts, not a mathematical theorem**: Kendall's $W$ reflects five-metric rank correlations, whereas invertible-pair count depends only on $(B, G)$. Nevertheless, the boundary regimes behave exactly as geometry predicts: when a single method dominates all others (brain), only 3 pairs can invert and the winner cannot be displaced; when all five methods sit on the frontier (kidney), every pair inverts and concordance collapses ($W = 0.082$). Counting invertible pairs directly from the score table therefore provides a zero-cost fragility indicator.
 
-The artefact hypothesis is therefore not supported for this cohort: even the composition-respecting null predicts 0.628, and the observed value is 0.000. The two datasets do not mix inside a single annotated cell type, which is consistent with two studies that differ in platform (10x 5' v1 versus 3' v2) as well as in laboratory. We nevertheless stop short of a causal claim: the stratified diagnostic shows that the observed non-mixing is not explained by composition imbalance *under this neighbourhood definition and this implementation of iLISI*, and we have not excluded every alternative explanation (for example that the two datasets' "proximal tubule" cells represent different biological states that the authors annotated identically).
+### 3.7. scANVI and the cell-type labels used for evaluation
 
-The leaderboard collapsed. Composite scores were scANVI 0.790 ± 0.018, ComBat 0.569 ± 0.001, unintegrated 0.534 ± 0.003, Harmony 0.521 ± 0.011, scVI 0.431 ± 0.033, with Kendall's W = 0.080 (run-level 95% CI 0.056–0.104) — an order of magnitude below the other cohorts. Two winner flips occurred across the weight range (w = 0.113, unintegrated → scANVI; w = 0.863, scANVI → scVI), and **all ten method pairs inverted at some weight**, with **all five methods Pareto-optimal**. Method variance remained high (94.6–99.5%), so the collapse was not noise: the ranking became genuinely undetermined because every method occupied a different point on a trade-off frontier.
+Because scANVI uses `cell_type` labels during training and four of the five evaluation metrics (batch ASW, cLISI, cell-type ASW, and ARI) also require `cell_type` labels, **iLISI is the sole label-free metric** in our suite. Separating iLISI from the four label-using metrics across all five distinct-tissue cohorts reveals a consistent comparability asymmetry (Table 6; full six-cohort breakdown in Table S6).
 
-### Pareto incompatibility predicts rank concordance
-Because an inversion exists exactly when two methods are Pareto-incomparable, the number of invertible pairs is countable from the score table. Across our cohorts that count co-varies with the concordance of metric rankings:
+**Table 6.** Label-use fairness audit of scANVI versus scVI across the five distinct-tissue cohorts (normalized iLISI is the sole label-free metric; label-using rank summarizes mean $z$-scores across batch ASW, cLISI, cell-type ASW, and ARI).
 
-| Cohort | Pareto-optimal methods | Invertible pairs (of 10) | Kendall's W (tie-corrected) |
-|---|---|---|---|
-| Tonsil (validation B) | 2 of 5 | 3 | 0.328 |
-| Brain (validation A) | 1 of 5 | 3 | 0.376 |
-| Bone marrow | 2 of 5 | 4 | 0.360 |
-| Blood | 3 of 5 | 6 | 0.344 |
-| Kidney (stress) | 5 of 5 | 10 | 0.082 |
+| Cohort                      | scANVI iLISI | scVI iLISI | scANVI rank (iLISI) | scANVI rank (label-using) | scANVI ahead of scVI on iLISI? |
+| --------------------------- | -----------: | ---------: | ------------------: | ------------------------: | ------------------------------ |
+| Bone marrow (primary)       |      $0.610$ |    $0.713$ |                   3 |                         1 | No                             |
+| Blood                       |      $0.954$ |    $0.946$ |                   1 |                         2 | Yes                            |
+| Kidney (stress)             |      $0.644$ |    $0.929$ |                   2 |                         1 | No                             |
+| Brain white matter (val. A) |      $0.769$ |    $0.786$ |                   3 |                         2 | No                             |
+| Tonsil (val. B, D9)         |      $0.801$ |    $0.832$ |                   3 |                         1 | No                             |
 
-This is an **empirical association observed in five cohorts, not a general theorem**. Kendall's W is computed over five metrics with their own correlation structure, whereas the pair count depends only on the two aggregated axes; nothing in the mathematics forces a monotone relation between them, and with four cohorts we cannot establish one. What the table does show is that the two extremes behave as the geometric reasoning predicts: when every method sits on the frontier (kidney), no weighting can order them and concordance is lowest; when a single method dominates every other on both axes (brain), only three pairs can invert and the winner cannot be displaced at any weight. The practical consequence is that a benchmark can count its invertible pairs from its own score table, at no additional computational cost, as a cheap indicator of how fragile its ranking is.
+In four of the five distinct-tissue cohorts (bone marrow, kidney, brain, and tonsil—as well as donor-batch bone marrow, Table S6), scANVI trailed scVI on label-free iLISI yet ranked higher on label-using metrics, with large normalized margins over scVI on label-using biology metrics (e.g., bone marrow: $+0.886$ cLISI, $+0.943$ cell-type ASW, $+0.898$ ARI vs. $-0.103$ iLISI). Blood provides an informative exception where scANVI slightly led scVI on iLISI ($0.954$ vs. $0.946$).
 
-### scANVI's advantage is label-dependent
-### scANVI and the labels used for evaluation
+**Scope of inference.** These comparisons quantify a _potential evaluation bias_ and comparability limitation rather than proving causal label leakage, because no label-masking, held-out-label, or controlled ablation experiment was executed. scANVI is therefore reported separately as a semi-supervised reference point rather than ranked on equal terms with unsupervised methods. Excluding scANVI yields the unsupervised leaderboards: bone marrow (Harmony $>$ scVI $>$ unintegrated $>$ ComBat), blood (Harmony $>$ unintegrated $>$ ComBat $>$ scVI), kidney (ComBat $>$ unintegrated $>$ Harmony $>$ scVI), brain (Harmony $>$ scVI $>$ unintegrated $>$ ComBat), and tonsil (Harmony $>$ ComBat $>$ scVI $>$ unintegrated).
 
-scANVI is trained with the cell-type labels, and four of the five metrics also use those labels. The correct classification is: **iLISI is the only label-free metric**; batch ASW uses labels (it is computed with `silhouette_batch`, which takes `label_key`), as do cLISI, cell-type ASW and ARI. An earlier version of this analysis wrongly treated batch ASW as label-free; the table below reflects the corrected classification.
+### 3.8. Independent validation (brain) and supplementary validation (tonsil, D9)
 
-| Cohort | scANVI iLISI | scVI iLISI | scANVI rank on iLISI | scANVI rank on label-using metrics | scANVI ahead of scVI on iLISI? |
-|---|---|---|---|---|---|
-| Bone marrow | 0.610 | 0.713 | 3 | 1 | No |
-| Blood | 0.954 | 0.946 | 1 | 2 | Yes |
-| Kidney | 0.644 | 0.929 | 2 | 1 | No |
-| Brain | 0.769 | 0.786 | 3 | 2 | No |
+Under the locked validation protocol (Supplementary File 2), we evaluated three pre-specified structural replication criteria (C1–C3) on the mechanically selected brain white-matter cohort (validation A, fully compliant: 17,648 cells, 20,110 genes, 9 donors, 10 cell types) and on the composition-balanced tonsil cohort (supplementary validation B, carrying protocol deviation D9: 16,000 cells, 19,517 genes $< 20{,}000$ threshold, 7 donors, 14 cell types). Both cohorts satisfied all three criteria (3/3 each; Table 7).
 
-scANVI ranks higher on the label-using metrics than on the single label-free metric in four of the five cohorts, and the per-metric differences over scVI are large on the label-using metrics (bone marrow: +0.886 cLISI, +0.943 cell-type ASW, +0.898 ARI) and small or negative on iLISI (−0.103). In blood, however, scANVI is also ahead on iLISI, so the pattern is not uniform.
+**Table 7.** Replication outcomes for independent validation A (brain white matter, protocol-compliant) and supplementary validation B (tonsil, protocol deviation D9).
 
-**What this does and does not show.** These numbers quantify a *potential evaluation bias*: the metrics that favour scANVI are the ones that use its training labels. They do **not** establish that scANVI's advantage is caused by label leakage. No label-masking, held-out-label or controlled ablation experiment was performed, so a causal claim is not supported by this design. The appropriate reading is a comparability limitation: scANVI is a semi-supervised method and should not be compared with unsupervised methods on label-using metrics as though the comparison were unconfounded.
+| Pre-specified criterion                                   | Brain white matter (validation A, compliant)                                                        | Tonsil (supplementary validation B, deviation D9)                                                   |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **C1:** Method variance $\ge 50\%$                        | **Pass:** $85.5\text{–}99.1\%$ across metrics (composite $99.1\%$)                                  | **Pass:** $79.1\text{–}99.8\%$ across metrics (composite $98.3\%$)                                  |
+| **C2:** Kendall's $W < 0.7$ (seed interval upper $< 0.7$) | **Pass:** $W = 0.376$, paired seed interval $[0.376, 0.376]$; metric interval $[0.328, 0.968]$      | **Pass:** $W = 0.328$, paired seed interval $[0.304, 0.328]$; metric interval $[0.232, 0.808]$      |
+| **C3:** Harmony Pareto-dominates scVI                     | **Pass:** $B = 0.929$ vs. $0.844$; $G = 0.930$ vs. $0.328$                                          | **Pass:** $B = 0.737$ vs. $0.594$; $G = 0.277$ vs. $0.182$                                          |
+| **Composite ranking ($w = 0.40$)**                        | Harmony ($0.930$) $>$ scANVI ($0.761$) $>$ scVI ($0.534$) $>$ Unint. ($0.513$) $>$ ComBat ($0.239$) | scANVI ($0.787$) $>$ Harmony ($0.461$) $>$ ComBat ($0.410$) $>$ scVI ($0.347$) $>$ Unint. ($0.180$) |
+| **Margins (first-place / full-ranking)**                  | Undefined (Harmony fixed) / $0.0255$                                                                | $0.3585$ / $0.3585$                                                                                 |
+| **Pareto set / invertible pairs**                         | $\{\text{Harmony}\}$ / $3/10$                                                                       | $\{\text{Harmony}, \text{scANVI}\}$ / $3/10$                                                        |
 
-We therefore report scANVI separately as a semi-supervised reference point, and every ranking in this paper is accompanied by the scANVI-excluded version (bone marrow: Harmony > scVI > unintegrated > ComBat; blood: Harmony > unintegrated > ComBat > scVI; kidney: ComBat > unintegrated > Harmony > scVI; brain: Harmony > scVI > unintegrated > ComBat; tonsil: Harmony > ComBat > scVI > unintegrated).
+Structural properties replicated while the winning method did not: in brain white matter, Harmony was the sole Pareto-optimal method and remained first at every $w \in [0, 1]$ (undefined first-place margin despite a narrow $0.0255$ full-ranking margin between scVI and unintegrated at $w^{\ast} = 0.3745$), whereas in tonsil, scANVI won at $w = 0.40$ with coinciding first-place and full-ranking margins of $0.3585$ (Harmony vs. scANVI at $w^{\ast} = 0.7585$). In brain white matter, scANVI again trailed scVI on label-free iLISI (rank 3 vs. 2) while outranking scVI on label-using metrics (rank 2 vs. 4; Table 6). Because tonsil falls 483 genes below the self-imposed 20,000-gene inclusion rule (D9), brain white matter stands as the sole fully compliant independent validation and tonsil serves as corroborating supplementary evidence subject to that qualification.
 
-The practical consequence is that scANVI's first place in the bone-marrow and blood composites is carried by the label-dependent component. We therefore report scANVI as a semi-supervised upper bound rather than as a competitor on equal terms, and every ranking in this paper is accompanied by the scANVI-excluded version.
+### 3.9. Post hoc downstream audit (D10): unsupervised rank flips rarely alter rare-type recovery
 
-### Independent validation in an unrelated study
+Weight-driven leaderboard instability matters operationally only if switching the winning method alters biological conclusions. Evaluating four downstream readouts across recomputed embeddings (`t100`, seed 0) in bone marrow, blood, and tonsil cleanly separated unsupervised rank variability from label supervision (Table 8; full readouts in Table S8).
 
-The validation protocol (Supplementary File 2) was locked and committed before the cohort was downloaded. Its mechanical selection rule returned a single-nucleus brain white-matter dataset from an unrelated study (17,648 cells after QC, 20,110 genes, 9 donors, 10 cell types, 10x 3' v2) with donor as the batch axis. Thirty integrations were run with the same design.
+**Table 8.** Downstream consequence audit (post hoc deviation D10): spread across the four unsupervised methods versus the supervision gap (scANVI minus unsupervised mean) on held-out label-transfer macro $F_1$.
 
-**All three replication criteria were met (3/3).**
+| Cohort                | Downstream readout    | Unsupervised spread (max $-$ min) | scANVI $-$ unsupervised mean | Gap / spread ratio |
+| --------------------- | --------------------- | --------------------------------: | ---------------------------: | -----------------: |
+| Bone marrow (primary) | Transfer macro $F_1$  |                           $0.035$ |                     $+0.247$ |        $7.1\times$ |
+| Bone marrow (primary) | Rare-type macro $F_1$ |                           $0.012$ |                     $+0.175$ |       $14.2\times$ |
+| Blood                 | Transfer macro $F_1$  |                           $0.013$ |                     $+0.219$ |       $16.5\times$ |
+| Blood                 | Rare-type macro $F_1$ |                           $0.014$ |                     $+0.213$ |       $15.7\times$ |
+| Tonsil (val. B, D9)   | Transfer macro $F_1$  |                           $0.016$ |                     $+0.208$ |       $12.9\times$ |
+| Tonsil (val. B, D9)   | Rare-type macro $F_1$ |                           $0.052$ |                     $+0.194$ |        $3.8\times$ |
 
-| Criterion | Result |
-|---|---|
-| C1 — method explains ≥ 50% of variance | Yes: 85.5–99.1% across metrics (overall 99.1%) |
-| C2 — Kendall's W < 0.7 with run-level CI excluding 0.7 | Yes: W = 0.376, 95% CI [0.320, 0.504] |
-| C3 — Harmony Pareto-dominates scVI | Yes: batch 0.929 vs 0.844; biology 0.930 vs 0.328 |
+**Among the four unsupervised methods, switching the champion scarcely altered downstream conclusions.** In bone marrow, the four unsupervised methods spanned only $0.035$ in overall transfer macro $F_1$ and $0.012$ in rare-type macro $F_1$. For the rarest population (gamma-delta T cells, $1.25\%$ of cells), all four unsupervised methods failed to resolve the cluster (best Leiden cluster $F_1 = 0.108\text{–}0.126$; transfer accuracy $0.122\text{–}0.235$), leaving the biological conclusion invariant regardless of which unsupervised method ranked first. Identical behavior held in blood (gamma-delta T cells: cluster $F_1 = 0.167\text{–}0.209$; transfer accuracy $0.035\text{–}0.266$) and tonsil (T follicular regulatory cells: cluster $F_1 = 0.148\text{–}0.201$; transfer accuracy $0.359\text{–}0.544$).
 
-Composite scores were Harmony 0.930, scANVI 0.761, scVI 0.534, unintegrated 0.513, ComBat 0.239. Two features distinguish this cohort from the others. First, **Harmony was the winner at every weight in the unit interval**, so the first-place margin is undefined — the top of the leaderboard cannot be moved by reweighting at all, even though the full-ranking margin is only 0.0255. Second, **Harmony was the sole Pareto-optimal method**, so only 3 of 10 pairs can invert. The kidney cohort, where all five methods were Pareto-optimal, is the opposite extreme of the same scale.
+**By contrast, large downstream shifts tracked label supervision.** scANVI recovered 3/3, 4/4, and 4/4 rare cell types ($F_1 \ge 0.5$) in bone marrow, blood, and tonsil respectively, versus 1/3, 0–1/4, and 0/4 for unsupervised methods, achieving transfer macro $F_1 = 0.970\text{–}0.980$ versus $0.709\text{–}0.778$. Across cohorts, the scANVI-versus-unsupervised gap exceeded the entire unsupervised spread by $7.1\text{–}16.5\times$ on overall transfer macro $F_1$ and $3.8\text{–}15.7\times$ on rare-type macro $F_1$ (Table 8). Thus, when the bone-marrow composite winner flips from scANVI to Harmony at $w^{\ast} = 0.7332$, gamma-delta T-cell transfer accuracy drops 7.5-fold ($0.918$ to $0.122$)—a genuine analytical shift driven by semi-supervised label training rather than unsupervised weight instability. Conversely, in blood, scVI ranked last in both the composite ($0.399$) and downstream metrics (mean silhouette $0.012$, 7/13 types recovered, 0/4 rare types), confirming that composite scores remain sensitive to pronounced failures among unsupervised methods even when overshadowed by supervision.
 
-The direction of the result is therefore not reproducible across cohorts — scANVI led in bone marrow, tied in blood, and Harmony led everywhere in brain — while the three structural properties were reproduced without exception. The same pattern held for scANVI's label dependence: in this cohort too, scANVI was not better than scVI on label-free metrics (rank 3 versus 2) while being better on label-dependent ones (rank 2 versus 5).
+### 3.10. Task-driven audit: a maximally stable leaderboard can still miss the task optimum
 
-### Supplementary validation in a composition-balanced cohort (protocol deviation D9)
+A leaderboard is ultimately consulted to select a method for a specific research task. Evaluating three concrete downstream tasks (T1 rare-population identification, T2 transductive author-resolution cell annotation, and T3 within-donor MS lesion-state preservation) against the exact upper-envelope winner trajectory across all four cohorts with saved embeddings revealed a deeper failure mode than rank instability alone (Table 9; Fig. 7; full per-method task readouts in Table S9).
 
-Under deviation D8 a second cohort was added, selected by a balance criterion evaluated before download, and thirty integrations were run with the identical design.
+**Table 9.** Task-driven weight audit and exact task-optimum reachability across all nine cohort–task evaluations (exact upper envelope from `rankinversion.py`; full per-method readouts in Table S9).
 
-**This cohort does not fully satisfy the validation protocol, and we do not present it as if it did.** The protocol sets an inclusion criterion of more than 20,000 genes, and that criterion was **retained and not relaxed**. The selected tonsil dataset contains **19,517 genes** and therefore does not meet it. This is a failure of a criterion we set rather than a loss of scientific validity: the dataset is still whole-transcriptome sequencing, since that distinction turns on the experimental technique rather than on the gene count. The criterion could not be evaluated before download because the dataset metadata endpoint used in this study did not return a feature count; reading the var layer of the Census SOMA object would not necessarily have required downloading expression data, and the actual obstacle in our environment was unstable SOMA access. Both statements rest on our own execution log and were not independently verified. The deviation is registered as D9. The brain cohort (20,110 genes) is consequently the only independent validation cohort that satisfies the protocol in full; the tonsil cohort is reported as a **supplementary validation carrying a protocol deviation**, and its results should be read with that qualification.
+| Cohort         | Task (readout)                                    | Champion at $w = 0.40$ (score) | Task-optimal method (score) | Exact reachable window in $[0, 1]$ | Unreachable gap |
+| -------------- | ------------------------------------------------- | ------------------------------ | --------------------------- | :--------------------------------- | --------------: |
+| Bone marrow    | T1: Rare recovery ($F_1$)                         | scANVI ($0.958$)               | scANVI ($0.958$)            | $[0.000, 0.733]$                   |         $0.000$ |
+| Bone marrow    | T2: Author annotation (macro $F_1$, transductive) | scANVI ($0.911$)               | scANVI ($0.911$)            | $[0.000, 0.733]$                   |         $0.000$ |
+| Blood          | T1: Rare recovery ($F_1$)                         | scANVI ($0.889$)               | scANVI ($0.889$)            | $[0.000, 0.400]$                   |         $0.000$ |
+| Blood          | T2: Author annotation (macro $F_1$, transductive) | scANVI ($0.546$)               | **ComBat ($0.667$)**        | **Empty (unreachable)**            |     **$0.100$** |
+| Tonsil (D9)    | T1: Rare recovery ($F_1$)                         | scANVI ($0.972$)               | scANVI ($0.972$)            | $[0.000, 0.758]$                   |         $0.000$ |
+| Tonsil (D9)    | T2: Author annotation (macro $F_1$, transductive) | scANVI ($0.922$)               | scANVI ($0.922$)            | $[0.000, 0.758]$                   |         $0.000$ |
+| Brain (val. A) | T1: Rare recovery ($F_1$)                         | Harmony ($0.605$)              | **scANVI ($0.965$)**        | **Empty (unreachable)**            |     **$0.360$** |
+| Brain (val. A) | T2: Author annotation (macro $F_1$, transductive) | Harmony ($0.666$)              | **Unintegrated ($0.739$)**  | **Empty (unreachable)**            |     **$0.074$** |
+| Brain (val. A) | T3: Within-donor MS lesion (accuracy)             | Harmony ($0.594$)              | Harmony ($0.594$)           | $[0.000, 1.000]$                   |         $0.000$ |
 
-**All three replication criteria were met again (3/3).**
+**T1 and T3 show bounded discrimination.** On T1 (rare-population identification), scANVI dominated across all four cohorts ($0.889\text{–}0.972$ vs. $0.216\text{–}0.611$ for unsupervised methods) because scANVI was trained on the ontology `cell_type` labels defining the rare populations; in brain, Harmony's total composite dominance nonetheless rendered scANVI unreachable (gap $0.360$). On T3 (within-donor MS lesion-state preservation across 17 donor $\times$ cell-type strata, 9,840 cells), we observed **no clear performance difference** among the five methods: within-donor accuracy spanned only $0.582\text{–}0.594$ (Harmony $0.594$, unintegrated $0.594$, ComBat $0.589$, scANVI $0.588$, scVI $0.582$; spread $0.012$). This reflects an absence of an observed difference rather than proof of method equivalence.
 
-| Criterion | Result |
-|---|---|
-| C1 — method explains ≥ 50% of variance | Yes: 79.1–99.8% across metrics (overall 98.3%) |
-| C2 — Kendall's W < 0.7 with seed-bootstrap interval excluding 0.7 | Yes: W = 0.328, interval [0.304, 0.328]; metric-selection interval [0.232, 0.808] |
-| C3 — Harmony Pareto-dominates scVI | Yes: batch 0.737 vs 0.594; biology 0.277 vs 0.182 |
+**T2 (author-resolution annotation) exposes why stability alone is insufficient.** When transferring fine-grained author labels that differ from scANVI's coarse ontology training labels, the composite leaderboard failed to reach the task-optimal method in **two of the four cohorts** (Fig. 7a–b):
 
-Composite scores were scANVI 0.787, Harmony 0.461, ComBat 0.410, scVI 0.347, unintegrated 0.180. Unlike the brain cohort, the winner here was scANVI, and the first-place and full-ranking margins coincided at 0.3585 — the nearest inversion (Harmony versus scANVI at w = 0.7585) is also the only one that matters for the winner, so the two quantities are equal in this cohort. Only 3 of 10 pairs can invert, and the Pareto set is again {Harmony, scANVI}.
+1. **Blood:** Even though the composite champion flips at $w^{\ast} = 0.4003$ (scANVI $0.546$ $\to$ Harmony $0.567$, loss from $w = 0.40$ equal to $0.020$), **neither champion is optimal for T2**. The task-optimal method is **ComBat** ($0.667$), which is strictly Pareto-dominated in $(B, G)$ space and therefore has an **empty reachable window**—no weight $w \in [0, 1]$ can select it, leaving an **unreachable gap of $0.100$** relative to the best reachable champion (Harmony).
+2. **Brain white matter (maximally stable leaderboard):** Brain exhibited the highest composite stability in the entire study—Harmony was the sole Pareto-optimal method, only 3 of 10 pairs could invert, and Harmony could not be displaced at any weight $w \in [0, 1]$. Yet on T2 author-resolution annotation, **Harmony ranked second-lowest** of all five methods ($0.666$, ahead only of scVI at $0.657$), whereas the **unintegrated baseline ranked highest** ($0.739$, followed by scANVI $0.721$ and ComBat $0.690$). The exact Pareto dominance that made the brain leaderboard maximally stable is what locked the composite onto a suboptimal method across the entire weight interval (empty reachable window, **unreachable gap $= 0.074$**).
 
-Two observations follow, both subject to the D9 qualification above. First, the structural findings replicate in a cohort chosen for a property the first validation cohort lacked, which is the reason it was added. Second, the winner is again different from the brain cohort — reinforcing that the identity of the top method is cohort-dependent while the audited structure is not. Because this cohort falls below the protocol's gene-count threshold, we treat it as supporting evidence rather than as a second fully compliant validation.
-
-### Does a change of champion change a biological conclusion?
-
-A ranking that moves is only a problem if something a biologist would actually conclude moves with it. We tested this directly, using embeddings recomputed at the identical design and seed (t100, seed 0; 15 recomputations in total, written to disk so that no further recomputation is needed) and four downstream readouts: per-cell-type silhouette width, per-cell-type kNN purity (k = 15), Leiden recovery of each type as its own cluster (best cluster F1), and held-out label transfer (50% of cells used to train a kNN classifier, per-type accuracy and macro F1 on the rest). Rare types are those below 2% of the cohort. This is a post hoc analysis, registered as deviation D10.
-
-The result separates cleanly into two parts.
-
-**Among the four unsupervised methods, a change of champion changes almost nothing downstream.** In bone marrow the four unsupervised methods span 0.035 in transfer macro F1 and 0.012 in rare-type macro F1. For the rarest type in that cohort (gamma-delta T cells, 1.25% of cells) the best cluster F1 across the four unsupervised methods is 0.108–0.126 and the transfer accuracy is 0.122–0.235: every one of them fails to resolve that population, so the conclusion "this rare population is not recoverable from these data by unsupervised integration" is identical whichever of them is ranked first. The same holds in blood (gamma-delta T cells: cluster F1 0.167–0.209, transfer accuracy 0.035–0.266) and in tonsil (T follicular regulatory cells: cluster F1 0.148–0.201, transfer accuracy 0.359–0.544).
-
-**The method that changes downstream conclusions is the one that uses the labels.** scANVI recovers 3/3, 4/4 and 4/4 rare types in bone marrow, blood and tonsil respectively, against 1/3, 0–1/4 and 0/4 for the unsupervised methods, and its transfer macro F1 is 0.970–0.980 against 0.709–0.778. Quantitatively, the gap between scANVI and the unsupervised mean exceeds the entire spread among the unsupervised methods by a factor of 7–18 for transfer macro F1 and 4–16 for rare-type macro F1:
-
-| Cohort | Readout | Spread among unsupervised methods | scANVI − unsupervised mean | Ratio |
-|---|---|---|---|---|
-| Bone marrow | transfer macro F1 | 0.035 | +0.247 | 7.1× |
-| Bone marrow | rare-type macro F1 | 0.012 | +0.175 | 14.2× |
-| Blood | transfer macro F1 | 0.013 | +0.219 | 16.5× |
-| Blood | rare-type macro F1 | 0.014 | +0.213 | 15.7× |
-| Tonsil | transfer macro F1 | 0.016 | +0.208 | 12.9× |
-| Tonsil | rare-type macro F1 | 0.052 | +0.194 | 3.8× |
-
-The consequence for how the leaderboard should be read is direct. In bone marrow the composite champion switches from scANVI to Harmony at w = 0.733, and on the downstream readouts those two methods are far apart — gamma-delta T-cell transfer accuracy 0.918 versus 0.122, a factor of 7.5. That is a real change in what an analyst would conclude. But it is not a ranking effect: it is the difference between a semi-supervised method that was trained on the labels used to define the readouts and an unsupervised method that was not. The instability of the leaderboard among unsupervised methods, which is what the margins in this paper measure, has little downstream consequence in these cohorts; the large downstream consequences track label use instead.
-
-One qualification runs the other way. In blood, scVI is both last in the composite and worst on the downstream readouts (mean silhouette 0.012, 7 of 13 types recovered, 0 of 4 rare types), so the composite is not blind to real differences among unsupervised methods either — it is simply insensitive to differences that are small compared with the supervision effect.
-
-### Task-driven audit: does the leaderboard serve the task?
-
-A leaderboard is used to choose a method for a particular job. We therefore defined three concrete jobs and asked, for each, whether the composite champion is the right choice and whether any weight could have selected a better one. Task scores come from the same saved embeddings (deviation D10; no new integrations).
-
-- **T1, rare population identification** — mean best-cluster F1 over cell types below 2% of the cohort.
-- **T2, cell annotation at author resolution (transductive)** — held-out kNN label transfer using the authors' own fine-grained labels (`Cell_label`, `seurat_clusters`, `author_cell_type`, `author_cell_types`), which are a *different* annotation from the `cell_type` labels scANVI was trained on. **This is a transductive evaluation, not a generalization test.** The embeddings were computed on the full cohort and the hold-out split is taken at random across cells, so a cell in the test half has neighbours in the training half that were integrated together with it. The scores therefore measure how well the integrated representation separates the authors' labels; they do **not** estimate performance on donors that were not part of the integration, and no claim about generalization to unseen donors is made.
-- **T3, disease-state preservation** — held-out recovery of MS lesion type (A, CA, CI, NAWM, RM) inside each cell type, in the brain cohort, where lesion type varies *within* donors so that it is not confounded with the batch axis. The train/test split is taken strictly inside each donor and cell type, so that donor effects cannot contribute to the estimate.
-
-**The task that matters is T2.** For rare-population identification the differences between methods are dominated by scANVI's use of the labels that define the rare types, so that task cannot discriminate between methods fairly. For lesion-state preservation we observed no clear performance difference: with the split performed strictly inside each donor and cell type, the five methods span 0.582–0.594, a spread of 0.012. This is an absence of an observed difference, not a demonstration that the methods are equivalent. An earlier pooled version of this measurement appeared to show ComBat ahead of Harmony by 8 points; that difference was driven by donor effects rather than by lesion biology, and we report the within-donor measurement instead.
-
-On annotation at author resolution the picture is different, and it is the one that changes how a leaderboard should be used:
-
-| Cohort | Champion at w = 0.4 | Task score | Task-optimal method | Task-optimal score | Can the composite ever select it? |
-|---|---|---|---|---|---|
-| Bone marrow | scANVI | 0.911 | scANVI | 0.911 | yes, w ∈ [0, 0.733] |
-| Blood | scANVI | 0.546 | **ComBat** | 0.667 | **no — window empty** |
-| Tonsil | scANVI | 0.922 | scANVI | 0.922 | yes, w ∈ [0, 0.758] |
-| Brain | Harmony | 0.666 | **unintegrated** | 0.739 | **no — window empty** |
-
-Two things follow. First, in the blood cohort the champion changes with the weight — at w = 0.401 Harmony replaces scANVI — and neither of them is the best method for annotation; ComBat is, and no weighting of the composite can select it. Second, and more consequentially, in the brain cohort the leaderboard is at its most stable: Harmony is the sole Pareto-optimal method, only 3 of 10 pairs can invert, and the winner cannot be displaced at any weight. Yet Harmony is the second-lowest of the five methods on this task (scVI is lowest, 0.657) and the unintegrated baseline is the highest, and the dominance relation that makes the ranking so stable is exactly what prevents the composite from ever selecting a better method.
-
-**Stability and task-optimality are different properties.** A maximally stable leaderboard can be systematically wrong for a specific research task. We call the property that decides this **task-optimum reachability**: whether there exists a weight at which the composite selects the method that is actually best for the task. The audit that measures it is cheap — score the candidate methods on the task readout, compute the exact winner envelope, and read off the reachable window. When that window is empty, the composite is not usable for that task and the method should be chosen on the task readout directly; the unreachable gap quantifies what is lost by relying on the composite anyway.
-
-**Relation to existing concepts.** The underlying notion is not new to multi-criteria decision analysis, and we do not claim it as a new concept. Asking whether a weight vector exists that ranks a given alternative first is exactly the question behind the rank acceptability index of stochastic multicriteria acceptability analysis (SMAA), in which an alternative whose acceptability is zero cannot be ranked first under any sampled weight vector [34, 35]. The same existence-versus-necessity distinction is formalised in robust ordinal regression, which separates preference relations that hold for all compatible weight vectors from those that hold for at least one [36]. The classical counterpart for weighted sums is that they can only reach supported (convex) Pareto-optimal solutions [37]. What is specific to our setting is the target: in SMAA and robust ordinal regression the alternative one asks about is defined by the same criteria being aggregated, whereas here the question is whether a method that is best for an *external* downstream task can be selected by an evaluation system built from different criteria. The inverse weight-space question has also been posed directly in MCDA, in the form of which weight values make a given alternative rank first [43].
-
-
-
-The scope of our claim must be stated precisely. A full-range sweep of the batch-correction weight on the scIB composite has already been published, over 1,001 weight values, 17 methods including the unintegrated baseline and 14 metrics [9]; we do not claim that sweep. Related work has established that benchmark rankings do not transfer to downstream tasks [38, 39], that relative performance changes with benchmark task selection [40], and that conclusions about model superiority depend on implicit aggregation choices [41, 42]; we do not claim those findings either. What we add is the specific combination: taking a downstream task’s best-performing method as the target and asking whether it is reachable anywhere in the weight space of a single-cell integration composite. Within the literature we searched, we did not find that formulation, but our search covered titles and abstracts only and did not include Semantic Scholar, Google Scholar, ACL Anthology full text, SSRN full text or Chinese-language sources. We therefore make no claim of priority.
-
-### What the cohorts imply for practice
-
-Across cohorts, the quantity that determined whether a conclusion was safe was not the method's rank but the margin between the chosen weight and the nearest inversion point. These margins must be reported at two levels, because they answer different questions: in the kidney cohort the first-place margin is 0.287 while the full-ranking margin is only 0.055, so a reader asking "is the winner safe?" and a reader asking "is the whole table safe?" get answers that differ by a factor of five.
-
-A benchmark that reports only a composite at a single weight reports neither how close it sits to a boundary nor which pairs are at risk. Reporting the Pareto set, the count of invertible pairs and the pairwise $w^*$ supplies both, at negligible cost, since all three are computable from the same score table that produced the composite.
+**Stability and task-optimality are therefore distinct properties.** A maximally stable leaderboard can be systematically misaligned with a downstream research task. Auditing **task-optimum reachability** directly—by computing the exact upper-envelope winner trajectory alongside a task readout—immediately reveals whether a composite weighting can serve the task or whether practitioners should select methods directly on task-specific criteria.
 
 ---
 
-## Discussion
+## 4. Discussion
 
-### Principal findings
+### 4.1. Principal findings and practical recommendations
 
-Three results organise the paper. First, rank instability in integration benchmarks is not an artefact of metrics being noisy: metric discordance is real and reproducible (W ≈ 0.35 in two independent tissues), and the number of invertible pairs is countable from the score table and equals the number of Pareto-incomparable pairs. Second, the stability of a leaderboard is cohort-dependent even when its structure is not: the same pre-registered weighting left a first-place margin of 0.333 in bone marrow and 0.0003 in blood, and in a cohort whose batches cannot be mixed at all the leaderboard became entirely undetermined (all ten pairs invertible, W = 0.080). Third, scANVI's advantage is carried by metrics that use the labels it was trained on, which is a property of the evaluation design rather than of the method.
+Four principal findings organize this study. First, rank instability in single-cell integration benchmarks is structural rather than stochastic noise: method identity dominated variance ($66.5\text{–}99.8\%$), metric discordance was reproducible across all four non-stress tissues ($W = 0.328\text{–}0.376$), and invertible method pairs equaled Pareto-incomparable pairs exactly. Second, stability margins are strongly cohort-dependent and must be reported at two distinct levels: $w_{\text{pre}} = 0.40$ provided a $0.3332$ first-place margin in bone marrow but a $0.0003$ knife-edge margin in blood, while first-place and full-ranking margins diverged by 5.2-fold in kidney and 14.1-fold in donor-batch bone marrow (Fig. 6c). Third, mixing semi-supervised (scANVI) and unsupervised methods on label-using composite metrics conflates minor unsupervised rank fluctuations with a much larger supervision effect ($4\text{–}18\times$ the unsupervised spread on rare-type transfer). Fourth—and most importantly for benchmark users—**composite stability does not guarantee task-optimality**: in two of four cohorts (blood and brain), no weighting $w \in [0, 1]$ of the batch/biology composite could select the best method for transductive author-resolution annotation, and in brain the very Pareto dominance that rendered the leaderboard maximally stable guaranteed an unreachable gap of $0.074$ (Fig. 7).
 
-### Relation to prior work
+For benchmark practice, reporting a single composite leaderboard hides proximity to inversion boundaries, pairwise fragility, and task reachability. Computing the Pareto set, invertible-pair count, pairwise $w^{\ast}$ thresholds, and both stability margins requires only arithmetic on the already-reported $(B, G)$ score table—adding zero integration runtime. Where a downstream task readout is available, checking its exact reachable window costs only the task readout itself and immediately flags when the composite cannot select the best method at any weight.
 
-Our H3 result agrees with Chen (2026) that method identity is the dominant source of variation, and our H2 result is consistent with the same line of work. What we add is not the observation that weightings move leaderboards — Chen (2026) reports flip points at 0.641 and 0.645 on the scIB benchmark with up to 25.2% of pairs inverted — but the accounting: the number of invertible pairs equals the number of Pareto-incomparable pairs, and the critical weight follows in closed form from the score table.
+### 4.2. Relation to prior work
 
-We must be explicit about what is inherited rather than invented. The closed-form critical weight is the two-alternative, two-criterion case of the weight stability interval introduced by Mareschal (1988) and given an exact algorithm for the weighted sum model by O'Shea et al. (2026). The distinction between first-place stability and full-ranking stability corresponds to the rank acceptability indices of SMAA (Lahdelma et al. 1998) and to the top-k versus global-agreement split used in recent leaderboard-stability work (Oyarhoseini et al. 2026). The claim of this paper is therefore that these tools apply productively to single-cell integration benchmarks, and that applying them changes how the leaderboard should be read — not that the mathematics is new. Within the searches performed on 2026-12-06 we did not find a prior application of weight stability intervals to single-cell integration benchmarking.
+Our refutation of H3 (method variance dominating seed variance) and confirmation of H2 (reproducible cross-metric discordance) agree with recent perturbation audits of single-cell integration (Chen, 2026) and gene regulatory network benchmarking (Kendiukhov, 2026), as well as subpopulation metric evaluations (Luo et al., 2025). Our kidney stress-test findings complement Myradov et al. (2026) by demonstrating via within-cell-type permutation nulls that zero iLISI in severely skewed multi-platform cohorts can reflect genuine non-mixing rather than a purely compositional artifact, while ComBat's low bone-marrow iLISI aligns with evidence that linear empirical Bayes adjustment can be poorly calibrated for scRNA-seq counts (Antonsson and Melsted, 2025).
 
-The metric-failure behaviour we observe in the kidney cohort is consistent with Myradov et al. (2026), although our stratified diagnostic shows that in this particular cohort the failure is genuine non-mixing rather than a composition-induced artefact. The ComBat degradation is consistent with the artefact findings of Antonsson & Melsted (2025).
+We explicitly credit the mathematical and conceptual foundations to the MCDA and benchmark-validity literatures. Our closed-form $w^{\ast}$ is the two-alternative, two-criterion special case of Mareschal's (1988) weight stability intervals, recently generalized with exact Pareto algorithms for the weighted sum model by O'Shea et al. (2026); the inability of dominated pairs to invert parallels formal infeasibility conditions for rank reversal (Yan and Mao, 2025). Separating first-place from full-ranking stability mirrors SMAA rank acceptability indices (Lahdelma et al., 1998) and top-$k$ versus global leaderboard perturbation analysis (Oyarhoseini et al., 2026).
 
-### Scope of the claims
+Similarly, **task-optimum reachability is not claimed as a new mathematical concept in MCDA**. Asking whether any weight vector ranks a given alternative first is identically the question addressed by zero rank acceptability in SMAA (Tervonen and Figueira, 2007; Tervonen and Lahdelma, 2007), the necessary-versus-possible preference distinction in robust ordinal regression (Corrente et al., 2013), inverse weight-space characterization (Mazurek and Strzałka, 2022), and the classical property that positive linear weighted sums reach only supported (convex) Pareto-optimal solutions (Marler and Arora, 2010; Emmerich and Deutz, 2018). What distinguishes our setting is the _target_: whereas SMAA and robust ordinal regression query an alternative defined within the same aggregated criteria, our audit asks whether the optimal method for an _external_ downstream biological task is reachable anywhere in the weight space of a single-cell integration composite.
 
-The mathematical statements in this paper hold only for a fixed two-dimensional score pair (batch removal, biological conservation), non-negative linear weights, and the explicit tie rules stated in Methods. Within that setting we do **not** claim any of the following:
+We likewise state the boundaries of our contribution relative to recent benchmark-validity work. A full 1,001-weight sweep on the scIB composite (17 methods, 14 metrics) has already been published by Chen (2026), and broader machine-learning literature has established that static benchmark leaderboards often lack predictive validity for downstream tasks (Gevers and Daelemans, 2026; Patel et al., 2026), shift under task selection (Dehghani et al., 2021), and depend on implicit aggregation choices (Rofin et al., 2023; Alzahrani et al., 2024; Huang, 2026; Gjorgjevikj et al., 2026). Our specific contribution is combining an exact upper-envelope stability audit with external task-optimum reachability in single-cell integration benchmarking. Within the title-and-abstract searches performed for this study (which did not exhaustively index Semantic Scholar, Google Scholar, full-text ACL Anthology/SSRN, or Chinese-language repositories), we did not locate an identical formulation for single-cell integration benchmarks; however, given these search bounds, **we make no claim of priority**.
 
-- that we first observed that weighting affects rankings (Chen 2026 did so on the scIB benchmark);
-- that we introduced weight stability intervals (Mareschal 1988) or their exact computation for the weighted sum model (O'Shea et al. 2026);
-- that we derived the crossing formula for weighted scores for the first time — it is an elementary consequence of the weighted sum model and is presented as the two-alternative, two-criterion case of an existing concept;
-- that Harmony is superior to scVI in single-cell tasks generally — the dominance we report is specific to the cohorts, gene spaces and metrics studied here;
-- that all algorithms are insensitive to random seeds — three of the five methods are deterministic in our implementation, so the seed analysis is informative only for scVI and scANVI;
-- that Pareto optimality implies being first under a linear weighted score — a Pareto-optimal method can still be overtaken by another Pareto-optimal method at some weight, which is precisely why the margins are reported;
-- that a stability margin is equivalent to statistical confidence — margins are geometric distances in weight space, not probability statements;
-- that the number of Pareto-incomparable pairs and Kendall's W stand in a universal mathematical relation — we report an empirical association across four cohorts and nothing more.
+### 4.3. Scope of the claims
 
-### Limitations
+All mathematical conclusions apply strictly to fixed two-dimensional criterion scores $(B, G)$, non-negative linear composite weights $w \in [0, 1]$, and the explicit tie rules in Section 2.6. Within this scope, we explicitly do **not** claim:
 
-1. **Gene space.** The primary cohort is a 458-gene targeted panel. The whole-transcriptome cohort replicates the structural findings but not the ranking, which is itself evidence that gene space matters; conclusions about specific methods should not be extrapolated from the panel.
-2. **Cohort provenance.** The bone-marrow and blood cohorts each draw their two datasets from a single publication collection, so those comparisons are cross-cohort rather than independent-study replications. The brain validation cohort is a single dataset from an unrelated study with donor-level batches.
-3. **Supervised advantage.** scANVI used the evaluation labels during training, and its advantage is confined to metrics computed against those labels (see Results). It is reported as a semi-supervised upper bound, and every ranking is accompanied by the scANVI-excluded version.
-4. **Seed factor is structurally zero for three of five methods.** PCA, ComBat and Harmony are deterministic in our implementation, so the pre-registered H3 test has no power for them; the seed variance reported here is meaningful only for scVI and scANVI.
-5. **Clustering randomness not propagated.** Leiden used a fixed random state, so the seed variance of ARI reflects integration-model initialisation only and is a lower bound on total variability.
-6. **Proxy metrics.** All five metrics describe embeddings, not downstream analytical validity. A method that scores well may still distort differential expression or trajectory inference; this was not tested.
-7. **Only two cohort sizes.** The tiers were 50% and 100% of the cohort; larger cohorts may behave differently, and the blood cohort already showed that size can matter for ARI.
-8. **Kidney cohort is a stress test, not validation.** Its two datasets do not mix even within a single cell type, so it cannot support claims about generalisability.
-9. **Validation cohort composition and protocol compliance.** The brain cohort was selected by a mechanical rule fixed before any data were downloaded and satisfies the protocol in full, but its donor composition is only moderately balanced, which is reported rather than corrected. The tonsil cohort was added under deviation D8 to supply a more balanced composition, but it contains 19,517 genes and does not meet this study's own inclusion criterion of more than 20,000 genes; that criterion was retained, the shortfall is registered as deviation D9, and the cohort is reported as a supplementary validation rather than a fully compliant one. This is a failure of an inclusion criterion we set, not a statement that the dataset is not whole-transcriptome sequencing — that distinction depends on the experimental technique, not on the gene count. Only one independent validation cohort therefore satisfies the original protocol.
-10. **Post hoc analyses.** The weight sweep, inversion thresholds, Pareto analysis and the CiLISI diagnostic were specified after the primary results were known (deviation D6) and are labelled exploratory. They are internally validated by replication across cohorts, but they were not pre-registered.
-11. **Downstream and task readouts are post hoc and partly confounded.** The downstream analysis (deviation D10) was specified after all 180 runs were complete, covers four of the six cohorts at a single seed, and its central contrast — scANVI against the unsupervised methods — is confounded by the fact that scANVI was trained on the labels used to define the readouts. It supports a statement about how the readouts differ; it does not isolate the cause of that difference.
-12. **Rare-type conclusions are cohort-specific.** In the cohorts examined, unsupervised methods consistently failed to resolve the rarest populations, but this is a property of these data and these methods, not a general claim.
-13. **The task audit rests on three tasks in four cohorts.** T3 could only be measured in the brain cohort, where a state variable varying within donors was available; in the other cohorts the condition variables are constant within donor and therefore unusable. The negative result for T3 — no method differences once donor effects are controlled — is specific to this cohort and this state variable.
-14. **The annotation task is a single held-out split.** T2 uses one 50/50 split at a fixed seed; the differences reported between methods are larger than the split-to-split variation we observed in preliminary runs, but a full repeated-split analysis was not performed.
+1. priority in showing that composite weights alter single-cell benchmark rankings (established across 1,001 weights on scIB by Chen, 2026);
+2. invention of weight stability intervals (Mareschal, 1988; O'Shea et al., 2026) or reachability/acceptability concepts in MCDA (Lahdelma et al., 1998; Tervonen and Figueira, 2007; Corrente et al., 2013);
+3. novelty of the crossing equation $w^{\ast} = \Delta G / (\Delta G - \Delta B)$ or priority over benchmark-validity literature (Gevers and Daelemans, 2026; Patel et al., 2026; Dehghani et al., 2021);
+4. universal superiority of Harmony over scVI—Harmony strictly Pareto-dominated scVI in four well-mixed cohorts (bone marrow primary, blood, brain, and tonsil), but did _not_ dominate scVI in the unmixable kidney stress cohort or the donor-batch bone-marrow sensitivity cohort;
+5. seed insensitivity of integration algorithms generally—three of our five methods are deterministic in this implementation, restricting seed-variance inference to scVI and scANVI;
+6. that Pareto optimality guarantees first place at every weight—Pareto-optimal methods can still overtake one another, motivating explicit dual-margin reporting;
+7. that geometric weight stability margins are statistical confidence intervals—margins quantify weight-space distance, not sampling probability; or
+8. a universal mathematical law linking invertible-pair count to Kendall's $W$—we report an empirical association across six cohorts.
 
-## Conclusion
+### 4.4. Limitations
 
-A single-cell integration leaderboard is a weighted aggregation of several criteria, and its stability is therefore a computable property of the score table that produced it. Across six cohorts, five tissues and 180 integrations we find that the number of method pairs able to invert equals the number of Pareto-incomparable pairs; that the distance from the chosen weight to the nearest winner change and to the nearest inversion of any pair are different quantities which benchmarks currently conflate; and that the structural properties we audited — method-dominated variance, reproducible metric discordance, and the dominance of scVI by Harmony in the cohorts studied — held in every cohort, while the identity of the winner and the location of the inversion points did not.
+1. **Gene-space heterogeneity.** The primary cohort uses a 458-gene targeted panel; whole-transcriptome replication in blood preserved structural properties but altered method rankings, demonstrating that gene space influences method ordering.
+2. **Dataset provenance.** Bone marrow primary and blood each draw their two datasets from single published collections (cross-cohort rather than independent-study integration), whereas brain white matter and tonsil are single datasets with donor-level batches.
+3. **Semi-supervised evaluation confounding.** scANVI was trained on the ontology `cell_type` labels used by four of the five evaluation metrics and by T1; no label-masking or held-out-label ablation was performed, so scANVI is reported as a semi-supervised reference alongside unsupervised leaderboards.
+4. **Deterministic implementations and fixed clustering seed.** PCA, ComBat, and Harmony (default random state) have structurally zero seed variance, leaving H3 uninformative for those three methods; fixing Leiden `random_state = 0` makes ARI seed variance a lower bound on total clustering variability.
+5. **Limited cohort sizes and embedding proxies.** Only two size tiers (50% and 100%) were tested (with blood showing $29.8\%$ tier variance for ARI), and primary metrics evaluate embedding geometry rather than differential expression or trajectory inference.
+6. **Kidney cohort as a stress test.** Because the two kidney datasets failed to mix even within individual cell types, this cohort illustrates metric and leaderboard collapse rather than typical generalization.
+7. **Validation protocol compliance (D8–D9).** Only brain white matter satisfied the original validation protocol in full (20,110 genes $> 20{,}000$), with moderate donor imbalance (mean $\mathrm{JSD} = 0.143$). Tonsil was added under D8 for improved balance (raw mean $\mathrm{JSD} = 0.032$, 7 donors) but contains 19,517 genes (deviation D9) and serves solely as supplementary validation.
+8. **Post hoc scope (D6 and D10).** The weight-sweep, Pareto, CiLISI, downstream supervision split, and task-driven reachability audits were specified after initial results were observed and are designated exploratory; embedding recomputations cover four of six cohorts at a single seed (`t100`, seed 0), and rare-type findings are cohort- and method-specific.
+9. **Task-audit design bounds (T2 and T3).** T2 is a transductive evaluation using a single stratified 50/50 split at a fixed seed and does not measure generalization to unseen donors (though observed inter-method gaps exceeded preliminary split-to-split variation, full repeated-split evaluation was not performed). T3 could only be evaluated in brain white matter where lesion state varied within MS donors; the absence of an observed method difference on T3 is specific to this cohort and state variable.
 
-The downstream audit adds a boundary to that conclusion. When the champion changes among unsupervised methods, what an analyst would conclude changes very little: in three cohorts the four unsupervised methods were indistinguishable on rare-population recovery, and all of them failed to resolve the rarest populations. The large downstream differences in these data track the use of cell-type labels during training rather than the ranking. A leaderboard that mixes semi-supervised and unsupervised methods therefore conflates two very different things: a small, largely inconsequential instability among unsupervised methods, and a large, consequential difference in what can be concluded, which the composite score does not distinguish from the former.
+---
 
-The task-driven audit sharpens the point. For rare-population identification and for donor-controlled disease-state preservation, the choice among methods mattered little once supervision and donor effects were accounted for; for annotation at a resolution different from the one used to train the semi-supervised method, the composite champion was frequently not the best choice, and in one cohort no weight could have selected the best method. A leaderboard therefore answers a narrower question than it appears to, and the audit that exposes this costs only the computation of the task readout itself.None of this makes a leaderboard useless. It makes its precision legible. A benchmark that reports its Pareto set, its count of invertible pairs and both stability margins tells a reader, at no additional computational cost, how much of its ordering can be relied upon — and, as the blood cohort shows, that can be a margin of 0.0003.
+## 5. Conclusions
 
-### Data and code availability
+A single-cell batch-integration leaderboard is a linear multi-criteria aggregation whose weight stability is directly computable from its score table—but stability alone does not ensure that a leaderboard serves the analyst's downstream task. Across six public human cohorts, five tissues, and 180 pre-registered integrations, invertible method pairs equaled Pareto-incomparable pairs exactly, first-place and full-ranking stability margins diverged by up to 5.2-fold per tissue (14.1-fold under donor batches), and structural properties (method-dominated variance and reproducible cross-metric discordance across all cohorts, plus Harmony dominance over scVI across the four well-mixed multi-study and validation cohorts) replicated consistently whereas winning methods and inversion boundaries shifted sharply across tissues. Post hoc downstream and task-driven auditing (D10) sharpened the practical boundary: rank switches among unsupervised methods scarcely changed rare-population recovery, major rare-type gains tracked scANVI supervision rather than unsupervised ranking, within-donor disease-state preservation showed no clear performance difference across methods, and—crucially—for transductive author-resolution annotation, the composite leaderboard could not select the best method at _any_ weight in two of four cohorts, including the maximally stable brain leaderboard (unreachable gap $0.074$) and blood (unreachable gap $0.100$). None of this renders leaderboards useless; rather, reporting the Pareto set, invertible-pair count, dual stability margins, and task-optimum reachability makes both the precision and the operational scope of any benchmark immediately legible at negligible added cost.
 
-Code, pre-registration, deviation log, figures and result tables: https://github.com/Yenefa/integration-rank-stability (private; available to reviewers). Raw H5AD files are not redistributed; dataset identifiers and the CELLxGENE census URL are listed in the repository README, and SHA-256 checksums in the data manifest.
+---
+
+## Figure Captions
+
+**Fig. 1.** Task-aware study design and geometric framework for score-table stability. **(a)** Four-stage audit workflow spanning six human cohorts across five tissues (81,299 distinct cells; 180 pre-registered integrations across 5 methods $\times$ 3 seeds $\times$ 2 size tiers), composite aggregation, exact score-table stability diagnostics, and downstream task-optimum reachability (T1–T3). **(b)** Geometry in the batch ($B$) versus biology ($G$) score plane (primary bone-marrow coordinates): Pareto-optimal methods (circles with dark outlines) form the candidate set of linear-composite winners, whereas strictly dominated methods (squares in shaded region) are unreachable as composite champions at any $w \in [0, 1]$. **(c)** Linear composite trajectories $S(w) = w B + (1 - w) G$ showing the upper envelope and the distinction between the first-place stability margin ($|w^{\ast}_{\text{win}} - w_{\text{pre}}|$) and the full-ranking stability margin ($\min |w^{\ast}_{\text{pair}} - w_{\text{pre}}|$).
+
+**Fig. 2.** Normalized five-metric performance profile in the primary bone-marrow cohort. Bars show means and error bars show standard deviations across six runs per method (3 seeds $\times$ 2 cohort-size tiers) after cohort-wide min–max normalization to $[0, 1]$. Dashed divider separates batch-removal metrics (weight $0.4$) from biological-conservation metrics (weight $0.6$). Companion profiles for blood, kidney, brain, and tonsil are provided in the repository (`figures_*/fig2_metric_profile.*`).
+
+**Fig. 3.** Composite score distributions at the pre-registered weighting ($w = 0.40$) across individual runs in the primary bone-marrow cohort. Points denote individual runs distinguished by cohort-size tier (circles: 50% tier; diamonds: 100% tier); horizontal black lines mark method means across all six runs.
+
+**Fig. 4.** Variance decomposition and cross-metric rank concordance in the primary bone-marrow cohort. **(a)** Orthogonal sum-of-squares shares attributable to method identity, cohort-size tier, random seed, and residual interaction/noise across all five metrics and the composite score. **(b)** Method rank matrix across individual metrics ($1 =$ best, $5 =$ worst), illustrating pronounced discordance between batch-mixing and biological-conservation rankings (tie-corrected Kendall's $W = 0.360$; paired seed-bootstrap interval $0.312\text{–}0.360$).
+
+**Fig. 5.** Continuous composite-score weight sweep and Pareto frontier in the primary bone-marrow cohort. **(a)** Linear composite trajectories $S(w) = w B + (1 - w) G$ across $w \in [0, 1]$, showing the pre-registered weight ($w_{\text{pre}} = 0.40$, red dashed line) and exact global winner inversion ($w^{\ast} = 0.733$, scANVI $\to$ Harmony, dotted line). **(b)** Method coordinates in the $(B, G)$ plane with the Pareto frontier connecting Harmony and scANVI (dashed line) and strict dominance of scVI by Harmony.
+
+**Fig. 6.** Cross-cohort synthesis of rank instability, composite scores, and dual stability margins. **(a)** Empirical relationship between invertible method pairs (of 10) and tie-corrected Kendall's $W$ across the five distinct-tissue cohorts (solid circles; dashed line illustrative) and the bone-marrow donor-batch sensitivity cohort (hollow diamond). **(b)** Cohort-specific composite scores at $w = 0.40$ across the five distinct tissues, demonstrating that winning methods shift across cohorts (`Tonsil*` carries protocol deviation D9). **(c)** First-place versus full-ranking weight stability margins relative to $w_{\text{pre}} = 0.40$ across all six cohorts, illustrating divergence up to 5.2-fold in kidney and 14.1-fold in donor-batch bone marrow, an unassailable Harmony winner in brain white matter, and the knife-edge $0.0003$ margin in blood.
+
+**Fig. 7.** Task-driven weight audit and exact task-optimum reachability (post hoc deviation D10). **(a)** Transductive cell annotation macro $F_1$ at author label resolution (T2) across all five methods in bone marrow, tonsil (`Tonsil*`, D9), blood, and brain white matter. Inverted black triangles mark the composite champion at $w = 0.40$; red stars mark unreachable task-optimal methods in blood (ComBat, unreachable gap $0.100$) and brain white matter (unintegrated, unreachable gap $0.074$, whereas composite champion Harmony is second-lowest). **(b)** Exact reachable weight windows in $w \in [0, 1]$ from the analytical upper envelope across all nine cohort–task evaluations (T1–T3). Blue bars indicate contiguous weight intervals selecting the task-optimal method; hatched red bars denote empty reachable windows with corresponding unreachable gaps.
+
+---
+
+## CRediT authorship contribution statement
+
+**Shuaichao An:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing – original draft, Writing – review & editing, Visualization.
+
+## Declaration of competing interest
+
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+## Funding
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+## Acknowledgements
+
+The author thanks the contributors and maintainers of the CZ CELLxGENE Discover platform and the authors of the publicly available single-cell datasets re-analyzed in this study.
+
+## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
+
+During the preparation of this work, the author used OpenAI Codex, DeepSeek Harness, and Google Antigravity in order to assist with code implementation, consistency verification, English language polishing, and manuscript formatting. After using these tools/services, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
+
+## Data and code availability
+
+All analysis scripts, unit tests (`tests/test_rank_inversion.py`), pre-registration and deviation logs (`PREREGISTRATION.md`, `VALIDATION_PROTOCOL.md`), code and reference audit reports (`CODE_AUDIT.md`, `REFERENCES_AUDIT.md`), figures, and result tables (including `downstream/` and `task_audit/`) are archived at https://github.com/Yenefa/integration-rank-stability (repository currently private during preparation; to be made public or accompanied by a reviewer archive/Zenodo DOI upon submission). Raw H5AD expression matrices are publicly available from CZ CELLxGENE Discover (census mirror `2025-11-17`, prefix `https://cellxgene-census-public-us-west-2.s3.amazonaws.com/cell-census/2025-11-17/h5ads/<dataset_id>.h5ad`); all eight dataset identifiers and SHA-256 checksums are listed in Supplementary Table S10 and `REPRODUCIBILITY.md`.
+
+## Appendix A. Supplementary data
+
+Supplementary data associated with this article are provided in `SUPPLEMENTARY.md` (Tables S1–S10, covering per-cohort run counts, composite scores, dual stability margins, four-way Kendall's $W$ uncertainty decomposition, Pareto sets, scANVI label-use fairness, kidney CiLISI diagnostics, D10 downstream supervision split, D10 task-driven readouts and reachability, and dataset checksums) and accompanying protocol/audit files:
+
+- **Supplementary File 1 (`PREREGISTRATION.md`):** Locked pre-registration protocol and full deviation log (D1–D6, D4b, and post hoc D10; D7–D9 logged in Supplementary File 2).
+- **Supplementary File 2 (`VALIDATION_PROTOCOL.md` and `VALIDATION_REPORT.md`):** Locked independent validation selection protocol (commit `cf0f3d1`), exact JSD calculation specification, pre-/post-QC composition tables, D7–D9 records, and automated verdict output (`10_validation_verdict.py`).
+- **Supplementary File 3 (`CODE_AUDIT.md`):** Thirteen-item code and statistical audit log documenting confirmed defects resolved prior to submission and implementation constraints affecting interpretation.
 
 ---
 
 ## References
 
-1. Johnson WE, Li C, Rabinovic A. Adjusting batch effects in microarray expression data using empirical Bayes methods. *Biostatistics* 2007. doi:10.1093/biostatistics/kxj037
-2. Korsunsky I, Millard N, Fan J, et al. Fast, sensitive and accurate integration of single-cell data with Harmony. *Nature Methods* 2019. doi:10.1038/s41592-019-0619-0
-3. Lopez R, Regier J, Cole MB, Jordan MI, Yosef N. Deep generative modeling for single-cell transcriptomics. *Nature Methods* 2018. doi:10.1038/s41592-018-0229-2
-4. Xu C, Lopez R, Mehlman E, Regier J, Jordan MI, Yosef N. Probabilistic harmonization and annotation of single-cell transcriptomics data with deep generative models. *Molecular Systems Biology* 2021. doi:10.15252/msb.20209620
-5. Luecken MD, Büttner M, Chaichoompu K, et al. Benchmarking atlas-level data integration in single-cell genomics. *Nature Methods* 2022. doi:10.1038/s41592-021-01336-8
-6. Tran HTN, Ang KS, Chevrier M, et al. A benchmark of batch-effect correction methods for single-cell RNA sequencing data. *Genome Biology* 2020. doi:10.1186/s13059-019-1850-9
-7. Lütge A, et al. CellMixS: quantifying and visualizing batch effects in single-cell RNA-seq data. *Life Science Alliance* 2021. doi:10.26508/lsa.202001004
-8. Büttner M, Miao Z, Wolf FA, Teichmann SA, Theis FJ. A test metric for assessing single-cell RNA-seq batch correction. *Nature Methods* 2019. doi:10.1038/s41592-018-0254-1
-9. Chen L. How Much Does a Benchmark Weight Move a Leaderboard? An Empirical Analysis of Single-Cell Integration Rankings. *Research Square* preprint 2026. doi:10.21203/rs.3.rs-10462090/v1
-10. Rautenstrauch P, Ohler U. Shortcomings of silhouette in single-cell integration benchmarking. *Nature Biotechnology* 2026. doi:10.1038/s41587-025-02743-4
-11. Myradov M, Houdjedj A, Tastan O, Kazan H. A Systematic Evaluation of Single-Cell Batch Integration Metrics and sBEE, A New Metric. *bioRxiv* preprint 2026. doi:10.64898/2026.04.22.720135
-12. Jain A. Beyond Accuracy: Benchmarking the Reproducibility and Robustness of Single-Cell Embeddings. *Research Square* preprint 2026. doi:10.21203/rs.3.rs-11109782/v1
-13. Zagaria N, Tini G, Bonetti E, Mazzarella L. Seed variation impacts clustering stability in Single-Cell RNA-Seq and can be mitigated by StAbility-BasEd-Reassignment (SABER). *bioRxiv* preprint 2026. doi:10.64898/2026.06.16.732539
-14. Maan H, Zhang L, Yu C, Geuenich MJ, Campbell KR, Wang B. Characterizing the impacts of dataset imbalance on single-cell data integration. *Nature Biotechnology* 2024. doi:10.1038/s41587-023-02097-9
-15. Kassab M, Maniero L, da Veiga Beltrame E. A hyperparameter benchmark of VAE-based methods for scRNA-seq batch integration. *bioRxiv* preprint 2026. doi:10.64898/2026.02.10.705093
-16. Park Y, Hauschild AC. The effect of data transformation on low-dimensional integration of single-cell RNA-seq. *BMC Bioinformatics* 2024. doi:10.1186/s12859-024-05788-5
-17. Yi C, Cheng J, Chen J, Liu W, Liu J, Li Y. Benchmarking deep learning methods for biologically conserved single-cell integration. *Genome Biology* 2025. doi:10.1186/s13059-025-03869-z
-18. Antonsson SE, Melsted P. Batch correction methods used in single-cell RNA sequencing analyses are often poorly calibrated. *Genome Research* 2025. doi:10.1101/gr.279886.124
-19. Kendiukhov I. Quantifying Ranking Instability Across Evaluation Protocol Axes in Gene Regulatory Network Benchmarking. *arXiv* preprint 2026. doi:10.48550/arxiv.2603.03493
-20. CZI Cell Science Program, Abdulla S, Aevermann B, et al. CZ CELLxGENE Discover: a single-cell data platform for scalable exploration, analysis and modeling of aggregated data. *Nucleic Acids Research* 2025. doi:10.1093/nar/gkae1142
+Aires, R.F.F., Ferreira, L., 2018. The rank reversal problem in multi-criteria decision making: a literature review. _Pesquisa Operacional_ 38(2), 331–362. https://doi.org/10.1590/0101-7438.2018.038.02.0331
 
-### Multi-criteria decision analysis
+Alzahrani, N.A., Alyahya, H.A., Alnumay, Y., Alrashed, S., Alsubaie, S., Almushayqih, Y., et al., 2024. When benchmarks are targets: revealing the sensitivity of large language model leaderboards. In: _Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)_, pp. 13787–13805. https://doi.org/10.18653/v1/2024.acl-long.744
 
-21. Mareschal B. Weight stability intervals in multicriteria decision aid. *European Journal of Operational Research* 1988;33(1):54–64. doi:10.1016/0377-2217(88)90254-8
-22. O'Shea R, Deeney P, Triantaphyllou E, Díaz-Balteiro L, Tarim ŞA. Weight stability intervals for multi-criteria decision analysis using the weighted sum model. *Expert Systems with Applications* 2026;296:128460. doi:10.1016/j.eswa.2025.128460
-23. Lahdelma R, Hokkanen J, Salminen P. SMAA—Stochastic multiobjective acceptability analysis. *European Journal of Operational Research* 1998. doi:10.1016/S0377-2217(97)00163-X
-24. Belton V, Gear T. On a short-coming of Saaty's method of analytic hierarchies. *Omega* 1983. doi:10.1016/0305-0483(83)90047-6
-25. Saaty TL, Vargas LG. The legitimacy of rank reversal. *Omega* 1984. doi:10.1016/0305-0483(84)90052-5
-26. Aires RFF, Ferreira L. The rank reversal problem in multi-criteria decision making: a literature review. *Pesquisa Operacional* 2018. doi:10.1590/0101-7438.2018.038.02.0331
-27. Marler RT, Arora JS. The weighted sum method for multi-objective optimization: new insights. *Structural and Multidisciplinary Optimization* 2010. doi:10.1007/s00158-009-0460-7
-28. Saisana M, Saltelli A, Tarantola S. Uncertainty and sensitivity analysis techniques as tools for the quality assessment of composite indicators. *Journal of the Royal Statistical Society Series A* 2005. doi:10.1111/j.1467-985X.2005.00350.x
-29. Billaut J-C, Bouyssou D, Vincke Ph. Should you believe in the Shanghai ranking? An MCDM view. *Scientometrics* 2009. doi:10.1007/s11192-009-0115-x
-30. Oyarhoseini H, Lin J, Karimi A-H. A unified perturbation framework for analyzing leaderboard stability and manipulation. *arXiv* 2026. doi:10.48550/arXiv.2605.15761
-31. Rofin M, Mikhailov V, Florinsky M, Kravchenko A. Vote'n'Rank: revision of benchmarking with social choice theory. *EACL* 2023. doi:10.18653/v1/2023.eacl-main.48
-32. Alzahrani NA, et al. When benchmarks are targets: revealing the sensitivity of LLM leaderboards. *ACL* 2024. doi:10.18653/v1/2024.acl-long.744
-33. Yan J, Mao C. An infeasibility condition for rank reversal in the AHP. *Axioms* 2025. doi:10.3390/axioms14120860
-34. Tervonen T, Figueira J. A survey on stochastic multicriteria acceptability analysis methods. *Journal of Multi-Criteria Decision Analysis* 2007. doi:10.1002/mcda.407
-35. Tervonen T, Lahdelma R. Implementing stochastic multicriteria acceptability analysis. *European Journal of Operational Research* 2007. doi:10.1016/j.ejor.2005.12.037
-36. Corrente S, Greco S, Kadziński M, Słowiński R. Robust ordinal regression in preference learning and ranking. *Machine Learning* 2013. doi:10.1007/s10994-013-5365-4
-37. Emmerich MTM, Deutz AH. A tutorial on multiobjective optimization: fundamentals and evolutionary methods. *Natural Computing* 2018. doi:10.1007/s11047-018-9685-y
-38. Gevers I, Daelemans WMP. Benchmarking the Benchmarks: Testing the Predictive Validity of Commonsense Benchmarks. *arXiv* 2026. arXiv:2608.03340
-39. Patel D, El Maghraoui K. Beyond Static Leaderboards: Predictive Validity for the Evaluation of LLM Agents. *arXiv* 2026. arXiv:2606.19704
-40. Dehghani M, Tay Y, et al. The Benchmark Lottery. *arXiv* 2021. arXiv:2107.07002
-41. Huang W-J. What Does an LLM-Agent Leaderboard Rank Actually Compare? *arXiv* 2026. arXiv:2609.07785
-42. Gjorgjevikj A, Koroušić Seljak B, et al. On the Robustness of Multilingual Text Embedding Rankings Across Learning Tasks, Languages, and Benchmark Datasets. *arXiv* 2026. arXiv:2605.31142
-43. Mazurek J, Strzałka D. On the Monte Carlo weights in multiple criteria decision analysis. *PLOS ONE* 2022. doi:10.1371/journal.pone.0268950
-44. Luo Y, Germain P, von Meyenn F, Robinson MD. On metrics for subpopulation detection in single-cell and spatial omics data. *Nucleic Acids Research* 2025. doi:10.1093/nar/gkaf921
+Antonsson, S.E., Melsted, P., 2025. Batch correction methods used in single-cell RNA sequencing analyses are often poorly calibrated. _Genome Research_ 35(8), 1832–1841. https://doi.org/10.1101/gr.279886.124
 
----
+Belton, V., Gear, T., 1983. On a short-coming of Saaty's method of analytic hierarchies. _Omega_ 11(3), 228–230. https://doi.org/10.1016/0305-0483(83)90047-6
 
-## Supplementary File 1 — Pre-registration and deviations
+Billaut, J.-C., Bouyssou, D., Vincke, P., 2009. Should you believe in the Shanghai ranking? An MCDM view. _Scientometrics_ 84(1), 237–263. https://doi.org/10.1007/s11192-009-0115-x
 
-The locked protocol and the full deviation log (D1–D7, including D4b) are provided as `PREREGISTRATION.md`. Deviations were: two data-source substitutions driven by bandwidth and dataset availability (D1, D3), a QC threshold scaled to panel size (D4) and capped (D4b), an adaptive batch-axis rule (D5), the post hoc rank-inversion analyses (D6), and the interpretation of the single-dataset cell cap in the validation cohort (D7). No pre-registered hypothesis, metric, weight or decision rule was altered after results were seen.
+Büttner, M., Miao, Z., Wolf, F.A., Teichmann, S.A., Theis, F.J., 2019. A test metric for assessing single-cell RNA-seq batch correction. _Nature Methods_ 16(1), 43–49. https://doi.org/10.1038/s41592-018-0254-1
 
-## Supplementary File 2 — Independent validation protocol
+Chen, L., 2026. How much does a benchmark weight move a leaderboard? An empirical analysis of single-cell integration rankings. _Research Square_ (preprint). https://doi.org/10.21203/rs.3.rs-10462090/v1
 
-`VALIDATION_PROTOCOL.md` contains the cohort selection rules, design and decision criteria, committed to the repository (commit cf0f3d1, 2026-12-06 12:36:04) before the validation cohort was downloaded or analysed. Its execution record, including the composition observation and deviation D7, is recorded in the same file. The verdict was produced mechanically by `10_validation_verdict.py`.
+Corrente, S., Greco, S., Kadziński, M., Słowiński, R., 2013. Robust ordinal regression in preference learning and ranking. _Machine Learning_ 93(2–3), 381–422. https://doi.org/10.1007/s10994-013-5365-4
 
-## Supplementary File 3 — Code audit
+CZI Cell Science Program, Abdulla, S., Aevermann, B., Assis, P., Badajoz, S., Bell, S.M., et al., 2025. CZ CELLxGENE Discover: a single-cell data platform for scalable exploration, analysis and modeling of aggregated data. _Nucleic Acids Research_ 53(D1), D886–D900. https://doi.org/10.1093/nar/gkae1142
 
-`CODE_AUDIT.md` records eight findings: five defects that were confirmed and fixed (hardcoded inversion direction, conflated stability margins, a sign error in the critical-weight formula, a mislabelled Kendall W interval, and a variance decomposition without a residual term), and three design facts that constrain interpretation (seed variance is structurally zero for three of five methods; Leiden used a fixed random state; scANVI is trained on the evaluation labels).
+Dehghani, M., Tay, Y., Gritsenko, A.A., Zhao, Z., Houlsby, N., Díaz, F., et al., 2021. The benchmark lottery. _arXiv_ (preprint). https://doi.org/10.48550/arXiv.2107.07002
+
+Emmerich, M.T.M., Deutz, A.H., 2018. A tutorial on multiobjective optimization: fundamentals and evolutionary methods. _Natural Computing_ 17(3), 585–609. https://doi.org/10.1007/s11047-018-9685-y
+
+Gevers, I., Daelemans, W.M.P., 2026. Benchmarking the benchmarks: testing the predictive validity of commonsense benchmarks. _arXiv_ (preprint). https://doi.org/10.48550/arXiv.2608.03340
+
+Gjorgjevikj, A., Koroušić Seljak, B., Eftimov, T., 2026. On the robustness of multilingual text embedding rankings across learning tasks, languages, and benchmark datasets. _arXiv_ (preprint). https://doi.org/10.48550/arXiv.2605.31142
+
+Huang, W.-J., 2026. What does an LLM-agent leaderboard rank actually compare? _arXiv_ (preprint). https://doi.org/10.48550/arXiv.2609.07785
+
+Jain, A., 2026. Beyond accuracy: benchmarking the reproducibility and robustness of single-cell embeddings. _Research Square_ (preprint). https://doi.org/10.21203/rs.3.rs-11109782/v1
+
+Johnson, W.E., Li, C., Rabinovic, A., 2007. Adjusting batch effects in microarray expression data using empirical Bayes methods. _Biostatistics_ 8(1), 118–127. https://doi.org/10.1093/biostatistics/kxj037
+
+Kassab, M., Maniero, L.H.S., da Veiga Beltrame, E., 2026. A hyperparameter benchmark of VAE-based methods for scRNA-seq batch integration. _bioRxiv_ (preprint). https://doi.org/10.64898/2026.02.10.705093
+
+Kendiukhov, I., 2026. Quantifying ranking instability across evaluation protocol axes in gene regulatory network benchmarking. _arXiv_ (preprint). https://doi.org/10.48550/arXiv.2603.03493
+
+Korsunsky, I., Millard, N., Fan, J., Slowikowski, K., Zhang, F., Wei, K., et al., 2019. Fast, sensitive and accurate integration of single-cell data with Harmony. _Nature Methods_ 16(12), 1289–1296. https://doi.org/10.1038/s41592-019-0619-0
+
+Lahdelma, R., Hokkanen, J., Salminen, P., 1998. SMAA—Stochastic multiobjective acceptability analysis. _European Journal of Operational Research_ 106(1), 137–143. https://doi.org/10.1016/S0377-2217(97)00163-X
+
+Lopez, R., Regier, J., Cole, M.B., Jordan, M.I., Yosef, N., 2018. Deep generative modeling for single-cell transcriptomics. _Nature Methods_ 15(12), 1053–1058. https://doi.org/10.1038/s41592-018-0229-2
+
+Luecken, M.D., Büttner, M., Chaichoompu, K., Danese, A., Interlandi, M., Mueller, M.F., et al., 2022. Benchmarking atlas-level data integration in single-cell genomics. _Nature Methods_ 19(1), 41–50. https://doi.org/10.1038/s41592-021-01336-8
+
+Luo, S., Germain, P.-L., von Meyenn, F., Robinson, M.D., 2025. On metrics for subpopulation detection in single-cell and spatial omics data. _Nucleic Acids Research_ 53(18), gkaf921. https://doi.org/10.1093/nar/gkaf921
+
+Lütge, A., Zyprych-Walczak, J., Brykczynska Kunzmann, U., Crowell, H.L., Calini, D., Malhotra, D., et al., 2021. CellMixS: quantifying and visualizing batch effects in single-cell RNA-seq data. _Life Science Alliance_ 4(6), e202001004. https://doi.org/10.26508/lsa.202001004
+
+Maan, H., Zhang, L., Yu, C., Geuenich, M.J., Campbell, K.R., Wang, B., 2024. Characterizing the impacts of dataset imbalance on single-cell data integration. _Nature Biotechnology_ 42(12), 1899–1908. https://doi.org/10.1038/s41587-023-02097-9
+
+Mareschal, B., 1988. Weight stability intervals in multicriteria decision aid. _European Journal of Operational Research_ 33(1), 54–64. https://doi.org/10.1016/0377-2217(88)90254-8
+
+Marler, R.T., Arora, J.S., 2010. The weighted sum method for multi-objective optimization: new insights. _Structural and Multidisciplinary Optimization_ 41(6), 853–862. https://doi.org/10.1007/s00158-009-0460-7
+
+Mazurek, J., Strzałka, D., 2022. On the Monte Carlo weights in multiple criteria decision analysis. _PLoS ONE_ 17(10), e0268950. https://doi.org/10.1371/journal.pone.0268950
+
+Myradov, M., Houdjedj, A., Taştan, Ö., Kazan, H., 2026. A systematic evaluation of single-cell batch integration metrics and sBEE, a new metric. _bioRxiv_ (preprint). https://doi.org/10.64898/2026.04.22.720135
+
+O'Shea, R., Deeney, P., Triantaphyllou, E., Díaz-Balteiro, L., Tarim, Ş.A., 2026. Weight stability intervals for multi-criteria decision analysis using the weighted sum model. _Expert Systems with Applications_ 296, 128460. https://doi.org/10.1016/j.eswa.2025.128460
+
+Oyarhoseini, H., Lin, J., Karimi, A.-H., 2026. A unified perturbation framework for analyzing leaderboard stability and manipulation. _arXiv_ (preprint). https://doi.org/10.48550/arXiv.2605.15761
+
+Park, Y., Hauschild, A.-C., 2024. The effect of data transformation on low-dimensional integration of single-cell RNA-seq. _BMC Bioinformatics_ 25(1), 171. https://doi.org/10.1186/s12859-024-05788-5
+
+Patel, D., El Maghraoui, K., Lin, S., Li, Y., Feng, T., Tsai, C.-Y., et al., 2026. Beyond static leaderboards: predictive validity for the evaluation of LLM agents. _arXiv_ (preprint). https://doi.org/10.48550/arXiv.2606.19704
+
+Rautenstrauch, P., Ohler, U., 2026. Shortcomings of silhouette in single-cell integration benchmarking. _Nature Biotechnology_ 44(6), 954–958. https://doi.org/10.1038/s41587-025-02743-4
+
+Rofin, M., Mikhailov, V., Florinsky, M., Kravchenko, A., Shavrina, T., Tutubalina, E., et al., 2023. Vote'n'Rank: revision of benchmarking with social choice theory. In: _Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics_, pp. 670–686. https://doi.org/10.18653/v1/2023.eacl-main.48
+
+Saaty, T.L., Vargas, L.G., 1984. The legitimacy of rank reversal. _Omega_ 12(5), 513–516. https://doi.org/10.1016/0305-0483(84)90052-5
+
+Saisana, M., Saltelli, A., Tarantola, S., 2005. Uncertainty and sensitivity analysis techniques as tools for the quality assessment of composite indicators. _Journal of the Royal Statistical Society Series A_ 168(2), 307–323. https://doi.org/10.1111/j.1467-985X.2005.00350.x
+
+Tervonen, T., Figueira, J.R., 2007. A survey on stochastic multicriteria acceptability analysis methods. _Journal of Multi-Criteria Decision Analysis_ 15(1–2), 1–14. https://doi.org/10.1002/mcda.407
+
+Tervonen, T., Lahdelma, R., 2007. Implementing stochastic multicriteria acceptability analysis. _European Journal of Operational Research_ 178(2), 500–513. https://doi.org/10.1016/j.ejor.2005.12.037
+
+Tran, H.T.N., Ang, K.S., Chevrier, M., Zhang, X., Lee, N.Y.S., Goh, M., Chen, J., 2020. A benchmark of batch-effect correction methods for single-cell RNA sequencing data. _Genome Biology_ 21(1), 12. https://doi.org/10.1186/s13059-019-1850-9
+
+Xu, C., Lopez, R., Mehlman, E., Regier, J., Jordan, M.I., Yosef, N., 2021. Probabilistic harmonization and annotation of single-cell transcriptomics data with deep generative models. _Molecular Systems Biology_ 17(1), e9620. https://doi.org/10.15252/msb.20209620
+
+Yan, J., Mao, C., 2025. An infeasibility condition for rank reversal in the analytic hierarchy process. _Axioms_ 14(12), 860. https://doi.org/10.3390/axioms14120860
+
+Yi, C., Cheng, J., Chen, J., Liu, W., Liu, J., Li, Y., 2025. Benchmarking deep learning methods for biologically conserved single-cell integration. _Genome Biology_ 26(1), 398. https://doi.org/10.1186/s13059-025-03869-z
+
+Zagaria, N., Tini, G., Bonetti, E., Mazzarella, L., 2026. Seed variation impacts clustering stability in single-cell RNA-seq and can be mitigated by StAbility-BasEd-Reassignment (SABER). _bioRxiv_ (preprint). https://doi.org/10.64898/2026.06.16.732539

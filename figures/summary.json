@@ -1,21 +1,19 @@
 {
- "kendall_W": 0.36,
- "W_ci95": [
-  0.264,
-  0.84
- ],
- "method_means_overall": {
-  "combat": 0.06542720306975915,
-  "harmony": 0.4820781406485149,
-  "scanvi": 0.843703701856843,
-  "scvi": 0.33476118805145544,
-  "unintegrated": 0.2417818549378774
- },
- "method_sd_overall": {
-  "combat": 0.005772194268203643,
-  "harmony": 0.007630661156054262,
-  "scanvi": 0.026346416269732997,
-  "scvi": 0.01742454344145421,
-  "unintegrated": 0.0073416364239568205
- }
+  "kendall_W": 0.36,
+  "metric_resample_interval95": [0.264, 0.84],
+  "seed_bootstrap_interval95": [0.312, 0.36],
+  "method_means_overall": {
+    "combat": 0.06542720306975956,
+    "harmony": 0.48207814064851534,
+    "scanvi": 0.8437037018568424,
+    "scvi": 0.3347611880514559,
+    "unintegrated": 0.24178185493787777
+  },
+  "method_sd_overall": {
+    "combat": 0.005772194268203327,
+    "harmony": 0.0076306611560539,
+    "scanvi": 0.02634641626973303,
+    "scvi": 0.017424543441454082,
+    "unintegrated": 0.007341636423956968
+  }
 }
