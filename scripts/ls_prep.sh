@@ -1,0 +1,1 @@
+ls -l ~/research/bplus/data/prep_*.h5ad | awk '{print $5, $9}'

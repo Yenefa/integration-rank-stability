@@ -1,0 +1,211 @@
+{
+ "w_pre": 0.4,
+ "winner_set_at_w_pre": [
+  "scanvi"
+ ],
+ "first_place_margin": 0.3584900321149075,
+ "full_ranking_margin": 0.3584900321149075,
+ "nearest_inverting_pair": {
+  "a": "harmony",
+  "b": "scanvi",
+  "critical_w": 0.7584900321149075
+ },
+ "winner_changes": [
+  {
+   "w": 0.7584900321149075,
+   "from": [
+    "scanvi"
+   ],
+   "to": [
+    "harmony"
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "w_lo": 0.0,
+   "w_hi": 0.7584900321149075,
+   "winners": [
+    "scanvi"
+   ]
+  },
+  {
+   "w_lo": 0.7584900321149075,
+   "w_hi": 0.8070229306562213,
+   "winners": [
+    "harmony"
+   ]
+  },
+  {
+   "w_lo": 0.8070229306562213,
+   "w_hi": 0.9118206583890163,
+   "winners": [
+    "harmony"
+   ]
+  },
+  {
+   "w_lo": 0.9118206583890163,
+   "w_hi": 1.0,
+   "winners": [
+    "harmony"
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "a": "combat",
+   "b": "harmony",
+   "dB": -0.041037303797718194,
+   "dG": -0.05715101053629096,
+   "critical_w": 3.546732695555621,
+   "observable": false,
+   "at_boundary": false,
+   "exact_tie": false,
+   "lead_below": "harmony",
+   "lead_above": "harmony"
+  },
+  {
+   "a": "combat",
+   "b": "scanvi",
+   "dB": 0.17864690668876215,
+   "dG": -0.7470947231134394,
+   "critical_w": 0.8070229306562213,
+   "observable": true,
+   "at_boundary": false,
+   "exact_tie": false,
+   "lead_below": "scanvi",
+   "lead_above": "combat"
+  },
+  {
+   "a": "combat",
+   "b": "scvi",
+   "dB": 0.10280478941711091,
+   "dG": 0.03715256248480206,
+   "critical_w": -0.5658995013696709,
+   "observable": false,
+   "at_boundary": false,
+   "exact_tie": false,
+   "lead_below": "combat",
+   "lead_above": "combat"
+  },
+  {
+   "a": "combat",
+   "b": "unintegrated",
+   "dB": 0.4911320108627014,
+   "dG": 0.05608301796391954,
+   "critical_w": -0.12891195906518918,
+   "observable": false,
+   "at_boundary": false,
+   "exact_tie": false,
+   "lead_below": "combat",
+   "lead_above": "combat"
+  },
+  {
+   "a": "harmony",
+   "b": "scanvi",
+   "dB": 0.21968421048648035,
+   "dG": -0.6899437125771484,
+   "critical_w": 0.7584900321149075,
+   "observable": true,
+   "at_boundary": false,
+   "exact_tie": false,
+   "lead_below": "scanvi",
+   "lead_above": "harmony"
+  },
+  {
+   "a": "harmony",
+   "b": "scvi",
+   "dB": 0.1438420932148291,
+   "dG": 0.09430357302109302,
+   "critical_w": -1.9036413007956032,
+   "observable": false,
+   "at_boundary": false,
+   "exact_tie": false,
+   "lead_below": "harmony",
+   "lead_above": "harmony"
+  },
+  {
+   "a": "harmony",
+   "b": "unintegrated",
+   "dB": 0.5321693146604196,
+   "dG": 0.1132340285002105,
+   "critical_w": -0.27029002387950574,
+   "observable": false,
+   "at_boundary": false,
+   "exact_tie": false,
+   "lead_below": "harmony",
+   "lead_above": "harmony"
+  },
+  {
+   "a": "scanvi",
+   "b": "scvi",
+   "dB": -0.07584211727165124,
+   "dG": 0.7842472855982414,
+   "critical_w": 0.9118206583890163,
+   "observable": true,
+   "at_boundary": false,
+   "exact_tie": false,
+   "lead_below": "scanvi",
+   "lead_above": "scvi"
+  },
+  {
+   "a": "scanvi",
+   "b": "unintegrated",
+   "dB": 0.31248510417393927,
+   "dG": 0.803177741077359,
+   "critical_w": 1.6368245224666862,
+   "observable": false,
+   "at_boundary": false,
+   "exact_tie": false,
+   "lead_below": "scanvi",
+   "lead_above": "scanvi"
+  },
+  {
+   "a": "scvi",
+   "b": "unintegrated",
+   "dB": 0.3883272214455905,
+   "dG": 0.01893045547911748,
+   "critical_w": -0.051246944270312414,
+   "observable": false,
+   "at_boundary": false,
+   "exact_tie": false,
+   "lead_below": "scvi",
+   "lead_above": "scvi"
+  }
+ ],
+ "pareto": [
+  {
+   "method": "combat",
+   "batch": 0.6963539190895706,
+   "bio": 0.2195960047426333,
+   "pareto_optimal": false
+  },
+  {
+   "method": "harmony",
+   "batch": 0.7373912228872888,
+   "bio": 0.27674701527892426,
+   "pareto_optimal": true
+  },
+  {
+   "method": "scanvi",
+   "batch": 0.5177070124008084,
+   "bio": 0.9666907278560727,
+   "pareto_optimal": true
+  },
+  {
+   "method": "scvi",
+   "batch": 0.5935491296724597,
+   "bio": 0.18244344225783124,
+   "pareto_optimal": false
+  },
+  {
+   "method": "unintegrated",
+   "batch": 0.20522190822686912,
+   "bio": 0.16351298677871376,
+   "pareto_optimal": false
+  }
+ ],
+ "n_observable_inversions": 3,
+ "n_pairs": 10,
+ "formula": "w* = dG / (dG - dB), dB = B_a - B_b, dG = G_a - G_b"
+}

@@ -1,0 +1,21 @@
+{
+ "kendall_W": 0.328,
+ "metric_resample_interval95": [
+  0.232,
+  0.808
+ ],
+ "method_means_overall": {
+  "combat": 0.4102991704814083,
+  "harmony": 0.46100469832227003,
+  "scanvi": 0.7870972416739669,
+  "scvi": 0.3468857172236826,
+  "unintegrated": 0.18019655535797593
+ },
+ "method_sd_overall": {
+  "combat": 0.011476740506342443,
+  "harmony": 0.0247015984363032,
+  "scanvi": 0.04430452254498725,
+  "scvi": 0.03813727111857771,
+  "unintegrated": 0.0030188274267400807
+ }
+}

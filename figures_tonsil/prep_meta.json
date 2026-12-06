@@ -1,0 +1,48 @@
+{
+ "batch_axis": "donor",
+ "n_datasets": 1,
+ "n_cells_after_qc": 16000,
+ "n_genes_total": 19517,
+ "n_hvg": 3000,
+ "batches": {
+  "BCP5": 7495,
+  "BCP6": 2232,
+  "BCP9": 2064,
+  "BCP8": 1543,
+  "BCP3": 1121,
+  "BCP2": 1037,
+  "BCP4": 508
+ },
+ "tiers": {
+  "t50": {
+   "n_cells": 8000,
+   "n_genes": 3000,
+   "batches": {
+    "BCP5": 3716,
+    "BCP6": 1115,
+    "BCP9": 1027,
+    "BCP8": 792,
+    "BCP3": 565,
+    "BCP2": 537,
+    "BCP4": 248
+   },
+   "donors": 7,
+   "cell_types": 14
+  },
+  "t100": {
+   "n_cells": 16000,
+   "n_genes": 3000,
+   "batches": {
+    "BCP5": 7495,
+    "BCP6": 2232,
+    "BCP9": 2064,
+    "BCP8": 1543,
+    "BCP3": 1121,
+    "BCP2": 1037,
+    "BCP4": 508
+   },
+   "donors": 7,
+   "cell_types": 14
+  }
+ }
+}

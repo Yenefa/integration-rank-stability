@@ -1,0 +1,52 @@
+{
+ "cohort": "results_tonsil",
+ "n_runs": 30,
+ "C1_method_variance_ge_50pct": {
+  "pass": true,
+  "per_metric": {
+   "iLISI": true,
+   "batch_ASW": true,
+   "cLISI": true,
+   "celltype_ASW": true,
+   "ARI": true,
+   "overall": true
+  }
+ },
+ "C2_kendall_W_below_0.7": {
+  "pass": true,
+  "W": 0.328,
+  "seed_bootstrap_interval95": [
+   0.304,
+   0.328
+  ]
+ },
+ "C3_harmony_dominates_scvi": {
+  "pass": true,
+  "detail": {
+   "harmony_batch": 0.7373912228872888,
+   "scvi_batch": 0.5935491296724597,
+   "harmony_bio": 0.27674701527892426,
+   "scvi_bio": 0.18244344225783124
+  }
+ },
+ "replicated": 3,
+ "stability_margins": {
+  "first_place_margin": 0.3584900321149075,
+  "full_ranking_margin": 0.3584900321149075,
+  "winner_set_at_w_pre": [
+   "scanvi"
+  ]
+ },
+ "n_observable_inversions": 3,
+ "pareto_optimal": [
+  "harmony",
+  "scanvi"
+ ],
+ "overall_by_method": {
+  "combat": 0.4103,
+  "harmony": 0.461,
+  "scanvi": 0.7871,
+  "scvi": 0.3469,
+  "unintegrated": 0.1802
+ }
+}

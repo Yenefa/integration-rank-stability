@@ -21,17 +21,17 @@
 | 6 | 肾脏 iLISI 诊断含置换对照与邻域敏感性 | PASS | `08_cilisi_diagnostic.py` |
 | 7 | 创新性表述已限定范围 | PASS | `PAPER.md`「Scope of the claims」一节 |
 | 8 | 独立验证队列 A（脑白质） | PASS | C1/C2/C3 复现 3/3 |
-| 9 | 独立验证队列 B（扁桃体） | **PENDING** | 数据下载中，完成后补入 |
-| 10 | 全文数字与结果文件一致 | PASS（1 项待扁桃体） | `consistency_audit.csv`，32 项检查中 31 项通过 |
+| 9 | 独立验证队列 B（扁桃体） | PASS | C1/C2/C3 复现 3/3；含 JSD 定义、供体数变更原因、组成前后对比，见 `VALIDATION_REPORT.md` |
+| 10 | 全文数字与结果文件一致 | PASS | `consistency_audit.csv`，33 项检查全部通过 |
 
 ## 二、交付物
 
 | 文件 | 状态 |
 |---|---|
 | `PAPER.md` | PASS |
-| `SUPPLEMENTARY.md` | PASS（扁桃体完成后重新生成） |
+| `SUPPLEMENTARY.md` | PASS（6 个队列） |
 | `COVER_LETTER.md` | PASS（作者信息留空待填） |
-| `VALIDATION_REPORT.md` | **PENDING**（依赖扁桃体） |
+| `VALIDATION_REPORT.md` | PASS |
 | `CODE_AUDIT.md` | PASS |
 | `REPRODUCIBILITY.md` | PASS |
 | `REFERENCES_AUDIT.md` | PASS（33/33 DOI 核实） |

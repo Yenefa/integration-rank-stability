@@ -1,0 +1,80 @@
+{
+ "classification": {
+  "label_free": [
+   "iLISI"
+  ],
+  "label_using_batch": [
+   "batch_ASW"
+  ],
+  "label_using_biology": [
+   "cLISI",
+   "celltype_ASW",
+   "ARI"
+  ]
+ },
+ "per_method": [
+  {
+   "method": "combat",
+   "iLISI": 0.4326,
+   "rank_iLISI_label_free": 4,
+   "label_using_score_z": 0.1367,
+   "rank_label_using": 2,
+   "rank_shift": 2
+  },
+  {
+   "method": "harmony",
+   "iLISI": 0.9525,
+   "rank_iLISI_label_free": 1,
+   "label_using_score_z": -0.1545,
+   "rank_label_using": 3,
+   "rank_shift": -2
+  },
+  {
+   "method": "scanvi",
+   "iLISI": 0.8012,
+   "rank_iLISI_label_free": 3,
+   "label_using_score_z": 1.1754,
+   "rank_label_using": 1,
+   "rank_shift": 2
+  },
+  {
+   "method": "scvi",
+   "iLISI": 0.8316,
+   "rank_iLISI_label_free": 2,
+   "label_using_score_z": -0.5776,
+   "rank_label_using": 4,
+   "rank_shift": -2
+  },
+  {
+   "method": "unintegrated",
+   "iLISI": 0.0556,
+   "rank_iLISI_label_free": 5,
+   "label_using_score_z": -0.5801,
+   "rank_label_using": 5,
+   "rank_shift": 0
+  }
+ ],
+ "causal_claim_supported": false,
+ "interpretation_limit": "No label-masking, held-out-label or controlled ablation experiment was performed. These numbers quantify a potential evaluation bias and a comparability limitation; they do not establish that scANVI's advantage is caused by label leakage.",
+ "ranking_with_scanvi": {
+  "scanvi": 0.7871,
+  "harmony": 0.461,
+  "combat": 0.4103,
+  "scvi": 0.3469,
+  "unintegrated": 0.1802
+ },
+ "ranking_without_scanvi": {
+  "harmony": 0.461,
+  "combat": 0.4103,
+  "scvi": 0.3469,
+  "unintegrated": 0.1802
+ },
+ "scanvi_minus_scvi": {
+  "iLISI": -0.0304,
+  "batch_ASW": -0.1213,
+  "cLISI": 0.8542,
+  "celltype_ASW": 0.8909,
+  "ARI": 0.6077
+ },
+ "scanvi_beats_scvi_on_label_free": false
+}
